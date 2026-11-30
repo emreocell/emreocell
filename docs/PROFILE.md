@@ -12,7 +12,7 @@ header, `dist/profile.svg`); it is cut only where something has to be clickable:
   desktop and mobile cut them identically; PRs beyond the cells are summarised by a `+N` pill (see
   below). Descriptions are intentionally absent: with several PRs per project there is
   no room for them, and the repository name carries the context;
-- the "Browse all merged PRs" strip and the three contact buttons (Let's talk, LinkedIn, the
+- the "Browse all merged PRs" strip and the four contact buttons (Let's talk, LinkedIn, emreocel.com, the
   company wordmark) at the bottom.
 
 Every slice paints the same canvas (same mesh, same grain noise in the same coordinates), so the

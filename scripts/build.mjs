@@ -148,6 +148,7 @@ const mergedSearchUrl = 'https://github.com/search?q='
 const contacts = [
   { key: 'talk', label: 'Let’s talk', href: config.contact.email, primary: true },
   { key: 'linkedin', label: 'LinkedIn', href: config.contact.linkedin },
+  { key: 'site', label: config.contact.site.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: config.contact.site },
   { key: 'website', label: config.company, href: config.contact.website, logo: true },
 ];
 
@@ -406,18 +407,19 @@ function morePill(x, y, w, h, extra, m) {
     + (arrowSize ? arrow(left + content - arrowSize, middle - arrowSize / 2, arrowSize) : '');
 }
 function contactButton(x, y, w, h, contact, m) {
-  const size = m ? 19 : 21;
+  const compact = m && w < 168; // four buttons share the bar: on a phone there is no room for the arrow
+  const size = m ? (compact ? 16 : 19) : 21;
   const ink = contact.primary ? C.ink : C.cloud;
   const shell = contact.primary
     ? rect({ x, y, width: w, height: h, rx: h / 2, fill: C.cloud })
     : rect({ x, y, width: w, height: h, rx: h / 2, fill: C.ink, 'fill-opacity': .62, stroke: C.cloud, 'stroke-opacity': .22 });
   const content = contact.logo ? wordmarkWidth(size) : measure(contact.label, size, 600);
-  const total = content + 12 + 14, left = x + (w - total) / 2;
+  const total = content + (compact ? 0 : 12 + 14), left = x + (w - total) / 2;
   const middle = y + h / 2;
   return shell + (contact.logo
     ? wordmark(left, middle + size / 2, size, ink)
     : text(left, middle + size * .36, contact.label, size, { fill: ink, 'font-weight': 600, ...NOKERN }))
-    + arrow(left + content + 12, middle - 7, 14, contact.primary ? C.ink : C.powder);
+    + (compact ? '' : arrow(left + content + 12, middle - 7, 14, contact.primary ? C.ink : C.powder));
 }
 
 /** Plan the panel for one platform: every slice with its window, items and optional link. */
@@ -536,10 +538,11 @@ function plan(mobile) {
       + (mobile ? text(inset, y + 172, config.cta.note, 16, { fill: C.powder, 'font-weight': 500, 'letter-spacing': 1 })
         : text(W - inset, y + 120, config.cta.note, 16, { 'text-anchor': 'end', fill: C.powder, 'font-weight': 500, 'letter-spacing': 1 })) });
   y += ctaH;
-  const barH = mobile ? 104 : 130, bw = mobile ? 184 : 300, bh = mobile ? 52 : 56;
+  const barH = mobile ? 104 : 130, bh = mobile ? 52 : 56;
+  const bw = Math.min(mobile ? 184 : 300, W / contacts.length - (mobile ? 8 : 36));
   contacts.forEach((contact, k) => {
     const cell = W / contacts.length, x0 = k * cell;
-    slices.push({ name: 'contact-' + contact.key, win: { x0, y0: y, w: cell, h: barH }, w: '33.3333%', href: contact.href,
+    slices.push({ name: 'contact-' + contact.key, win: { x0, y0: y, w: cell, h: barH }, w: (100 / contacts.length).toFixed(4) + '%', href: contact.href,
       label: contact.label, items: contactButton(x0 + (cell - bw) / 2, y + 8, bw, bh, contact, mobile) });
   });
   y += barH;
@@ -589,7 +592,7 @@ const readme = [
         + p.prs.filter(pr => pr.repository === repository).map(pr => '[#' + pr.number + '](' + pr.url + ')').join(', ')).join('; ')
       : p.prs.map(pr => '[#' + pr.number + '](' + pr.url + ')').join(', '))),
   '',
-  '**Contact:** [Let’s talk](' + config.contact.email + ') · [LinkedIn](' + config.contact.linkedin + ') · [' + config.company + '](' + config.contact.website + ')', '',
+  '**Contact:** [Let’s talk](' + config.contact.email + ') · [LinkedIn](' + config.contact.linkedin + ') · [' + contacts[2].label + '](' + config.contact.site + ') · [' + config.company + '](' + config.contact.website + ')', '',
   '**GitHub activity:** ' + count + ' contributions from ' + activity.range.from + ' through ' + activity.range.to + '.<br>',
   'Last successful refresh: ' + updated + '. Activity refreshes daily.<br>',
   '[View activity on GitHub](https://github.com/' + config.login + '?tab=overview)', '',
