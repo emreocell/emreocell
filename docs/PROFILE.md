@@ -91,6 +91,11 @@ numbers with the workflow's `GITHUB_TOKEN` into `data/contributions.json` (numbe
 build uses them, so a new merge only changes the count. The numbers left in the config are the
 fallback when the snapshot is missing. Other projects keep their hand-written `prs` list.
 
+A project with more PRs than pills can choose which ones get a pill with `"pin": [numbers]`: the
+pinned PRs come first, in the listed order, and every other merged PR (including ones merged later)
+only counts towards `+N`. Orca pins its five most substantial PRs, so each new merge there raises
+`+1` to `+2`, `+3` and so on by itself. Without `pin`, the first five numbers in the list are shown.
+
 ```sh
 node --test scripts/contributions.test.mjs
 GITHUB_TOKEN=... node scripts/contributions.mjs

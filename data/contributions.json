@@ -1,8 +1,16 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-16T14:33:52.312Z",
+  "updatedAt": "2026-12-17T08:57:09.940Z",
   "repositories": {
+    "stablyai/orca": [
+      44637,
+      44762,
+      68443,
+      68484,
+      69892,
+      70036
+    ],
     "n8n-io/nod": [
       1223,
       1227,

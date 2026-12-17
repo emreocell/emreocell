@@ -129,8 +129,16 @@ const projects = config.openSource.map(entry => {
     && Array.isArray(a.prs) && a.prs.length > 0 && a.prs.every(n => Number.isInteger(n) && n > 0))) {
     throw new Error('Invalid "also" repositories for ' + entry.name + ' in profile.config.json.');
   }
+  // `pin` lists the PR numbers to show first, in that order (for a project with more merges than
+  // pills); everything else, including future merges, follows and ends up in the "+N" count.
+  const pin = entry.pin ?? [];
+  if (!Array.isArray(pin) || !pin.every(n => Number.isInteger(n) && n > 0)) {
+    throw new Error('Invalid "pin" for ' + entry.name + ' in profile.config.json.');
+  }
+  const merged = live?.length ? live : entry.prs;
+  const ordered = [...pin.filter(n => merged.includes(n)), ...merged.filter(n => !pin.includes(n))];
   const prs = [
-    ...(live?.length ? live : entry.prs).map(number => ({ number, repository: entry.repository, url: pullUrl(entry.repository, number) })),
+    ...ordered.map(number => ({ number, repository: entry.repository, url: pullUrl(entry.repository, number) })),
     ...also.flatMap(a => a.prs.map(number => ({ number, repository: a.repository, url: pullUrl(a.repository, number) }))),
   ];
   const shown = prs.length > PILLS ? prs.slice(0, PILLS) : prs;
