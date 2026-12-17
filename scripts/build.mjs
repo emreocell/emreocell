@@ -149,7 +149,12 @@ const projects = config.openSource.map(entry => {
     repositories: [entry.repository, ...also.map(a => a.repository)],
   };
 });
-const prTotal = projects.reduce((sum, p) => sum + p.prs.length, 0);
+// The header shows the owner's real totals from the daily snapshot as a milestone ("200+ merged PRs",
+// "100+ projects"): exact below 100, otherwise rounded down to the nearest 50. Without a snapshot
+// it falls back to what the listed projects add up to.
+const milestone = n => n < 100 ? String(n) : Math.floor(n / 50) * 50 + '+';
+const prTotal = milestone(contributions?.totals?.pullRequests ?? projects.reduce((sum, p) => sum + p.prs.length, 0));
+const projectTotal = milestone(contributions?.totals?.repositories ?? projects.length);
 const mergedSearchUrl = 'https://github.com/search?q='
   + encodeURIComponent('author:' + config.login + ' is:pr is:merged -user:' + config.login)
   + '&type=pullrequests';
@@ -370,7 +375,7 @@ function topBlock(P) {
   ];
   items.push(
     line(header, W, inset),
-    label(inset, header + (m ? 46 : 48), 'OPEN SOURCE · ' + prTotal + ' MERGED PRS · ' + projects.length + ' PROJECTS', 15),
+    label(inset, header + (m ? 46 : 48), 'OPEN SOURCE · ' + prTotal + ' MERGED PRS · ' + projectTotal + ' PROJECTS', 15),
     text(inset - 1, header + (m ? 94 : 98), 'Selected contributions', m ? 36 : 40, { 'font-weight': 650, 'letter-spacing': -1 }),
     text(inset, header + (m ? 126 : 132), 'Merged into projects beyond my own repositories.', m ? 18 : 19, { fill: C.muted, 'font-weight': 500 }),
     ...(m ? [] : [label(W - inset, header + 132, 'MERGED PULL REQUESTS', 13, { 'text-anchor': 'end', fill: C.powder })]),

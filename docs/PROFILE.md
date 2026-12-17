@@ -102,6 +102,16 @@ GITHUB_TOKEN=... node scripts/contributions.mjs
 node scripts/build.mjs
 ```
 
+## Headline totals
+
+The line above "Selected contributions" ("OPEN SOURCE · 200+ MERGED PRS · 100+ PROJECTS") is not the
+sum of the rows below: the rows are a selection. `scripts/contributions.mjs` stores the real totals
+in `data/contributions.json` (`totals`): every merged PR outside the owner's own repositories and the
+number of distinct repositories they are in. The header shows them as a milestone, exact below 100
+and rounded down to the nearest 50 above, so it grows by itself (`200+`, `250+`, ...). GitHub search
+lists at most 1000 results, so beyond 1000 PRs the project count is a lower bound. Without a
+snapshot the header falls back to the listed rows.
+
 ## Activity
 
 `scripts/activity.mjs` queries GitHub's GraphQL contribution calendar using the

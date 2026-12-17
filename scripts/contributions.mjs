@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // A validated snapshot of the profile owner's merged pull requests in the repositories marked
 // `"dynamic": true` in profile.config.json (the ones with so many that listing them by hand
-// would mean editing the config after every merge). Only PR numbers are stored.
-// Import fetchMergedPullRequests(), or run: node scripts/contributions.mjs [data/contributions.json]
+// would mean editing the config after every merge), plus the headline totals (all merged pull
+// requests outside the owner's repositories and the number of repositories they are in). Only PR
+// numbers and counts are stored. Import fetchMergedPullRequests() / fetchMergedTotals(), or run: node scripts/contributions.mjs [data/contributions.json]
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
@@ -19,31 +20,15 @@ function invalid(detail) {
   throw new Error(`Invalid merged pull request data: ${detail}.`);
 }
 
-/**
- * Every merged pull request `login` authored in `repository`, as ascending unique numbers.
- * Rejects (and changes nothing) if GitHub cannot return the complete list.
- */
-export async function fetchMergedPullRequests({
-  login,
-  repository,
-  token = process.env.GITHUB_TOKEN,
-  request = fetch,
-}) {
-  if (typeof token !== 'string' || !token.trim()) throw new Error('GITHUB_TOKEN is required to refresh contributions.');
-  if (!validLogin(login)) throw new Error('A valid GitHub login is required.');
-  if (!validRepository(repository)) throw new Error('A valid repository (owner/name) is required.');
-
-  const numbers = new Set();
+/** Pages of GitHub issue search results for `query`: { total, items }, up to MAX_PAGES pages. */
+async function searchIssues({ login, query, token, request }) {
+  const items = [];
   let total = null;
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const query = new URLSearchParams({
-      q: `author:${login} is:pr is:merged repo:${repository}`,
-      per_page: String(PAGE),
-      page: String(page),
-    });
+    const params = new URLSearchParams({ q: query, per_page: String(PAGE), page: String(page) });
     let response;
     try {
-      response = await request(`https://api.github.com/search/issues?${query}`, {
+      response = await request(`https://api.github.com/search/issues?${params}`, {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/vnd.github+json',
@@ -66,14 +51,57 @@ export async function fetchMergedPullRequests({
       throw new Error('GitHub could not return a complete contributions response.');
     }
     total = json.total_count;
-    for (const item of json.items) {
-      if (!validNumber(item?.number) || !item.pull_request) invalid('an item is not a pull request');
-      numbers.add(item.number);
-    }
-    if (numbers.size >= total || json.items.length < PAGE) break;
+    items.push(...json.items);
+    if (items.length >= total || json.items.length < PAGE) break;
+  }
+  return { total, items };
+}
+
+function checkArguments({ login, repository, token }, needRepository) {
+  if (typeof token !== 'string' || !token.trim()) throw new Error('GITHUB_TOKEN is required to refresh contributions.');
+  if (!validLogin(login)) throw new Error('A valid GitHub login is required.');
+  if (needRepository && !validRepository(repository)) throw new Error('A valid repository (owner/name) is required.');
+}
+
+/**
+ * Every merged pull request `login` authored in `repository`, as ascending unique numbers.
+ * Rejects (and changes nothing) if GitHub cannot return the complete list.
+ */
+export async function fetchMergedPullRequests({
+  login,
+  repository,
+  token = process.env.GITHUB_TOKEN,
+  request = fetch,
+}) {
+  checkArguments({ login, repository, token }, true);
+  const { total, items } = await searchIssues({ login, query: `author:${login} is:pr is:merged repo:${repository}`, token, request });
+  const numbers = new Set();
+  for (const item of items) {
+    if (!validNumber(item?.number) || !item.pull_request) invalid('an item is not a pull request');
+    numbers.add(item.number);
   }
   if (numbers.size !== total) invalid(`expected ${total} pull requests, received ${numbers.size}`);
   return [...numbers].sort((a, b) => a - b);
+}
+
+/**
+ * Headline numbers: merged pull requests `login` authored outside their own repositories, and in how
+ * many distinct repositories. GitHub search lists at most MAX_PAGES * PAGE results, so beyond that
+ * the repository count is a lower bound (it is shown as "N+" anyway).
+ */
+export async function fetchMergedTotals({
+  login,
+  token = process.env.GITHUB_TOKEN,
+  request = fetch,
+}) {
+  checkArguments({ login, token }, false);
+  const { total, items } = await searchIssues({ login, query: `author:${login} is:pr is:merged -user:${login}`, token, request });
+  const repositories = new Set();
+  for (const item of items) {
+    if (typeof item?.repository_url !== 'string' || !item.pull_request) invalid('an item is not a pull request');
+    repositories.add(item.repository_url);
+  }
+  return { pullRequests: total, repositories: repositories.size };
 }
 
 /** Validate a saved snapshot before rendering. Returns it unchanged, or throws. */
@@ -86,6 +114,10 @@ export function validateContributions(snapshot) {
     if (!validRepository(repository)) invalid('invalid repository');
     if (!Array.isArray(prs) || !prs.every(validNumber)) invalid('invalid pull request number');
     if (prs.some((n, i) => i > 0 && n <= prs[i - 1])) invalid('pull requests must be ascending and unique');
+  }
+  if (snapshot.totals !== undefined) {
+    const { pullRequests, repositories } = snapshot.totals ?? {};
+    if (!Number.isSafeInteger(pullRequests) || pullRequests < 0 || !Number.isSafeInteger(repositories) || repositories < 0) invalid('invalid totals');
   }
   return snapshot;
 }
@@ -100,7 +132,8 @@ async function main() {
   for (const entry of config.openSource.filter(project => project.dynamic)) {
     repositories[entry.repository] = await fetchMergedPullRequests({ login, repository: entry.repository });
   }
-  const snapshot = validateContributions({ schemaVersion: 1, login, updatedAt: new Date().toISOString(), repositories });
+  const totals = await fetchMergedTotals({ login });
+  const snapshot = validateContributions({ schemaVersion: 1, login, updatedAt: new Date().toISOString(), totals, repositories });
   const target = resolve(output);
   const temporary = `${target}.${randomUUID()}.tmp`;
   await mkdir(dirname(target), { recursive: true });

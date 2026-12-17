@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-17T09:00:56.318Z",
+  "updatedAt": "2026-12-17T09:08:00.722Z",
+  "totals": {
+    "pullRequests": 200,
+    "repositories": 101
+  },
   "repositories": {
     "stablyai/orca": [
       44637,

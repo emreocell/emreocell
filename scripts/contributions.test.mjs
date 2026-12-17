@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchMergedPullRequests, validateContributions } from './contributions.mjs';
+import { fetchMergedPullRequests, fetchMergedTotals, validateContributions } from './contributions.mjs';
 
 const item = number => ({ number, pull_request: { url: 'x' } });
 const reply = (items, total = items.length, extra = {}) => async () => ({
@@ -39,4 +39,21 @@ test('validates saved snapshots', () => {
   assert.equal(validateContributions(good), good);
   assert.throws(() => validateContributions({ ...good, repositories: { 'acme/widget': [4, 1] } }), /ascending/);
   assert.throws(() => validateContributions({ ...good, schemaVersion: 2 }), /schema/);
+});
+
+test('totals count the merged pull requests and the distinct repositories they are in', async () => {
+  const pr = repo => ({ number: 1, pull_request: { url: 'x' }, repository_url: 'https://api.github.com/repos/' + repo });
+  const totals = await fetchMergedTotals({ login: 'octocat', token: 't', request: reply([pr('a/x'), pr('a/x'), pr('b/y')]) });
+  assert.deepEqual(totals, { pullRequests: 3, repositories: 2 });
+  // more results than search can list: the pull request total stays exact, the repository count is what was listed
+  const capped = await fetchMergedTotals({ login: 'octocat', token: 't', request: reply([pr('a/x')], 1500) });
+  assert.deepEqual(capped, { pullRequests: 1500, repositories: 1 });
+  await assert.rejects(fetchMergedTotals({ login: 'octocat', token: 't', request: reply([{ pull_request: {} }]) }), /not a pull request/);
+});
+
+test('validates the optional totals in a snapshot', () => {
+  const good = { schemaVersion: 1, login: 'octocat', updatedAt: '2026-11-20T10:00:00.000Z', repositories: {} };
+  assert.equal(validateContributions({ ...good, totals: { pullRequests: 200, repositories: 101 } }).totals.pullRequests, 200);
+  assert.throws(() => validateContributions({ ...good, totals: { pullRequests: -1, repositories: 1 } }), /totals/);
+  assert.throws(() => validateContributions({ ...good, totals: null }), /totals/);
 });
