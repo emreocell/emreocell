@@ -8,11 +8,7 @@
   "location": "Samsun, Türkiye",
   "headline": ["Thoughtful interfaces.", "Capable systems."],
   "bio": ["I build web products, AI agents", "and the systems behind them."],
-  "cta": {
-    "eyebrow": "Have something in mind?",
-    "title": "Let’s build it.",
-    "note": "IDEA → INTERFACE → SYSTEM"
-  },
+  "cta": { "title": "Let’s build it." },
   "tools": [
     { "slug": "php", "name": "PHP", "opticalScale": 1.4 },
     { "slug": "mysql", "name": "MySQL", "opticalScale": 1.4 },
@@ -21,9 +17,10 @@
     { "slug": "rust", "name": "Rust" }
   ],
   "openSource": [
-    {"repository":"stablyai/orca","name":"Orca","logo":"orca","prs":[44637,44762,68443,68484,69892,70036],"pin":[44637,44762,68484,69892,70036],"dynamic":true},
-    {"repository":"n8n-io/nod","name":"n8n Nod","logo":"n8n","prs":[1223,1227,1228,1232,1233,1234],"dynamic":true},
-    {"repository":"awslabs/mcp","name":"AWS","logo":"aws","prs":[5123],"also":[{"repository":"cdklabs/cdk-from-cfn","prs":[1369,1370,1375]}]},
+    {"repository":"stablyai/orca","featured":true,"name":"Orca","logo":"orca","prs":[44637,44762,68443,68484,69892,70036],"pin":[44637,68484,69892,70036],"dynamic":true},
+    {"repository":"rokartur/rscode","featured":true,"name":"RSCode","logo":"rscode","prs":[429,489,490,1072,1073,1074],"pin":[489,490,1072,1073],"dynamic":true},
+    {"repository":"n8n-io/nod","featured":true,"name":"n8n Nod","logo":"n8n","prs":[1223,1227,1228,1232,1233,1234],"pin":[1223,1227,1232,1234],"dynamic":true},
+    {"repository":"awslabs/mcp","featured":true,"name":"AWS","logo":"aws","prs":[5123],"also":[{"repository":"cdklabs/cdk-from-cfn","prs":[1369,1370,1375]}]},
     {"repository":"The-PR-Agent/pr-agent","name":"PR-Agent","logo":"pr-agent","prs":[5022,5023]},
     {"repository":"ministackorg/ministack","name":"Ministack","logo":"ministack","prs":[2745,2746]},
     {"repository":"libp2p/js-libp2p","name":"js-libp2p","logo":"libp2p","prs":[3707,3708]},
@@ -31,6 +28,34 @@
     {"repository":"TabularisDB/tabularis","name":"Tabularis","logo":"tabularis","prs":[1602]},
     {"repository":"HarnessRouter/harnessrouter","name":"HarnessRouter","logo":"harnessrouter","prs":[718]}
   ],
+  "best": [
+    {"repository":"stablyai/orca","number":68484,"title":"fix(browser): route browser tab commands and readiness to owning window"},
+    {"repository":"stablyai/orca","number":70036,"title":"fix(accounts): resume chained Codex chats at quota limit and clear recovered fallback cooldowns"},
+    {"repository":"stablyai/orca","number":69892,"title":"fix(antigravity): continue a chat in a new session once its media passes agy's limit"},
+    {"repository":"stablyai/orca","number":44637,"title":"fix(orcad): keep the watcher readiness timeout reason in the preflight error"},
+    {"repository":"rokartur/rscode","number":490,"title":"fix(workbench): draw PNG activity bar icons of extension view containers"},
+    {"repository":"rokartur/rscode","number":1072,"title":"fix(editor): scroll a diff by pressing or dragging its overview ruler"},
+    {"repository":"rokartur/rscode","number":489,"title":"fix(customEditor): open custom editors in the column vscode.openWith asks for"},
+    {"repository":"rokartur/rscode","number":1073,"title":"fix(notebook): stop asking code lens providers for the notebook placeholder"},
+    {"repository":"n8n-io/nod","number":1227,"title":"fix(models): keep the HTTP status and reason when Google Vertex AI model discovery fails"},
+    {"repository":"n8n-io/nod","number":1223,"title":"fix(desktop): submit the Welcome choice once when the engine restarts during setup"},
+    {"repository":"n8n-io/nod","number":1232,"title":"fix(channels): keep the HTTP status when a Telegram attachment download is refused"},
+    {"repository":"n8n-io/nod","number":1234,"title":"fix(web): show the HTTP status and reason when connecting to a server fails"},
+    {"repository":"awslabs/mcp","number":5123,"title":"fix(document-loader): stop the soffice process tree on timeout or cancel"},
+    {"repository":"cdklabs/cdk-from-cfn","number":1370,"title":"fix(java): unwrap conditional resources in addDependency calls"},
+    {"repository":"cdklabs/cdk-from-cfn","number":1369,"title":"fix(python): reference parameters via props in !Not conditions"},
+    {"repository":"cdklabs/cdk-from-cfn","number":1375,"title":"fix: use PascalCase ids for Python parameters and Java mappings"},
+    {"repository":"The-PR-Agent/pr-agent","number":5022,"title":"fix(webhooks): skip automatic commands when the host settings cannot be loaded"},
+    {"repository":"The-PR-Agent/pr-agent","number":5023,"title":"fix(openai): log prompts and responses at DEBUG and honor the message-logging opt-out"},
+    {"repository":"libp2p/js-libp2p","number":3707,"title":"fix(utils): classify IPv6 private ranges by parsed bytes"},
+    {"repository":"libp2p/js-libp2p","number":3708,"title":"fix(gossipsub): clear heartbeat timer on stop"},
+    {"repository":"ministackorg/ministack","number":2745,"title":"fix(cognito): refuse SupportedIdentityProviders names the pool does not have"},
+    {"repository":"ministackorg/ministack","number":2746,"title":"fix(cognito): refuse an AdminLinkProviderForUser source provider the pool does not have"},
+    {"repository":"repowise-dev/repowise","number":5887,"title":"feat(evidence): read hyperfine --export-json results in evidence add"},
+    {"repository":"TabularisDB/tabularis","number":1602,"title":"fix(settings): mark the deprecated built-in driver in the plugins sidebar"},
+    {"repository":"HarnessRouter/harnessrouter","number":718,"title":"fix(ui): trim the username on self-hosted sign-in"}
+  ],
+
   "contact": {
     "email": "mailto:emreocell1219@gmail.com",
     "linkedin": "https://www.linkedin.com/in/emreocell/",

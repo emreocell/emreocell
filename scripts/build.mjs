@@ -1,14 +1,18 @@
 #!/usr/bin/env node
-// Offline, deterministic artwork. Refresh data with activity.mjs before building.
+// Offline, deterministic artwork. Refresh data with activity.mjs and contributions.mjs before building.
 //
-// The whole profile is ONE painted panel (a single virtual canvas with one grainy mesh
-// gradient) that is delivered as a stack of seamless SVG slices. Most of it is a single image;
-// it is only cut where something has to be clickable: each merged PR button and each contact
-// button is its own slice wrapped in a native link, so the interactive area is exactly that
-// button. Every slice paints the same canvas, so the cuts are invisible.
+// The profile follows emreocel.com as ONE rounded panel whose sky fades into night and back:
+//   - Sky:   name, role, toolkit, the paper plane and a cloud bank that dissolves into the night.
+//   - Night: GitHub activity and the open-source contributions, like the site's work section.
+//   - Sky:   the site's footer hands ("The Creation of Adam"), "Let's build it.", the contact
+//            buttons and a cloud bank along the bottom.
+// The panel is delivered as a stack of seamless SVG slices. It is only cut where something has to
+// be clickable (the best/all merged PRs buttons, each merged-PR pill, the "+N" / arrow cells and the
+// contact buttons), so the link area is exactly that button. Every slice paints the same panel in the
+// same coordinates and stretches to fill its box exactly, so the cuts are invisible.
 //
-// Text is measured with real Manrope advances (assets/fonts/manrope-metrics.json), so wrapping
-// and the company wordmark placement are exact without a browser.
+// Text is measured with real Manrope advances (assets/fonts/manrope-metrics.json) and the fixed
+// Geist Mono advance, so the layout is exact without a browser.
 import { readFileSync, mkdirSync, writeFileSync, renameSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,18 +22,28 @@ import { validateContributions } from './contributions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = path => readFileSync(join(root, path), 'utf8');
+const base64 = path => readFileSync(join(root, path)).toString('base64');
 const config = JSON.parse(read('profile.config.json'));
 const bio = config.bio.join(' ');
-const nameBreak = config.name.indexOf(' ');
-const nameLines = nameBreak < 0 ? [config.name, ''] : [config.name.slice(0, nameBreak), config.name.slice(nameBreak + 1)];
 const activity = validateActivity(JSON.parse(read('data/activity.json')));
 if (activity.login !== config.login) throw new Error('Activity and profile logins must match.');
-const C = config.palette;
-const fonts = {
-  full: readFileSync(join(root, 'assets/fonts/manrope-latin.woff2')).toString('base64'), // weights 400-800
-  panel: readFileSync(join(root, 'assets/fonts/manrope-panel.woff2')).toString('base64'), // ASCII, weights 500-650
+
+// The site's palette (emreocel.com styles.css).
+const S = {
+  ink: '#0A0A0B', night: '#0B0B0D', blue: '#2B5CE6', muted: '#777B83', white: '#FFFFFF',
+  skyTop: '#2A60D6', skyBottom: '#78B0EE', duskTop: '#2B4FB4', duskBottom: '#E6A66A',
 };
+const fonts = {
+  full: base64('assets/fonts/manrope-latin.woff2'), // weights 400-800, Turkish letters
+  panel: base64('assets/fonts/manrope-panel.woff2'), // ASCII, weights 500-650
+  mono: base64('assets/fonts/geist-mono-panel.woff2'), // Geist Mono 500: ASCII, middle dot, em dash
+};
+// The site's own pictures (assets/site, downscaled copies of emreocel.com/assets/img).
+// hero-clouds / foot-clouds: strips cut from generated skies (rows 330-710, the shadowed rows 560-710 at .25 height; rows 745-915; see assets/site/README.md)
+const ART_SIZE = { 'hero-clouds': [1536, 268], 'foot-clouds': [1536, 170], 'cloud-puff': [520, 214], 'plane-chrome': [760, 367], 'hand-left': [1337, 490], 'hand-right': [1388, 481] };
+const art = Object.fromEntries(Object.keys(ART_SIZE).map(name => [name, 'data:image/webp;base64,' + base64('assets/site/' + name + '.webp')]));
 const metrics = JSON.parse(read('assets/fonts/manrope-metrics.json'));
+
 const escape = value => String(value).replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
 })[ch]);
@@ -40,35 +54,55 @@ const tag = (name, attributes, content = null) => {
 const group = (attrs, body) => tag('g', attrs, body);
 const rect = attrs => tag('rect', attrs);
 const path = attrs => tag('path', attrs);
-const num = value => +value.toFixed(3);
+const num = value => +(+value).toFixed(3);
 
+const SANS = 'Manrope,Arial,sans-serif', MONO = 'Geist Mono,ui-monospace,Menlo,monospace';
 /** Width of `value` in px for Manrope at `weight` (kerning off, so draw it with NOKERN). */
 const measure = (value, size, weight = 500, tracking = 0) => {
   const table = metrics[String(weight)] || metrics['500'];
   return [...String(value)].reduce((sum, ch) => sum + (table[ch] ?? .58) * size + tracking, 0);
 };
-/** Greedy word wrap into lines no wider than `maxWidth`. */
-const wrap = (value, size, weight, maxWidth) => {
-  const lines = [];
-  let current = '';
-  for (const word of String(value).split(' ')) {
-    const next = current ? current + ' ' + word : word;
-    if (current && measure(next, size, weight) > maxWidth) { lines.push(current); current = word; } else current = next;
-  }
-  return current ? lines.concat(current) : lines;
-};
+/** Geist Mono: every glyph advances .6 em. */
+const measureMono = (value, size, tracking = 0) => [...String(value)].length * (size * .6 + tracking);
 const NOKERN = { style: 'font-kerning:none' };
-
-const text = (x, y, value, size = 24, extra = {}) => tag('text', {
-  x, y, fill: C.cloud, 'font-size': size, 'font-family': 'Manrope,Arial,sans-serif',
-  ...extra,
+const text = (x, y, value, size, extra = {}) => tag('text', {
+  x: num(x), y: num(y), fill: S.white, 'font-size': num(size), 'font-family': SANS, 'font-weight': 500, ...extra,
 }, escape(value));
-const label = (x, y, value, size = 20, extra = {}) => text(x, y, value, size, {
-  fill: C.muted, 'font-weight': 500, 'letter-spacing': 2, ...extra,
+const mono = (x, y, value, size, extra = {}) => tag('text', {
+  x: num(x), y: num(y), fill: S.white, 'font-size': num(size), 'font-family': MONO, 'font-weight': 500, ...extra,
+}, escape(value));
+// Pictures are only embedded in the slices they show in (`win`: the slice's window), to keep each slice small.
+let win = null;
+const shows = (x, y, w, h) => !win || (x < win.x0 + win.w && x + w > win.x0 && y < win.y0 + win.h && y + h > win.y0);
+const image = (name, x, y, width, extra = {}) => {
+  const height = width * ART_SIZE[name][1] / ART_SIZE[name][0];
+  return shows(x, y, width, height) ? tag('image', {
+    href: art[name], x: num(x), y: num(y), width: num(width), height: num(height), preserveAspectRatio: 'none', ...extra,
+  }) : '';
+};
+/** The same picture, mirrored around its own vertical axis. */
+const mirrored = (name, x, y, width, extra = {}) => {
+  const picture = image(name, x, y, width, extra);
+  return picture && group({ transform: 'translate(' + num(2 * x + width) + ' 0) scale(-1 1)' }, picture);
+};
+/** The site's diagonal arrow (M4 12 12 4 M6 4h6v6 on a 16 grid), drawn in a size x size box. */
+const arrow = (x, y, size, color = S.white, opacity = 1) => path({
+  d: 'M' + num(x + size * .25) + ' ' + num(y + size * .75) + 'L' + num(x + size * .75) + ' ' + num(y + size * .25)
+    + 'M' + num(x + size * .375) + ' ' + num(y + size * .25) + 'H' + num(x + size * .75) + 'V' + num(y + size * .625),
+  fill: 'none', stroke: color, 'stroke-opacity': opacity, 'stroke-width': num(Math.max(1.4, size * .11)),
+  'stroke-linecap': 'round', 'stroke-linejoin': 'round',
 });
-const line = (y, width, inset) => tag('line', {
-  x1: inset, y1: y, x2: width - inset, y2: y, stroke: C.cloud, 'stroke-opacity': .16,
-});
+const hline = (x1, x2, y, opacity = .09) => tag('line', { x1: num(x1), y1: num(y), x2: num(x2), y2: num(y), stroke: S.white, 'stroke-opacity': opacity });
+/** The site's eyebrow: a small rounded square, then an upper-case mono label. */
+const eyebrow = (x, y, value, size, { opacity = .55, square = S.blue, anchor = 'start' } = {}) => {
+  const sq = size * .55, gap = size * .8, tracking = size * .08;
+  const label = value.toUpperCase();
+  const width = sq + gap + measureMono(label, size, tracking);
+  const left = anchor === 'middle' ? x - width / 2 : x;
+  return rect({ x: num(left), y: num(y - size * .36 - sq / 2), width: num(sq), height: num(sq), rx: num(sq * .28), fill: square })
+    + mono(left + sq + gap, y, label, size, { 'fill-opacity': opacity, 'letter-spacing': num(tracking) });
+};
+
 const formatDate = date => new Intl.DateTimeFormat('en-GB', {
   day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
 }).format(new Date(date)).toUpperCase();
@@ -76,12 +110,11 @@ const updated = formatDate(activity.updatedAt) + ' · ' + activity.updatedAt.sli
 const range = formatDate(activity.range.from) + ' — ' + formatDate(activity.range.to);
 const count = new Intl.NumberFormat('en-US').format(activity.totalContributions);
 const title = config.name + ' — ' + config.role + ' at ' + config.company;
-const description = bio + ' Toolkit: ' + config.tools.map(t => t.name).join(', ')
-  + '. ' + count + ' GitHub contributions in the last 365 days. Snapshot: ' + updated + '.';
+const city = config.location.split(',')[0].trim();
+const description = config.credential + ', ' + config.location + '. Toolkit: ' + config.tools.map(t => t.name).join(', ') + '.';
 const icons = config.tools.map(tool => {
   if (!/^[a-z0-9-]+$/.test(tool.slug)) throw new Error('Invalid icon slug.');
-  const source = read('assets/icons/' + tool.slug + '.svg');
-  const match = source.match(/<path d="([^"]+)"/);
+  const match = read('assets/icons/' + tool.slug + '.svg').match(/<path d="([^"]+)"/);
   if (!match) throw new Error('Missing icon path: ' + tool.slug);
   return { ...tool, d: match[1] };
 });
@@ -91,11 +124,10 @@ const brand = {
   d: brandSource.match(/ d="([^"]+)"/)[1],
   box: brandSource.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1, 3).map(Number),
 };
-const wordmark = (x, baseline, height, fill = C.cloud) => {
-  const scale = height / brand.box[1];
-  return group({ transform: 'translate(' + x.toFixed(2) + ' ' + (baseline - height).toFixed(2) + ') scale(' + scale.toFixed(5) + ')',
-    'aria-label': config.company }, path({ d: brand.d, 'fill-rule': 'evenodd', fill }));
-};
+const wordmark = (x, baseline, height, fill = S.white) => group({
+  transform: 'translate(' + num(x) + ' ' + num(baseline - height) + ') scale(' + num(height / brand.box[1]) + ')',
+  'aria-label': config.company,
+}, path({ d: brand.d, 'fill-rule': 'evenodd', fill }));
 const wordmarkWidth = height => height * brand.box[0] / brand.box[1];
 
 // ---- Projects -------------------------------------------------------------------------------
@@ -107,10 +139,9 @@ try {
   contributions = validateContributions(JSON.parse(read('data/contributions.json')));
   if (contributions.login !== config.login) contributions = null;
 } catch { contributions = null; }
-const PILLS = 5; // PR pills shown per project; more than that and the sixth cell shows "+N" (N = total - 5)
-const SLOTS = PILLS + 1; // cells per open-source row
-const searchUrl = repository => 'https://github.com/search?q='
-  + encodeURIComponent('is:pr author:' + config.login + ' is:merged -user:' + config.login + ' sort:updated-desc repo:' + repository)
+const PILLS = 4; // PR pills per full row; the fifth cell is "+N" (more merged PRs) or an arrow to all of them
+const searchUrl = repositories => 'https://github.com/search?q='
+  + encodeURIComponent('is:pr author:' + config.login + ' is:merged sort:updated-desc ' + repositories.map(r => 'repo:' + r).join(' '))
   + '&type=pullrequests';
 
 const projects = config.openSource.map(entry => {
@@ -141,12 +172,12 @@ const projects = config.openSource.map(entry => {
     ...ordered.map(number => ({ number, repository: entry.repository, url: pullUrl(entry.repository, number) })),
     ...also.flatMap(a => a.prs.map(number => ({ number, repository: a.repository, url: pullUrl(a.repository, number) }))),
   ];
-  const shown = prs.length > PILLS ? prs.slice(0, PILLS) : prs;
+  const shown = prs.slice(0, PILLS);
+  const repositories = [entry.repository, ...also.map(a => a.repository)];
   return {
-    ...entry, logoData: readFileSync(join(root, 'assets/logos/' + entry.logo + '.webp')).toString('base64'),
+    ...entry, logoData: base64('assets/logos/' + entry.logo + '.webp'),
     slug: entry.repository.replace('/', '-').toLowerCase(), prs, shown, extra: prs.length - shown.length,
-    searchUrl: searchUrl(entry.repository),
-    repositories: [entry.repository, ...also.map(a => a.repository)],
+    searchUrl: searchUrl(repositories), repositories,
   };
 });
 // The header shows the owner's real totals from the daily snapshot as a milestone ("200+ merged PRs",
@@ -158,408 +189,436 @@ const projectTotal = milestone(contributions?.totals?.repositories ?? projects.l
 const mergedSearchUrl = 'https://github.com/search?q='
   + encodeURIComponent('author:' + config.login + ' is:pr is:merged -user:' + config.login)
   + '&type=pullrequests';
+const siteLabel = config.contact.site.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const contacts = [
   { key: 'talk', label: 'Let’s talk', href: config.contact.email, primary: true },
+  { key: 'site', label: siteLabel, short: 'Website', href: config.contact.site },
   { key: 'linkedin', label: 'LinkedIn', href: config.contact.linkedin },
-  { key: 'site', label: config.contact.site.replace(/^https?:\/\//, '').replace(/\/$/, ''), href: config.contact.site },
   { key: 'website', label: config.company, href: config.contact.website, logo: true },
 ];
+// Only the "featured" projects get a row; the rest are in the plain-text list and on the best page.
+const featured = projects.filter(p => p.featured);
+if (!featured.length) throw new Error('Mark at least one open-source project "featured" in profile.config.json.');
+// "Best merged PRs": a hand-picked list ("best" in the config: repository, number, title), rendered
+// as best-prs.md. GitHub search cannot pick single PRs, so the list lives in this repository.
+const BEST_PAGE = 'best-prs.md';
+const bestUrl = 'https://github.com/' + config.login + '/' + config.login + '/blob/main/' + BEST_PAGE;
+const best = (config.best ?? []).map(b => {
+  const project = projects.find(p => p.repositories.includes(b?.repository));
+  if (!project || !Number.isInteger(b.number) || b.number < 1 || typeof b.title !== 'string' || !b.title.trim()) {
+    throw new Error('Invalid "best" entry in profile.config.json (repository of a listed project, number, title).');
+  }
+  return { ...b, project, url: 'https://github.com/' + b.repository + '/pull/' + b.number };
+});
+if (!best.length) throw new Error('List at least one pull request under "best" in profile.config.json.');
 
-// ---- Shared painting ------------------------------------------------------------------------
+// ---- Panel ----------------------------------------------------------------------------------
+//
+// The panel is { H, stops, art } in the platform's coordinates: one rounded rectangle from y = 0 to
+// H. `stops` are the background's [y, colour] stops (sky -> night -> sky), `art` places the pictures.
+// Every slice clips to the panel's rounded rectangle, so only the very top and bottom are rounded.
 
-function defs(w, h, corners, fontData) {
-  const stop = (offset, color, opacity = 1) => tag('stop', {
-    offset, 'stop-color': color, 'stop-opacity': opacity,
-  });
-  const radial = (id, stops) => tag('radialGradient', { id }, stops);
-  const R = 24, { tl = 0, tr = 0, bl = 0, br = 0 } = corners;
-  const r = k => k ? R : 0;
-  const clip = 'M0 ' + r(tl) + (tl ? 'A' + R + ' ' + R + ' 0 0 1 ' + R + ' 0' : '') + 'H' + num(w - r(tr))
-    + (tr ? 'A' + R + ' ' + R + ' 0 0 1 ' + num(w) + ' ' + R : '') + 'V' + num(h - r(br))
-    + (br ? 'A' + R + ' ' + R + ' 0 0 1 ' + num(w - R) + ' ' + num(h) : '') + 'H' + r(bl)
-    + (bl ? 'A' + R + ' ' + R + ' 0 0 1 0 ' + num(h - R) : '') + 'Z';
-  return tag('defs', {}, [
-    fontData ? tag('style', {}, '@font-face{font-family:Manrope;src:url(data:font/woff2;base64,' + fontData
-      + ') format("woff2");font-style:normal;font-weight:400 800;}text{font-kerning:normal;}') : '',
-    radial('atmosphere', stop('0%', '#27435D', .65) + stop('55%', '#10283E', .35) + stop('100%', C.ink, 0)),
-    radial('powder', stop('0%', '#CDE5F5') + stop('28%', '#9EC5E3', .92) + stop('62%', '#426C94', .68) + stop('100%', '#133756', 0)),
-    radial('pearl', stop('0%', '#F4F6F7', .95) + stop('30%', '#D3E7F6', .85) + stop('70%', '#6D95B8', .38) + stop('100%', '#1D3B55', 0)),
-    radial('blush', stop('0%', '#C6B7B9', .48) + stop('60%', '#74717E', .20) + stop('100%', C.ink, 0)),
-    radial('bottom', stop('0%', '#426986', .35) + stop('65%', '#1F3F5B', .16) + stop('100%', C.ink, 0)),
-    tag('linearGradient', { id: 'shade' }, stop('0%', C.ink) + stop('44%', C.ink, .86) + stop('72%', C.ink, .20) + stop('100%', C.ink, 0)),
-    tag('linearGradient', { id: 'fade', x1: '0', y1: '0', x2: '0', y2: '1' },
-      stop('0%', C.ink, 0) + stop('56%', C.ink, 0) + stop('100%', C.ink)),
-    tag('filter', { id: 'blur', x: '-30%', y: '-30%', width: '160%', height: '160%', 'color-interpolation-filters': 'sRGB' },
-      tag('feGaussianBlur', { stdDeviation: 24 })),
-    tag('filter', { id: 'scrim', x: '-30%', y: '-120%', width: '160%', height: '340%', 'color-interpolation-filters': 'sRGB' },
-      tag('feGaussianBlur', { stdDeviation: 20 })),
-    tag('filter', { id: 'grain', x: '0%', y: '0%', width: '100%', height: '100%' }, [
-      tag('feTurbulence', { type: 'fractalNoise', baseFrequency: '.44', numOctaves: 2, stitchTiles: 'stitch', seed: 17 }),
-      tag('feColorMatrix', { type: 'saturate', values: 0 }),
-      tag('feComponentTransfer', {}, tag('feFuncA', { type: 'linear', slope: .7 })),
-    ].join('')),
-    tag('clipPath', { id: 'canvas' }, path({ d: clip })),
-    tag('clipPath', { id: 'tile', clipPathUnits: 'objectBoundingBox' }, rect({ width: 1, height: 1, rx: .24 })),
-  ].join(''));
-}
+const radius = m => m ? 36 : 30; // the mobile canvas is shown smaller, so its corners are larger
 
-/** The grainy mesh gradient in the panel's virtual coordinates. */
-const mesh = placement => group({ transform: placement }, [
-  tag('ellipse', { cx: 870, cy: 300, rx: 610, ry: 430, fill: 'url(#atmosphere)' }),
-  group({ filter: 'url(#blur)' }, [
-    tag('ellipse', { cx: 1105, cy: 245, rx: 405, ry: 450, transform: 'rotate(36 1105 245)', fill: 'url(#powder)' }),
-    tag('ellipse', { cx: 995, cy: 300, rx: 165, ry: 345, transform: 'rotate(43 995 300)', fill: 'url(#pearl)' }),
-    tag('ellipse', { cx: 1240, cy: 70, rx: 350, ry: 210, fill: 'url(#blush)' }),
-    tag('ellipse', { cx: 1080, cy: 600, rx: 410, ry: 150, transform: 'rotate(-28 1080 600)', fill: C.ink, opacity: .94 }),
-    path({ d: 'M1040 -100C710 62 832 232 1033 306C1180 360 1330 288 1360 560L1550 560L1550 -100Z', fill: C.ink, opacity: .94 }),
-    tag('ellipse', { cx: 860, cy: 490, rx: 175, ry: 100, fill: 'url(#powder)', opacity: .50 }),
-  ].join('')),
-].join(''));
-
-/** One painting for the whole panel; each slice shows its own window of it. */
-function painting(P, win) {
-  const m = P.mobile;
+function panelDefs(P, panel) {
+  const stop = (offset, color, opacity = 1) => tag('stop', { offset, 'stop-color': color, 'stop-opacity': opacity });
+  const { H, stops, art } = panel;
   return [
-    rect({ x: win.x0, y: win.y0, width: win.w, height: win.h, fill: C.ink }),
-    mesh(m ? 'translate(-250 20) scale(.94)' : 'translate(40 -190)'),
-    rect({ width: P.W, height: m ? 658 : 420, fill: 'url(#shade)', opacity: m ? .68 : .74 }),
-    rect({ width: P.W, height: m ? 678 : 440, fill: 'url(#fade)' }),
-    ...(P.scrims || []).map(k => rect({ x: k.x, y: k.y, width: k.w, height: k.h, rx: k.h / 2, fill: C.ink, opacity: k.opacity, filter: 'url(#scrim)' })),
-    // a second, calmer glow behind the open-source rows, mirrored so its core sits mid-row where the
-    // name cell is a single image: the narrow pill slices (cut at fractional pixels) stay on a dark ground
-    group({ opacity: .46 }, mesh('translate(' + P.W + ' 0) scale(-1 1) translate(' + Math.round(P.W * (m ? .76 : .66) - 1105 * (m ? .8 : 1)) + ' ' + (P.rowsTop + (m ? 60 : 30)) + ') scale(' + (m ? .8 : 1) + ')')),
-    rect({ x: 0, y: P.rowsTop - 40, width: P.W, height: P.H - P.rowsTop + 40, fill: 'url(#shade)', opacity: m ? .3 : .22 }),
-    tag('ellipse', { cx: P.W * .95, cy: P.H + 40, rx: P.W * .62, ry: 330, fill: 'url(#bottom)', opacity: .7 }),
-    // The grain must be generated for the SAME rectangle in every slice (the noise is stitched to the
-    // size of its region); a per-slice rectangle gives each slice a different texture, which soft-light
-    // makes visible as rectangles on the bright glow.
-    rect({ x: 0, y: 0, width: P.W, height: P.H, filter: 'url(#grain)', opacity: .52, style: 'mix-blend-mode:soft-light' }),
-    rect({ x: 0, y: 0, width: P.W, height: P.H, filter: 'url(#grain)', opacity: .07 }),
+    tag('linearGradient', { id: 'bg', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 0, y2: H },
+      stops.map(([y, color]) => stop(num(100 * y / H) + '%', color)).join('')),
+    tag('radialGradient', { id: 'glow' }, stop('0%', S.white, .30) + stop('45%', S.white, .10) + stop('100%', S.white, 0)),
+    tag('radialGradient', { id: 'starglow' }, stop('0%', S.white, .55) + stop('100%', S.white, 0)),
+    tag('radialGradient', { id: 'nightglow' }, stop('0%', S.blue, .26) + stop('55%', S.blue, .07) + stop('100%', S.blue, 0)),
+    tag('filter', { id: 'lift', x: '-20%', y: '-60%', width: '140%', height: '260%', 'color-interpolation-filters': 'sRGB' },
+      tag('feDropShadow', { dx: 0, dy: 10, stdDeviation: 14, 'flood-color': '#081850', 'flood-opacity': .22 })),
+    tag('filter', { id: 'halo', x: '-10%', y: '-40%', width: '120%', height: '180%', 'color-interpolation-filters': 'sRGB' },
+      tag('feDropShadow', { dx: 0, dy: 2, stdDeviation: 16, 'flood-color': '#102C96', 'flood-opacity': .38 })),
+    tag('filter', { id: 'hand', x: '-10%', y: '-20%', width: '120%', height: '160%', 'color-interpolation-filters': 'sRGB' },
+      tag('feDropShadow', { dx: 0, dy: 24, stdDeviation: 18, 'flood-color': '#14143C', 'flood-opacity': .35 })),
+    tag('filter', { id: 'grain', x: '0%', y: '0%', width: '100%', height: '100%' }, [
+      tag('feTurbulence', { type: 'fractalNoise', baseFrequency: '.8', numOctaves: 2, stitchTiles: 'stitch', seed: 7 }),
+      tag('feColorMatrix', { type: 'saturate', values: 0 }),
+      tag('feComponentTransfer', {}, tag('feFuncA', { type: 'linear', slope: .6 })),
+    ].join('')),
+    tag('clipPath', { id: 'panel' }, rect({ x: 0, y: 0, width: P.W, height: H, rx: radius(P.mobile) })),
+    tag('clipPath', { id: 'tile', clipPathUnits: 'objectBoundingBox' }, rect({ width: 1, height: 1, rx: .27 })),
   ].join('');
 }
 
-/** A seamless slice (x0, y0, w, h) of the panel, with its share of the outline and its content. */
-function slice(P, win, items, { label: aria = '', desc = '', fullFont = false } = {}) {
-  const { x0, y0, w, h } = win;
-  const R = 24, s = .5;
-  const left = x0 === 0, right = Math.abs(x0 + w - P.W) < .01, top = y0 === 0, bottom = Math.abs(y0 + h - P.H) < .01;
-  const corners = { tl: top && left, tr: top && right, bl: bottom && left, br: bottom && right };
-  const outline = [
-    left ? 'M' + s + ' ' + (corners.tl ? R : 0) + 'V' + num(h - (corners.bl ? R : 0)) : '',
-    right ? 'M' + num(w - s) + ' ' + (corners.tr ? R : 0) + 'V' + num(h - (corners.br ? R : 0)) : '',
-    top ? 'M' + (corners.tl ? R : 0) + ' ' + s + 'H' + num(w - (corners.tr ? R : 0)) : '',
-    bottom ? 'M' + (corners.bl ? R : 0) + ' ' + num(h - s) + 'H' + num(w - (corners.br ? R : 0)) : '',
-    corners.tl ? 'M' + s + ' ' + R + 'A' + (R - s) + ' ' + (R - s) + ' 0 0 1 ' + R + ' ' + s : '',
-    corners.tr ? 'M' + num(w - R) + ' ' + s + 'A' + (R - s) + ' ' + (R - s) + ' 0 0 1 ' + num(w - s) + ' ' + R : '',
-    corners.br ? 'M' + num(w - s) + ' ' + num(h - R) + 'A' + (R - s) + ' ' + (R - s) + ' 0 0 1 ' + num(w - R) + ' ' + num(h - s) : '',
-    corners.bl ? 'M' + R + ' ' + num(h - s) + 'A' + (R - s) + ' ' + (R - s) + ' 0 0 1 ' + s + ' ' + num(h - R) : '',
+/**
+ * Stars in the band [y0, y1]: deterministic (seeded), brighter towards the darker end (`dark`: 'top'
+ * or 'bottom'). Only the stars inside the current slice are written.
+ */
+function stars(P, { y0, y1, dark, seed }) {
+  let state = seed;
+  const random = () => { state = (state + 0x6D2B79F5) | 0; let t = Math.imul(state ^ state >>> 15, 1 | state); t ^= t + Math.imul(t ^ t >>> 7, 61 | t); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const scale = P.mobile ? 1.35 : 1, count = Math.round(P.W * (y1 - y0) / (P.mobile ? 2600 : 3400));
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const x = random() * P.W, along = random(), y = y0 + along * (y1 - y0);
+    const depth = dark === 'top' ? 1 - along : along; // 1 at the dark end
+    const size = random(), twinkle = random();
+    if (twinkle > .4 + .6 * depth) continue; // thinner towards the light
+    const r = (size > .93 ? 1.5 : size > .7 ? 1.05 : .7) * scale;
+    if (!shows(x - 6, y - 6, 12, 12)) continue;
+    const opacity = num(.35 + .6 * depth * (.4 + .6 * random()));
+    if (size > .93) out.push(tag('circle', { cx: num(x), cy: num(y), r: num(5 * scale), fill: 'url(#starglow)', opacity }));
+    out.push(tag('circle', { cx: num(x), cy: num(y), r: num(r), fill: S.white, opacity }));
+  }
+  return out.join('');
+}
+
+/** The panel's background, in panel coordinates. */
+function painting(P, panel) {
+  const { W, mobile: m } = P, { H, art } = panel;
+  const { sky, night, foot } = art;
+  return [
+    rect({ x: 0, y: 0, width: W, height: H, fill: 'url(#bg)' }),
+    // sky: the cloud bank (its picture darkens into the navy by itself; only the slices it reaches carry it),
+    // light from the top right, a small cloud, the paper plane
+    shows(sky.clouds.x, sky.clouds.y, sky.clouds.w, sky.clouds.h)
+      ? image('hero-clouds', sky.clouds.x, sky.clouds.y, sky.clouds.w, { height: num(sky.clouds.h) }) : '',
+    tag('ellipse', { cx: num(W * .8), cy: m ? 50 : 40, rx: num(W * .55), ry: m ? 360 : 300, fill: 'url(#glow)' }),
+    image('cloud-puff', ...sky.puff, { opacity: .95 }),
+    image('plane-chrome', ...sky.plane),
+    stars(P, foot.stars),
+    // night: the site card's blue glows
+    tag('ellipse', { cx: num(W * .92), cy: night.top + (m ? 160 : 110), rx: num(W * .5), ry: m ? 300 : 260, fill: 'url(#nightglow)' }),
+    tag('ellipse', { cx: num(W * .06), cy: night.end - 30, rx: num(W * .45), ry: m ? 260 : 200, fill: 'url(#nightglow)', opacity: .5 }),
+    // footer: the site's hands, then clouds along the bottom
+    tag('ellipse', { cx: num(W * .5), cy: foot.glowY, rx: num(W * .6), ry: m ? 320 : 260, fill: 'url(#glow)', opacity: .55 }),
+    image('hand-left', foot.left, foot.handsY, foot.handW, { filter: 'url(#hand)' }),
+    image('hand-right', foot.right, foot.handsY, foot.handW, { filter: 'url(#hand)' }),
+    image('foot-clouds', foot.strip.x, foot.strip.y, foot.strip.w),
+    // the grain covers the SAME rectangle in every slice, so neighbouring slices continue one texture
+    rect({ x: 0, y: 0, width: W, height: H, filter: 'url(#grain)', opacity: .22, style: 'mix-blend-mode:soft-light' }),
   ].join('');
+}
+
+/** A seamless slice (x0, y0, w, h) of the panel. */
+function slice(P, panel, window, items, { label: aria = '', desc = '', fullFont = false } = {}) {
+  win = window;
+  const { x0, y0, w, h } = window;
+  const useSans = items.includes('font-family="Manrope'), useMono = items.includes('font-family="Geist Mono');
+  const faces = [
+    useSans ? '@font-face{font-family:Manrope;src:url(data:font/woff2;base64,' + (fullFont ? fonts.full : fonts.panel)
+      + ') format("woff2");font-weight:' + (fullFont ? '400 800' : '500 650') + ';}' : '',
+    useMono ? '@font-face{font-family:"Geist Mono";src:url(data:font/woff2;base64,' + fonts.mono + ') format("woff2");font-weight:500;}' : '',
+  ].join('');
+  // preserveAspectRatio="none": when the browser rounds a slice's box to whole pixels, the slice
+  // stretches by that fraction instead of leaving a transparent hairline at its edge.
   return '<?xml version="1.0" encoding="UTF-8"?>\n' + tag('svg', {
-    xmlns: 'http://www.w3.org/2000/svg', width: num(w), height: num(h), viewBox: '0 0 ' + num(w) + ' ' + num(h),
+    xmlns: 'http://www.w3.org/2000/svg', width: num(w), height: num(h), viewBox: '0 0 ' + num(w) + ' ' + num(h), preserveAspectRatio: 'none',
     ...(aria ? { role: 'img', 'aria-label': aria } : { 'aria-hidden': 'true' }),
   }, [
     desc ? tag('title', {}, escape(aria)) + tag('desc', {}, escape(desc)) : '',
-    defs(w, h, corners, items.includes('<text') ? (fullFont ? fonts.full : fonts.panel) : null),
-    group({ 'clip-path': 'url(#canvas)' }, group({ transform: 'translate(' + num(-x0) + ' ' + num(-y0) + ')' }, painting(P, win) + items)),
-    path({ d: outline, fill: 'none', stroke: C.cloud, 'stroke-opacity': .10 }),
+    tag('defs', {}, (faces ? tag('style', {}, faces + 'text{font-kerning:normal}') : '') + panelDefs(P, panel)),
+    group({ transform: 'translate(' + num(-x0) + ' ' + num(-y0) + ')' },
+      group({ 'clip-path': 'url(#panel)' }, painting(P, panel) + items)),
   ].join('\n')) + '\n';
 }
 
-const arrow = (x, y, size, color = C.powder) => path({
-  d: 'M' + x + ' ' + (y + size) + 'L' + (x + size) + ' ' + y + 'M' + (x + size * .12) + ' ' + y + 'H' + (x + size) + 'V' + (y + size * .88),
-  fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-});
+// ---- Pieces ---------------------------------------------------------------------------------
 
 /** A project logo as a rounded tile with a hairline ring. */
 const logoTile = (project, x, y, size) => tag('image', {
-  href: 'data:image/webp;base64,' + project.logoData, x, y, width: size, height: size, 'clip-path': 'url(#tile)',
-}) + rect({ x: x + .5, y: y + .5, width: size - 1, height: size - 1, rx: size * .24, fill: 'none', stroke: C.cloud, 'stroke-opacity': .22 });
+  href: 'data:image/webp;base64,' + project.logoData, x: num(x), y: num(y), width: size, height: size, 'clip-path': 'url(#tile)',
+}) + rect({ x: num(x + .5), y: num(y + .5), width: size - 1, height: size - 1, rx: num(size * .27), fill: 'none', stroke: S.white, 'stroke-opacity': .14 });
 
-// ---- Top block: the one-piece composition ---------------------------------------------------
+const mergeIcon = (x, y, size, opacity = .55) => group({ transform: 'translate(' + num(x) + ' ' + num(y) + ') scale(' + num(size / 16) + ')',
+  fill: 'none', stroke: S.white, 'stroke-opacity': opacity, 'stroke-width': 1.6, 'stroke-linecap': 'round' }, [
+  tag('circle', { cx: 4, cy: 3, r: 2 }), tag('circle', { cx: 4, cy: 13, r: 2 }), tag('circle', { cx: 12, cy: 8, r: 2 }),
+  path({ d: 'M4 5V11M4 5C4 7.6 6.6 8 10 8' }),
+].join(''));
 
-function toolkit(width, mobile, labelY, iconY, nameY) {
-  const inset = mobile ? 40 : 64;
-  const iconSize = mobile ? 44 : 46;
-  const span = (width - inset * 2) / icons.length;
-  return label(inset, labelY, 'A FOCUSED TOOLKIT', mobile ? 20 : 17) + icons.map((icon, i) => {
-    const center = inset + span * (i + .5);
-    const size = iconSize * (icon.opticalScale || 1);
-    const top = iconY + (iconSize - size) / 2;
-    return group({ 'aria-label': icon.name }, [
-      group({ transform: 'translate(' + (center - size / 2) + ' ' + top + ') scale(' + size / 24 + ')' },
-        path({ d: icon.d, fill: '#FFFFFF' })),
-      text(center, nameY, icon.name, mobile ? 19 : 20, {
-        'text-anchor': 'middle', fill: C.muted, 'font-weight': 500,
-      }),
-    ].join(''));
-  }).join('');
+/** The site's mono pill (".oss-list a"): hairline border, faint fill. */
+const pillShell = (x, y, w, h) => rect({ x: num(x), y: num(y), width: num(w), height: num(h), rx: num(h / 2), fill: S.white, 'fill-opacity': .045, stroke: S.white, 'stroke-opacity': .16 });
+
+function prPill(x, y, w, h, number, m) {
+  const label = '#' + number;
+  const size = m ? 16.5 : 15.5, icon = m ? 0 : 14, gap = 8, arrowSize = m ? 0 : 14;
+  const content = (icon ? icon + gap : 0) + measureMono(label, size) + (arrowSize ? gap - 3 + arrowSize : 0);
+  const left = x + (w - content) / 2, middle = y + h / 2;
+  return pillShell(x, y, w, h)
+    + (icon ? mergeIcon(left, middle - icon / 2, icon) : '')
+    + mono(left + (icon ? icon + gap : 0), middle + size * .35, label, size)
+    + (arrowSize ? arrow(left + content - arrowSize, middle - arrowSize / 2, arrowSize, S.white, .6) : '');
+}
+/**
+ * The row's last pill, the same size as the PR pills: "+N ↗" for the merged PRs that did not fit,
+ * or just "↗" when every merged PR is shown. Either way it opens all of the project's merged PRs.
+ */
+function endPill(x, y, w, h, extra, m) {
+  const label = extra ? '+' + extra : '';
+  const size = m ? 16.5 : 15.5, a = label ? (m ? 15 : 14) : (m ? 19 : 17), gap = label ? 5 : 0;
+  const content = (label ? measureMono(label, size) : 0) + gap + a;
+  const left = x + (w - content) / 2, middle = y + h / 2;
+  return pillShell(x, y, w, h)
+    + (label ? mono(left, middle + size * .35, label, size) : '')
+    + arrow(left + content - a, middle - a / 2, a, S.white, label ? .6 : .85);
+}
+/** A header button: the site's blue pill (primary) or the glass pill, with the diagonal arrow. */
+function linkPill(x, y, w, h, label, size, primary) {
+  const a = size * .8, content = measure(label, size, 600) + 7 + a;
+  const left = x + (w - content) / 2, middle = y + h / 2;
+  return (primary
+    ? rect({ x: num(x), y: num(y), width: num(w), height: h, rx: h / 2, fill: S.blue, filter: 'url(#lift)' })
+    : pillShell(x, y, w, h))
+    + text(left, middle + size * .36, label, size, { 'font-weight': 600, ...NOKERN })
+    + arrow(left + content - a, middle - a / 2, a, S.white, primary ? 1 : .75);
 }
 
-function calendar(x, y, width, mobile) {
-  const gap = mobile ? 3 : 4.5;
+const CAL_COLORS = ['#18191E', '#1D3A86', '#2B5CE6', '#6F96F3', '#D2DEFB']; // the site's blue, faint to bright
+function calendar(x, y, width, m) {
+  const gap = m ? 2.6 : 3.6;
   const step = (width + gap) / activity.weeks.length;
   const size = step - gap;
-  const colors = ['#152736', '#355574', '#6286A8', '#8AB1D2', '#D0E8F8'];
   const nonzero = activity.weeks.flatMap(w => w.contributionDays).map(d => d.contributionCount)
     .filter(n => n > 0).sort((a, b) => a - b);
   const quantile = p => nonzero[Math.min(nonzero.length - 1, Math.floor(nonzero.length * p))] || 1;
   const thresholds = [.25, .5, .75].map(quantile);
   const level = n => n === 0 ? 0 : 1 + thresholds.filter(t => n > t).length;
-  const cells = activity.weeks.map((week, wi) => week.contributionDays.map(day => {
-    return tag('rect', {
-      x: (x + wi * step).toFixed(2), y: (y + day.weekday * step).toFixed(2),
-      width: size.toFixed(2), height: size.toFixed(2), rx: mobile ? 1.3 : 2.2,
-      fill: colors[level(day.contributionCount)],
-    }, tag('title', {}, day.date + ': ' + day.contributionCount + ' contributions'));
-  }).join('')).join('');
-  const legendY = y + step * 7 + (mobile ? 30 : 32);
-  const square = mobile ? 12 : 13;
-  const legendX = x + width - (5 * (square + 6) + (mobile ? 59 : 48));
-  const legend = text(legendX - 12, legendY + square - 2, 'Less', mobile ? 19 : 16, { 'text-anchor': 'end', fill: C.muted })
-    + colors.map((color, i) => rect({ x: legendX + i * (square + 6), y: legendY, width: square, height: square, rx: 2, fill: color })).join('')
-    + text(x + width, legendY + square - 2, 'More', mobile ? 19 : 16, { 'text-anchor': 'end', fill: C.muted });
-  return { svg: cells + legend, bottom: legendY + square };
+  const svg = activity.weeks.map((week, wi) => week.contributionDays.map(day => tag('rect', {
+    x: num(x + wi * step), y: num(y + day.weekday * step), width: num(size), height: num(size), rx: m ? 1.6 : 2.4,
+    fill: CAL_COLORS[level(day.contributionCount)],
+  }, tag('title', {}, day.date + ': ' + day.contributionCount + ' contributions'))).join('')).join('');
+  return { svg, height: step * 7 - gap };
+}
+function legend(xRight, y, square, size) {
+  const gap = square * .42, labelGap = size * .8, tracking = size * .06;
+  let x = xRight - measureMono('MORE', size, tracking);
+  const out = [mono(x, y, 'MORE', size, { 'fill-opacity': .42, 'letter-spacing': num(tracking) })];
+  x -= labelGap + CAL_COLORS.length * (square + gap) - gap;
+  CAL_COLORS.forEach((c, i) => out.push(rect({ x: num(x + i * (square + gap)), y: num(y - size * .36 - square / 2), width: square, height: square, rx: 2, fill: c })));
+  out.push(mono(x - labelGap, y, 'LESS', size, { 'fill-opacity': .42, 'letter-spacing': num(tracking), 'text-anchor': 'end' }));
+  return out.join('');
 }
 
 /** "Full Stack Developer at" + the company wordmark on one baseline. */
 function roleLine(x, baseline, size, logoHeight) {
   const lead = config.role + ' at';
-  const textWidth = measure(lead, size, 500);
-  return text(x, baseline, lead, size, { fill: C.powder, 'font-weight': 500, ...NOKERN })
-    + wordmark(x + textWidth + size * .34, baseline + logoHeight * .04, logoHeight);
+  return text(x, baseline, lead, size, NOKERN)
+    + wordmark(x + measure(lead, size, 500) + size * .34, baseline + logoHeight * .04, logoHeight);
 }
 
-/** Total width of the role line (text + gap + wordmark), to right-align it. */
-const roleWidth = (size, logoHeight) => measure(config.role + ' at', size, 500) + size * .34 + wordmarkWidth(logoHeight);
-
-function topBlock(P) {
-  const { W, mobile: m, inset } = P;
-  const cal = calendar(inset, m ? 986 : 758, W - 2 * inset, m);
-  const lowest = cal.bottom + (m ? 42 : 40);
-  const header = lowest + (m ? 38 : 37); // divider
-  const items = m ? [
-    label(inset, 58, config.credential.toUpperCase(), 19),
-    text(inset - 4, 178, nameLines[0], 108, { 'font-weight': 650, 'letter-spacing': -4.5 }),
-    text(inset - 4, 296, nameLines[1] + '.', 108, { 'font-weight': 650, 'letter-spacing': -4.5 }),
-    roleLine(inset, 350, 24, 22),
-    text(inset, 390, config.location, 21, { fill: C.muted }),
-    text(inset, 466, config.headline[0], 34, { 'font-weight': 500, 'letter-spacing': -1.1 }),
-    text(inset, 512, config.headline[1], 34, { fill: C.powder, 'font-weight': 500, 'letter-spacing': -1.1 }),
-    ...config.bio.map((value, i) => text(inset, 570 + i * 33, value, 23, { fill: C.muted })),
-    line(648, W, inset),
-    toolkit(W, true, 694, 724, 802),
-    line(844, W, inset),
-    label(inset, 890, 'GITHUB ACTIVITY', 19),
-    text(inset - 2, 954, count, Math.min(64, 150 / (count.length * .66)), { 'font-weight': 600, 'letter-spacing': -1 }),
-    text(inset + 168, 930, 'contributions', 22, { fill: C.muted }),
-    text(inset + 168, 960, 'last 365 days', 22, { fill: C.muted }),
-    cal.svg,
-    text(inset, lowest, 'Updated ' + formatDate(activity.updatedAt) + ' · ' + activity.updatedAt.slice(11, 16) + ' UTC', 20, { fill: C.muted }),
-  ] : [
-    label(inset, 66, config.credential.toUpperCase(), 17),
-    label(W - inset, 66, config.location.toUpperCase(), 17, { 'text-anchor': 'end' }),
-    text(inset - 5, 202, config.name + '.', 128, { 'font-weight': 650, 'letter-spacing': -6 }),
-    roleLine(W - inset - roleWidth(23, 21), 202, 23, 21),
-    text(inset, 288, config.headline[0], 39, { 'font-weight': 500, 'letter-spacing': -1.2 }),
-    text(inset, 337, config.headline[1], 39, { fill: C.powder, 'font-weight': 500, 'letter-spacing': -1.2 }),
-    ...config.bio.map((value, i) => text(W - inset, 298 + i * 30, value, 20, { 'text-anchor': 'end', fill: C.muted })),
-    line(396, W, inset),
-    toolkit(W, false, 446, 480, 566),
-    line(606, W, inset),
-    label(inset, 656, 'GITHUB ACTIVITY', 17),
-    text(W - inset, 656, 'UPDATED ' + updated, 15, { 'text-anchor': 'end', fill: C.muted }),
-    text(inset - 2, 726, count, Math.min(58, 190 / (count.length * .66)), { 'font-weight': 600, 'letter-spacing': -1 }),
-    text(inset + Math.max(139, Math.min(218, count.length * 38)), 718, 'contributions in the last 365 days', 21, { fill: C.muted }),
-    cal.svg,
-    text(inset, lowest, range, 15, { fill: C.muted }),
-  ];
-  items.push(
-    line(header, W, inset),
-    label(inset, header + (m ? 46 : 48), 'OPEN SOURCE · ' + prTotal + ' MERGED PRS · ' + projectTotal + ' PROJECTS', 15),
-    text(inset - 1, header + (m ? 94 : 98), 'Selected contributions', m ? 36 : 40, { 'font-weight': 650, 'letter-spacing': -1 }),
-    text(inset, header + (m ? 126 : 132), 'Merged into projects beyond my own repositories.', m ? 18 : 19, { fill: C.muted, 'font-weight': 500 }),
-    ...(m ? [] : [label(W - inset, header + 132, 'MERGED PULL REQUESTS', 13, { 'text-anchor': 'end', fill: C.powder })]),
-  );
-  return { items: items.join(''), height: Math.round(header + (m ? 158 : 166)) };
+/** The toolkit as glass chips (icon and name), scaled down if needed to fit `maxWidth`. */
+function toolkit(x, y, h, maxWidth, m) {
+  const base = m ? 20 : 17, iconBase = m ? 24 : 20, pad = m ? 16 : 16, gap = m ? 8 : 10;
+  const widthAt = s => icons.reduce((sum, t) => sum + pad * 2 + iconBase * s / base + 8 + measure(t.name, s, 600), 0) + gap * (icons.length - 1);
+  let s = base;
+  while (s > 11 && widthAt(s) > maxWidth) s -= .25;
+  const ic = iconBase * s / base;
+  let cx = x;
+  return icons.map(t => {
+    const w = pad * 2 + ic + 8 + measure(t.name, s, 600);
+    const isz = ic * Math.min(1.25, t.opticalScale || 1);
+    const chip = rect({ x: num(cx), y, width: num(w), height: h, rx: h / 2, fill: S.ink, 'fill-opacity': .72, stroke: S.white, 'stroke-opacity': .16, filter: 'url(#lift)' })
+      + group({ transform: 'translate(' + num(cx + pad + (ic - isz) / 2) + ' ' + num(y + (h - isz) / 2) + ') scale(' + num(isz / 24) + ')', 'aria-label': t.name },
+        path({ d: t.d, fill: S.white }))
+      + text(cx + pad + ic + 8, y + h / 2 + s * .36, t.name, s, { 'font-weight': 600, ...NOKERN });
+    cx += w + gap;
+    return chip;
+  }).join('');
 }
 
-// ---- Rows, call to action, contact buttons --------------------------------------------------
-
-// Merged-PR pill: a git-merge icon and the PR number. Its width comes from the grid cell it is
-// cut from, so it is identical on desktop and mobile (the cells are percentages of the width).
-// Open-source rows: the name cell on the left, then SLOTS equal cells (PR pills, or a "+N" pill that
-// opens the GitHub search for the rest), then a right edge, all percentages of the width so desktop
-// and mobile cut the same cells.
-const CELL = 12, EDGE = 5.6;
-const mergeIcon = (x, y, size, color = C.powder) => group({ transform: 'translate(' + x + ' ' + y + ') scale(' + size / 16 + ')',
-  fill: 'none', stroke: color, 'stroke-width': 1.7, 'stroke-linecap': 'round' }, [
-  tag('circle', { cx: 4, cy: 3, r: 2 }), tag('circle', { cx: 4, cy: 13, r: 2 }), tag('circle', { cx: 12, cy: 8, r: 2 }),
-  path({ d: 'M4 5V11M4 5C4 7.6 6.6 8 10 8' }),
-].join(''));
-function prPill(x, y, w, h, number, m) {
-  // Desktop: git-merge icon, number and arrow. Mobile cells are narrow, so only a larger number.
-  const size = m ? 16 : 20, icon = m ? 0 : 15, gap = 8, arrowSize = m ? 0 : 11;
-  const content = (icon ? icon + gap : 0) + measure('#' + number, size, 650) + (arrowSize ? gap + arrowSize : 0);
+/** The site's black pill ("btn-ink") or its frosted one ("btn-dim"), with the diagonal arrow. */
+function button(x, y, w, h, { label, logo, primary }, size, withArrow) {
+  const shell = primary
+    ? rect({ x: num(x), y: num(y), width: num(w), height: h, rx: h / 2, fill: S.ink, filter: 'url(#lift)' })
+    : rect({ x: num(x), y: num(y), width: num(w), height: h, rx: h / 2, fill: S.ink, 'fill-opacity': .7, stroke: S.white, 'stroke-opacity': .16, filter: 'url(#lift)' }); // dark glass: readable over the clouds
+  const a = size * .85;
+  const content = (logo ? wordmarkWidth(size * .92) : measure(label, size, 600)) + (withArrow ? 8 + a : 0);
   const left = x + (w - content) / 2, middle = y + h / 2;
-  return rect({ x, y, width: w, height: h, rx: h / 2, fill: C.ink, 'fill-opacity': .62, stroke: C.cloud, 'stroke-opacity': .2 })
-    + (icon ? mergeIcon(left, middle - icon / 2, icon) : '')
-    + text(left + (icon ? icon + gap : 0), middle + size * .34, '#' + number, size, { 'font-weight': 650, ...NOKERN })
-    + (arrowSize ? arrow(left + content - arrowSize, middle - arrowSize / 2, arrowSize) : '');
-}
-/** "+N": the pill that opens the GitHub search for the pull requests that did not fit. It is half as wide as a PR pill. */
-function morePill(x, y, w, h, extra, m) {
-  const label = '+' + extra, gap = 6;
-  let size = m ? 15 : 20, arrowSize = m ? 0 : 11;
-  // Make the text (and the arrow, if it fits) fit the narrow pill, whatever N is.
-  if (arrowSize && measure(label, size, 650) + gap + arrowSize > w - 14) arrowSize = 0;
-  while (size > 9 && measure(label, size, 650) + (arrowSize ? gap + arrowSize : 0) > w - 8) size -= .5;
-  const content = measure(label, size, 650) + (arrowSize ? gap + arrowSize : 0);
-  const left = x + (w - content) / 2, middle = y + h / 2;
-  return rect({ x, y, width: w, height: h, rx: h / 2, fill: C.ink, 'fill-opacity': .62, stroke: C.powder, 'stroke-opacity': .45 })
-    + text(left, middle + size * .34, label, size, { fill: C.powder, 'font-weight': 650, ...NOKERN })
-    + (arrowSize ? arrow(left + content - arrowSize, middle - arrowSize / 2, arrowSize) : '');
-}
-function contactButton(x, y, w, h, contact, m) {
-  const compact = m && w < 168; // four buttons share the bar: on a phone there is no room for the arrow
-  const size = m ? (compact ? 16 : 19) : 21;
-  const ink = contact.primary ? C.ink : C.cloud;
-  const shell = contact.primary
-    ? rect({ x, y, width: w, height: h, rx: h / 2, fill: C.cloud })
-    : rect({ x, y, width: w, height: h, rx: h / 2, fill: C.ink, 'fill-opacity': .62, stroke: C.cloud, 'stroke-opacity': .22 });
-  const content = contact.logo ? wordmarkWidth(size) : measure(contact.label, size, 600);
-  const total = content + (compact ? 0 : 12 + 14), left = x + (w - total) / 2;
-  const middle = y + h / 2;
-  return shell + (contact.logo
-    ? wordmark(left, middle + size / 2, size, ink)
-    : text(left, middle + size * .36, contact.label, size, { fill: ink, 'font-weight': 600, ...NOKERN }))
-    + (compact ? '' : arrow(left + content + 12, middle - 7, 14, contact.primary ? C.ink : C.powder));
+  return shell + (logo
+    ? wordmark(left, middle + size * .46, size * .92)
+    : text(left, middle + size * .36, label, size, { 'font-weight': 600, ...NOKERN }))
+    + (withArrow ? arrow(left + content - a, middle - a / 2, a) : '');
 }
 
-/** Plan the panel for one platform: every slice with its window, items and optional link. */
+// ---- Plan -----------------------------------------------------------------------------------
+
+const CELL = 12.5, EDGE = 4; // row shares of the width: name | 4 x PR | end pill | edge
+const LINKS = [21, 20]; // header buttons (best, all), shares of the width, ending at the right edge
+
+/** Plan the profile for one platform: every slice with its window, items and optional link. */
 function plan(mobile) {
-  const W = mobile ? 640 : 1200, inset = mobile ? 40 : 64;
-  const P = { W, mobile, inset, H: 0, rowsTop: 0 };
-  if (!mobile) {
-    const role = roleWidth(23, 21);
-    P.scrims = [
-      { x: W - inset - role - 56, y: 166, w: role + 112, h: 62, opacity: .8 },
-      { x: W - inset - 330, y: 268, w: 400, h: 78, opacity: .7 },
-      { x: W - inset - 220, y: 38, w: 290, h: 44, opacity: .55 },
-    ];
-  }
-  const top = topBlock(P);
-  P.rowsTop = top.height;
-  const slices = [{ name: 'profile', win: { x0: 0, y0: 0, w: W, h: top.height }, items: top.items, w: '100%',
-    label: title, desc: description, daily: true }];
-  let y = top.height;
-  const tile = mobile ? 36 : 52, textX = inset + tile + (mobile ? 12 : 18), nameSize = mobile ? 17 : 24;
-  const cellW = W * CELL / 100, edgeW = W * EDGE / 100, nameW = W - SLOTS * cellW - edgeW;
-  const pillGap = mobile ? 6 : 8, pillH = mobile ? 34 : 42, pillW = cellW - pillGap, rowH = mobile ? 76 : 80;
+  const m = mobile, W = m ? 640 : 1200;
+  const P = { W, mobile };
+  const panel = { H: 0, stops: [], art: {} };
+  const slices = [];
   const pct = w => (100 * w / W).toFixed(4) + '%';
-  let first = true;
-  // Compact projects share a row, two per row: "repo -> PRs, repo -> PRs". A project is compact when it
-  // has at most two merged PRs, unless its config entry says "compact": false (use that for a project
-  // that will grow, so it keeps a full row). Everything else, and a lone leftover, keeps its own row.
-  const compact = p => p.prs.length <= 2 && p.compact !== false;
-  const rows = [];
-  let pending = null;
-  for (const p of projects) {
-    if (compact(p)) {
-      if (pending) { rows.push([pending, p]); pending = null; } else pending = p;
-    } else {
-      if (pending) { rows.push([pending]); pending = null; }
-      rows.push([p]);
-    }
-  }
-  if (pending) rows.push([pending]);
-  // The PR cell of a shared row. One PR per half keeps the usual cell. With two PRs in a half the cell
-  // is only as wide as the widest pill needs, as a share of the desktop width, so desktop and mobile
-  // cut the very same cells (mobile pills hold just the number, so they fit whatever the desktop needs).
-  const pairCell = pair => {
-    if (pair.every(p => p.shown.length <= 1)) return CELL;
-    const widest = Math.max(...pair.flatMap(p => p.shown.map(pr => measure('#' + pr.number, 20, 650))));
-    return Math.min(CELL, Math.ceil((15 + 8 + widest + 8 + 11 + 16 + 8) * 10 / 12) / 10);
+  const pad = W * EDGE / 100; // the margin of the night content = the edge cell
+
+  // -- Sky: name, role, toolkit, then the cloud bank dissolving into the night ---------------------
+  const inset = m ? 30 : 60, nameSize = m ? 84 : 78;
+  const at = m ? { brow: 44, name: 150, role: 200, chips: 232, chipH: 50 } : { brow: 32, name: 130, role: 170, chips: 200, chipH: 42 };
+  const hero = [
+    eyebrow(inset, at.brow, config.credential + ' · ' + city + (m ? '' : ' · TR'), m ? 19 : 14, { opacity: .92, square: S.white }),
+    text(inset - 4, at.name, config.name + '.', nameSize, { 'font-weight': 600, 'letter-spacing': num(-nameSize * .045) }),
+    roleLine(inset, at.role, m ? 26 : 23, m ? 23 : 21),
+    toolkit(inset, at.chips, at.chipH, m ? W - 2 * inset : 640, m),
+  ];
+  // The generated sky (1536x1024): plain blue above row 330, cloud tops from row 365 (left tower), the clouds
+  // darken into navy by themselves and the navy is plain from row ~780. Only rows 330-710 are a picture (its
+  // shadowed rows 560-710 kept at .25 of their height, so the header stays short while the lit clouds keep their
+  // shape); the plain rows are its own row colours as gradient stops, so the picture's soft edges disappear into them.
+  // Drawn as flat as the reference band (height .77 of the width scale on desktop); below the picture the
+  // plain navy rows are drawn shorter too, so the blue ends sooner.
+  const sx = m ? .56 : W / 1536, sy = m ? .5 : sx * .77;
+  const towerY = m ? 212 : 170; // the left tower rises behind the role line and the toolkit
+  const rowY = r => r <= 560 ? towerY + (r - 365) * sy
+    : r <= 710 ? towerY + 195 * sy + (r - 560) * sy * .25 : towerY + (195 + 150 * .25) * sy + (r - 710) * sy * .5;
+  const clouds = { x: (W - 1536 * sx) / 2, y: rowY(330), w: 1536 * sx, h: 268 * sy };
+  const heroH = Math.round(rowY(710)); // the picture ends here, in the clouds' navy shadow
+  const nightTop = rowY(960) + (m ? 150 : 120); // the last navy gives way to the night under the calendar
+  panel.art.sky = {
+    clouds,
+    puff: m ? [W - 150, 100, 92] : [600, 40, 112], plane: m ? [W - 180, 18, 136] : [W - 380, 26, 240],
   };
-  // One half of a shared row: the name cell, then its PR cells. The left half ends at the middle of the
-  // panel; the right half ends like a full row, so its last pill lines up with the pills above.
-  const halfRow = (p, rowY, rule, { x0, infoW, padX, last, cell }) => {
-    const textXp = x0 + padX + tile + (mobile ? 12 : 18), avail = infoW - (textXp - x0) - 8;
-    let size = nameSize;
-    while (size > 11 && measure(p.name, size, 600) > avail) size -= .5;
-    const repoText = p.repositories.join(' � ');
-    let repoSize = 14.5;
-    while (repoSize > 10 && measure(repoText, repoSize, 500) > avail) repoSize -= .25;
-    const head = logoTile(p, x0 + padX, rowY + (rowH - tile) / 2, tile)
-      + text(textXp, rowY + (mobile ? 44 : 38), p.name, size, { 'font-weight': 600 })
-      + (mobile ? '' : text(textXp, rowY + 60, repoText, repoSize, { fill: C.muted, 'font-weight': 500 }));
-    slices.push({ name: p.slug + '-info', win: { x0, y0: rowY, w: infoW, h: rowH }, w: pct(infoW),
-      items: rule + head, label: p.name + ' (' + p.repositories.join(', ') + ')' });
+  const SKY = [[0, '#1E60E5'], [100, '#266BEE'], [200, '#327BF3'], [300, '#438DF7'], [360, '#4F9AFB'], [700, '#3864A2'], [710, '#335F9D'],
+    [720, '#2F5997'], [740, '#27508E'], [760, '#214783'], [780, '#1B3E79'], [800, '#16366E'], [840, '#10285B'],
+    [900, '#0A183F'], [960, '#091131']];
+  const first = SKY.findLast(([r]) => rowY(r) <= 0) || SKY[0];
+  panel.stops.push([0, first[1]], ...SKY.filter(([r]) => rowY(r) > 0).map(([r, c]) => [rowY(r), c]),
+    [(rowY(960) + nightTop) / 2, '#0A0E1F'], [nightTop, S.night]);
+  slices.push({ name: 'hero', win: { x0: 0, y0: 0, w: W, h: heroH }, w: '100%', fullFont: true,
+    items: hero.join(''), label: title, desc: description });
+
+  // -- Night: activity, then the open-source header --------------------------------------------
+  const head = [];
+  let cy;
+  if (m) {
+    const calY = heroH + 118, top = calY - 166, nx = pad + measure(count, 56, 600) + 16;
+    head.push(
+      eyebrow(pad, top + 64, 'GitHub activity', 19),
+      text(pad - 2, top + 134, count, 56, { 'font-weight': 600, 'letter-spacing': -2 }),
+      text(nx, top + 108, 'contributions', 22, { 'fill-opacity': .62 }),
+      text(nx, top + 134, 'in the last 365 days', 22, { 'fill-opacity': .62 }),
+    );
+    const cal = calendar(pad, calY, W - 2 * pad, true);
+    head.push(cal.svg, mono(pad, calY + cal.height + 42, range, 16, { 'fill-opacity': .45, 'letter-spacing': .8 }), legend(W - pad, calY + cal.height + 42, 12, 16));
+    cy = calY + cal.height + 80;
+  } else {
+    const calW = 780, calY = heroH + 48, cal = calendar(pad, calY, calW, false), colX = pad + calW + 52;
+    head.push(
+      eyebrow(pad, calY - 36, 'GitHub activity', 14),
+      mono(W - pad, calY - 36, 'UPDATED ' + updated, 12.5, { 'fill-opacity': .4, 'text-anchor': 'end', 'letter-spacing': 1 }),
+      cal.svg,
+      mono(pad, calY + cal.height + 34, range, 12.5, { 'fill-opacity': .42, 'letter-spacing': 1 }),
+      text(colX - 3, calY + 52, count, 56, { 'font-weight': 600, 'letter-spacing': -2.4 }),
+      text(colX, calY + 84, 'contributions in', 17, { 'fill-opacity': .6 }),
+      text(colX, calY + 107, 'the last 365 days', 17, { 'fill-opacity': .6 }),
+      legend(W - pad, calY + cal.height + 34, 11, 12.5),
+    );
+    cy = calY + cal.height + 64;
+  }
+  head.push(hline(pad, W - pad, cy, .09));
+  const headY = cy + (m ? 14 : 10);
+  slices.push({ name: 'activity', win: { x0: 0, y0: heroH, w: W, h: headY - heroH }, w: '100%', daily: true, items: head.join(''),
+    label: count + ' GitHub contributions in the last 365 days. Open source: ' + prTotal + ' merged pull requests in ' + projectTotal + ' projects.',
+    desc: 'Contribution calendar ' + range + '. Updated ' + updated + '.' });
+
+  // One row: the open-source totals on the left, "Best merged PRs" and "All merged PRs" on the right.
+  const headH = m ? 80 : 64;
+  const allX0 = W - pad - W * LINKS[1] / 100, bestX0 = allX0 - W * LINKS[0] / 100;
+  const sectionTitle = (m ? prTotal + ' PRs · ' : 'Open source · ' + prTotal + ' merged PRs · ') + projectTotal + ' projects';
+  // the eyebrow (its square, then the upper-case mono label) shrinks to fit left of the buttons
+  let es = m ? 16 : 14;
+  while (es > 10 && es * 1.6 + measureMono(sectionTitle.toUpperCase(), es) * 1.08 > bestX0 - pad - 16) es -= .25;
+  const titleSvg = eyebrow(pad, headY + headH / 2 + es * .36, sectionTitle, es);
+  const lph = m ? 48 : 40, lpy = headY + (headH - lph) / 2, lgap = m ? 8 : 10;
+  const links = [
+    { key: 'best', label: m ? 'Best PRs' : 'Best merged PRs', href: bestUrl, x0: bestX0, primary: true },
+    { key: 'all', label: m ? 'All PRs' : 'All merged PRs', href: mergedSearchUrl, x0: allX0 },
+  ];
+  let ls = m ? 19 : 15.5;
+  const lw = (l, s) => measure(l.label, s, 600) + 7 + s * .8 + (m ? 26 : 40);
+  while (links.some((l, k) => lw(l, ls) > W * LINKS[k] / 100 - lgap)) ls -= .25;
+  // right-aligned: each button ends where its cell ends (minus the gap between the two)
+  const linkSvg = links.map((l, k) => {
+    const cellEnd = l.x0 + W * LINKS[k] / 100 - (k === links.length - 1 ? 0 : lgap / 2), bw = lw(l, ls);
+    return linkPill(cellEnd - bw, lpy, bw, lph, l.label, ls, l.primary);
+  }).join('');
+  const headItems = titleSvg + linkSvg;
+  slices.push({ name: 'oss-title', win: { x0: 0, y0: headY, w: bestX0, h: headH }, w: pct(bestX0), items: headItems, label: sectionTitle });
+  links.forEach((l, k) => slices.push({ name: 'oss-' + l.key, win: { x0: l.x0, y0: headY, w: W * LINKS[k] / 100, h: headH }, w: pct(W * LINKS[k] / 100),
+    href: l.href, items: headItems, label: k ? 'All merged pull requests on GitHub' : 'Best merged pull requests' }));
+  slices.push({ name: 'oss-end', win: { x0: W - pad, y0: headY, w: pad, h: headH }, w: pct(pad), items: headItems });
+
+  // -- Rows: logo, name and repository | four merged-PR pills | "+N" or the arrow ---------------------
+  const cellW = W * CELL / 100;
+  const rowH = m ? 86 : 74, tile = 44, pillH = m ? 46 : 40, pillGap = m ? 7 : 12, nameSize2 = m ? 23 : 20;
+  const fit = (value, size, room, width) => { let s = size; while (s > 12 && width(value, s) > room) s -= .25; return s; };
+  const rowHead = (p, x, rowY, avail) => {
+    const textX = x + tile + (m ? 14 : 16), room = avail - (textX - x) - 10;
+    const repoText = p.repositories.join(' · ');
+    const rs = fit(repoText, m ? 15 : 13, room, measureMono), showRepo = measureMono(repoText, rs) <= room && rs >= (m ? 12.5 : 11);
+    const ns = fit(p.name, nameSize2, room, (v, s) => measure(v, s, 600));
+    return logoTile(p, x, rowY + (rowH - tile) / 2, tile)
+      + text(textX, rowY + (showRepo ? (m ? 39 : 33) : rowH / 2 + ns * .36), p.name, ns, { 'font-weight': 600, 'letter-spacing': -.2 })
+      + (showRepo ? mono(textX, rowY + (m ? 65 : 54), repoText, rs, { 'fill-opacity': .48 }) : '');
+  };
+  cy = headY + headH;
+  for (const p of featured) {
+    const rule = hline(pad, W - pad, cy, .08);
+    // fewer than four PRs: the pills keep their cells on the right and the name cell grows
+    const nameW = W - pad - (p.shown.length + 1) * cellW;
+    slices.push({ name: p.slug + '-info', win: { x0: 0, y0: cy, w: nameW, h: rowH }, w: pct(nameW),
+      items: rule + rowHead(p, pad, cy, nameW - pad), label: p.name + ' (' + p.repositories.join(', ') + ')' });
     p.shown.forEach((pr, k) => {
-      const px = x0 + infoW + k * cell, w = last && k === p.shown.length - 1 ? cell + edgeW : cell;
-      slices.push({ name: p.slug + '-pr' + k, win: { x0: px, y0: rowY, w, h: rowH }, w: pct(w),
-        items: rule + prPill(px + pillGap / 2, rowY + (rowH - pillH) / 2, cell - pillGap, pillH, pr.number, mobile),
+      const x0 = nameW + k * cellW;
+      slices.push({ name: p.slug + '-pr' + k, win: { x0, y0: cy, w: cellW, h: rowH }, w: pct(cellW),
+        items: rule + prPill(x0 + pillGap / 2, cy + (rowH - pillH) / 2, cellW - pillGap, pillH, pr.number, m),
         href: pr.url, label: p.name + ' merged pull request #' + pr.number });
     });
-  };
-  for (const row of rows) {
-    if (row.length === 2) {
-      const rule = first ? '' : line(y, W, inset), mid = W / 2;
-      const cell = W * pairCell(row) / 100;
-      halfRow(row[0], y, rule, { x0: 0, infoW: mid - row[0].shown.length * cell, padX: inset, last: false, cell });
-      halfRow(row[1], y, rule, { x0: mid, infoW: mid - row[1].shown.length * cell - edgeW, padX: mobile ? 18 : 40, last: true, cell });
-      y += rowH;
-      first = false;
-      continue;
-    }
-    const p = row[0];
-    const chipW = p.extra ? cellW / 2 : 0; // the "+N" cell is half as wide as a PR cell
-    const infoW = W - edgeW - chipW - p.shown.length * cellW;
-    const nameLines = mobile ? wrap(p.name, nameSize, 600, infoW - textX - 8) : [p.name]; // as wide as this row's free cells allow
-    const rule = first ? '' : line(y, W, inset); // no rule under the header: the panel flows straight in
-    const head = logoTile(p, inset, y + (rowH - tile) / 2, tile)
-      + nameLines.map((value, n) => text(textX, y + (nameLines.length > 1 ? 32 : (mobile ? 44 : 38)) + n * 22, value, nameSize, { 'font-weight': 600 })).join('')
-      + (mobile ? '' : text(textX, y + 60, p.repositories.join(' · '), 14.5, { fill: C.muted, 'font-weight': 500 }));
-    slices.push({ name: p.slug + '-info', win: { x0: 0, y0: y, w: infoW, h: rowH }, w: pct(infoW),
-      items: rule + head, label: p.name + ' (' + p.repositories.join(', ') + ')' });
-    const top = y + (rowH - pillH) / 2;
-    p.shown.forEach((pr, k) => {
-      const x0 = infoW + k * cellW, w = k === p.shown.length - 1 && !p.extra ? cellW + edgeW : cellW;
-      slices.push({ name: p.slug + '-pr' + k, win: { x0, y0: y, w, h: rowH }, w: pct(w),
-        items: rule + prPill(x0 + pillGap / 2, top, pillW, pillH, pr.number, mobile),
-        href: pr.url, label: p.name + ' merged pull request #' + pr.number });
-    });
-    if (p.extra) {
-      const x0 = infoW + p.shown.length * cellW, w = chipW + edgeW;
-      slices.push({ name: p.slug + '-more', win: { x0, y0: y, w, h: rowH }, w: pct(w),
-        items: rule + morePill(x0 + pillGap / 2, top, chipW - pillGap, pillH, p.extra, mobile),
-        href: p.searchUrl,
-        label: p.name + ': ' + p.extra + ' more merged pull request' + (p.extra === 1 ? '' : 's') });
-    }
-    y += rowH;
-    first = false;
+    const x0 = W - pad - cellW; // the end cell also takes the edge margin
+    slices.push({ name: p.slug + '-more', win: { x0, y0: cy, w: cellW + pad, h: rowH }, w: pct(cellW + pad), href: p.searchUrl,
+      items: rule + endPill(x0 + pillGap / 2, cy + (rowH - pillH) / 2, cellW - pillGap, pillH, p.extra, m),
+      label: p.extra ? p.name + ': ' + p.extra + ' more merged pull request' + (p.extra === 1 ? '' : 's') : p.name + ': all merged pull requests' });
+    cy += rowH;
   }
-  const browseH = mobile ? 68 : 76, browse = 'Browse all merged PRs on GitHub', bs = mobile ? 18 : 20;
-  const browseX = (W - (measure(browse, bs, 600) + 14 + 14)) / 2; // text + gap + arrow, centred
-  slices.push({ name: 'browse-all', win: { x0: 0, y0: y, w: W, h: browseH }, w: '100%', href: mergedSearchUrl, label: browse,
-    items: line(y, W, inset) + text(browseX, y + browseH / 2 + bs * .42, browse, bs, { fill: C.powder, 'font-weight': 600, ...NOKERN })
-      + arrow(browseX + measure(browse, bs, 600) + 14, y + browseH / 2 - 7, 14) });
-  y += browseH;
-  const ctaH = mobile ? 214 : 196;
-  slices.push({ name: 'call-to-action', win: { x0: 0, y0: y, w: W, h: ctaH }, w: '100%', label: config.cta.eyebrow + ' ' + config.cta.title,
-    items: line(y, W, inset) + text(inset, y + (mobile ? 54 : 56), config.cta.eyebrow, mobile ? 24 : 21, { fill: C.muted, 'font-weight': 500 })
-      + text(inset - (mobile ? 2 : 3), y + 128, config.cta.title, mobile ? 62 : 66, { 'font-weight': 600, 'letter-spacing': mobile ? -2 : -2.2 })
-      + (mobile ? text(inset, y + 172, config.cta.note, 16, { fill: C.powder, 'font-weight': 500, 'letter-spacing': 1 })
-        : text(W - inset, y + 120, config.cta.note, 16, { 'text-anchor': 'end', fill: C.powder, 'font-weight': 500, 'letter-spacing': 1 })) });
-  y += ctaH;
-  const barH = mobile ? 104 : 130, bh = mobile ? 52 : 56;
-  const bw = Math.min(mobile ? 184 : 300, W / contacts.length - (mobile ? 8 : 36));
-  contacts.forEach((contact, k) => {
-    const cell = W / contacts.length, x0 = k * cell;
-    slices.push({ name: 'contact-' + contact.key, win: { x0, y0: y, w: cell, h: barH }, w: (100 / contacts.length).toFixed(4) + '%', href: contact.href,
-      label: contact.label, items: contactButton(x0 + (cell - bw) / 2, y + 8, bw, bh, contact, mobile) });
+  const rowsEnd = cy;
+  panel.art.night = { top: nightTop, end: rowsEnd };
+
+  // -- Footer sky: the hands, "Let's build it.", the contact buttons, clouds ----------------------
+  const handW = W * (m ? .78 : .37), handH = handW * ART_SIZE['hand-left'][1] / ART_SIZE['hand-left'][0];
+  const handsY = rowsEnd + (m ? 56 : 48);
+  let ctaSize = m ? 72 : 58;
+  while (measure(config.cta.title, ctaSize, 600) - ctaSize * .05 * config.cta.title.length > W - 2 * (m ? 30 : 60)) ctaSize -= 1;
+  const ctaY = handsY + handH + (m ? 38 : 26);
+  const barY = ctaY + (m ? 22 : 18), barH = m ? 84 : 66, bh = m ? 58 : 48;
+  const H = barY + barH + (m ? 22 : 18);
+  panel.art.foot = {
+    handsY, handW, left: m ? W / 2 - 40 - handW : 0, right: m ? W / 2 + 40 : W - handW, // the arms leave the panel's edge
+    glowY: ctaY,
+    stars: { y0: rowsEnd + 12, y1: handsY + 30, dark: 'top', seed: 29 },
+  };
+  // the generated footer sky (image rows 0-770 down to its horizon), then its cloud strip (rows 745-915) behind the buttons
+  const footW = m ? 1100 : W, fk = footW / 1536, horizonF = barY - (m ? 10 : 8);
+  panel.art.foot.strip = { x: (W - footW) / 2, y: horizonF - (770 - 745) * fk, w: footW };
+  const at770 = f => rowsEnd + (horizonF - rowsEnd) * f;
+  panel.stops.push([rowsEnd + 6, S.night], [at770(.13), '#000625'], [at770(.39), '#010D4E'], [at770(.52), '#021A82'], [at770(.65), '#0738BA'],
+    [at770(.78), '#1761E6'], [at770(.91), '#358CF9'], [horizonF, '#72B5F8'], [H, '#9CC8F5']);
+  slices.push({ name: 'call-to-action', win: { x0: 0, y0: rowsEnd, w: W, h: barY - rowsEnd }, w: '100%', label: config.cta.title,
+    items: hline(pad, W - pad, rowsEnd, .08)
+      + text(W / 2, ctaY, config.cta.title, ctaSize, { 'font-weight': 600, 'letter-spacing': num(-ctaSize * .05), 'text-anchor': 'middle', filter: 'url(#halo)' }) });
+  // four buttons in equal cells across the middle 90% (the same shares on both platforms)
+  const side = W * .05, cellC = (W - 2 * side) / contacts.length, withArrow = !m;
+  const labelOf = c => m && c.short ? c.short : c.label;
+  const contentOf = (c, s) => (c.logo ? wordmarkWidth(s * .92) : measure(labelOf(c), s, 600)) + (withArrow ? 8 + s * .85 : 0);
+  let bs = m ? 20 : 17;
+  while (bs > 12 && contacts.some(c => contentOf(c, bs) > cellC - (m ? 8 : 18) - (m ? 24 : 40))) bs -= .5;
+  slices.push({ name: 'contact-start', win: { x0: 0, y0: barY, w: side, h: barH }, w: pct(side), items: '' });
+  contacts.forEach((c, k) => {
+    const x0 = side + k * cellC;
+    const bw = Math.min(cellC - (m ? 8 : 18), contentOf(c, bs) + (m ? 30 : 56));
+    slices.push({ name: 'contact-' + c.key, win: { x0, y0: barY, w: cellC, h: barH }, w: pct(cellC), href: c.href, label: c.label,
+      items: button(x0 + (cellC - bw) / 2, barY + (barH - bh) / 2, bw, bh, { ...c, label: labelOf(c) }, bs, withArrow) });
   });
-  y += barH;
-  P.H = y;
+  slices.push({ name: 'contact-end', win: { x0: W - side, y0: barY, w: side, h: barH }, w: pct(side), items: '' });
+  slices.push({ name: 'footer', win: { x0: 0, y0: barY + barH, w: W, h: H - barY - barH }, w: '100%', items: '' });
+  panel.H = H;
+  for (const s of slices) s.panel = panel;
   return { P, slices };
 }
 
@@ -567,26 +626,26 @@ function plan(mobile) {
 
 const outputs = {};
 const platforms = [false, true].map(plan);
+// Both platforms must cut the same slices, in the same order and at the same shares of the width.
+const layout = platforms.map(p => p.slices.map(s => s.name + '|' + s.w).join(','));
+if (layout[0] !== layout[1]) throw new Error('Desktop and mobile slices differ.');
 // Content-hashed names: a file that changes gets a new URL, so GitHub's image caches (which
 // ignore ?query strings) can never serve a stale slice next to fresh ones.
-const hashed = {};
+const hashed = { desktop: {}, mobile: {} };
 for (const { P, slices } of platforms) {
-  hashed[P.mobile ? 'mobile' : 'desktop'] = {};
+  const key = P.mobile ? 'mobile' : 'desktop';
   for (const s of slices) {
-    const svg = slice(P, s.win, s.items, { label: s.label, desc: s.desc, fullFont: !!s.daily });
+    const svg = slice(P, s.panel, s.win, s.items, { label: s.label, desc: s.desc, fullFont: !!s.fullFont });
     const file = (s.daily ? 'dist/' : 'dist/panel/') + s.name + (P.mobile ? '-mobile' : '') + '.'
       + createHash('sha256').update(svg).digest('hex').slice(0, 10) + '.svg';
     outputs[file] = svg;
-    hashed[P.mobile ? 'mobile' : 'desktop'][s.name] = file;
+    hashed[key][s.name] = file;
   }
 }
-const picture = (s, alt) => '<picture><source media="(max-width: 680px)" srcset="./' + hashed.mobile[s.name]
-  + '"><img src="./' + hashed.desktop[s.name] + '" alt="' + escape(alt) + '" width="' + s.w + '" align="top"></picture>';
+const picture = s => '<picture><source media="(max-width: 680px)" srcset="./' + hashed.mobile[s.name]
+  + '"><img src="./' + hashed.desktop[s.name] + '" alt="' + escape(s.label || '') + '" width="' + s.w + '" align="top"></picture>';
 // No whitespace between images and no blank lines inside the block: the slices must touch.
-const panelHtml = platforms[0].slices.map(s => {
-  const image = picture(s, s.label);
-  return s.href ? '<a href="' + escape(s.href) + '">' + image + '</a>' : image;
-}).join('');
+const panelHtml = platforms[0].slices.map(s => s.href ? '<a href="' + escape(s.href) + '">' + picture(s) + '</a>' : picture(s)).join('');
 const readme = [
   '<!-- Generated by scripts/build.mjs. Edit profile.config.json or the renderer. -->',
   '<div align="center">',
@@ -598,23 +657,41 @@ const readme = [
   config.role + ' at [' + config.company + '](' + config.contact.website + ').', '',
   bio, '',
   '**A focused toolkit:** ' + config.tools.map(t => t.name).join(' · ') + '.', '',
-  '**Selected open-source contributions:**', '',
+  '**GitHub activity:** ' + count + ' contributions from ' + activity.range.from + ' through ' + activity.range.to + '.<br>',
+  'Last successful refresh: ' + updated + '. Activity refreshes daily.<br>',
+  '[View activity on GitHub](https://github.com/' + config.login + '?tab=overview)', '',
+  '**Open source:** ' + prTotal + ' merged pull requests in ' + projectTotal + ' projects beyond my own repositories ([the best of them](' + bestUrl + '), [all of them](' + mergedSearchUrl + ')). Selected:', '',
   ...projects.map(p => '- [' + p.name + '](https://github.com/' + p.repository + ') - '
     + (p.repositories.length > 1
       ? p.repositories.map(repository => '[' + repository + '](https://github.com/' + repository + '): '
         + p.prs.filter(pr => pr.repository === repository).map(pr => '[#' + pr.number + '](' + pr.url + ')').join(', ')).join('; ')
       : p.prs.map(pr => '[#' + pr.number + '](' + pr.url + ')').join(', '))),
   '',
-  '**Contact:** [Let’s talk](' + config.contact.email + ') · [LinkedIn](' + config.contact.linkedin + ') · [' + contacts[2].label + '](' + config.contact.site + ') · [' + config.company + '](' + config.contact.website + ')', '',
-  '**GitHub activity:** ' + count + ' contributions from ' + activity.range.from + ' through ' + activity.range.to + '.<br>',
-  'Last successful refresh: ' + updated + '. Activity refreshes daily.<br>',
-  '[View activity on GitHub](https://github.com/' + config.login + '?tab=overview)', '',
+  '**Contact:** [Let’s talk](' + config.contact.email + ') · [' + siteLabel + '](' + config.contact.site + ') · [LinkedIn](' + config.contact.linkedin + ') · [' + config.company + '](' + config.contact.website + ')', '',
   '</details>', '',
+].join('\n');
+
+// The best merged PRs page: the "best" list, grouped by project in the order it is written.
+const cell = value => String(value).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/</g, '&lt;');
+const bestGroups = [...new Set(best.map(b => b.project))].map(project => ({ project, items: best.filter(b => b.project === project) }));
+const bestPage = [
+  '<!-- Generated by scripts/build.mjs from "best" in profile.config.json. -->',
+  '# Best merged pull requests', '',
+  'Hand-picked from the ' + prTotal + ' pull requests I have had merged in ' + projectTotal + ' projects beyond my own repositories.<br>',
+  '[All merged pull requests on GitHub ↗](' + mergedSearchUrl + ') · [Back to the profile](https://github.com/' + config.login + ')', '',
+  ...bestGroups.flatMap(({ project, items }) => [
+    '## <img src="assets/logos/' + project.logo + '.webp" width="24" height="24" alt=""> ' + project.name, '',
+    '| Pull request | Repository |',
+    '| --- | --- |',
+    ...items.map(b => '| [' + cell(b.title) + '](' + b.url + ') | [' + b.repository + '#' + b.number + '](' + b.url + ') |'),
+    '',
+  ]),
 ].join('\n');
 
 // Prepare every output before touching a previous good render, then drop files that are no longer
 // referenced (old hashes, removed projects).
 outputs['README.md'] = readme;
+outputs[BEST_PAGE] = bestPage;
 for (const [relative, content] of Object.entries(outputs)) {
   const output = join(root, relative);
   mkdirSync(dirname(output), { recursive: true });
@@ -625,4 +702,4 @@ for (const [relative, content] of Object.entries(outputs)) {
 const walk = dir => readdirSync(join(root, dir), { withFileTypes: true }).flatMap(entry =>
   entry.isDirectory() ? walk(dir + '/' + entry.name) : [dir + '/' + entry.name]);
 for (const file of walk('dist')) if (!(file in outputs)) rmSync(join(root, file));
-console.log('Built profile panel from ' + activity.updatedAt + ' (' + Object.keys(outputs).length + ' files).');
+console.log('Built the profile from ' + activity.updatedAt + ' (' + Object.keys(outputs).length + ' files).');

@@ -25,4 +25,10 @@ pyftsubset /tmp/profile-manrope-400-800.ttf --unicodes='U+0020-007E,U+00A0,U+00A
 
 `manrope-metrics.json` holds per-character advance widths (in em) at weights 500, 600 and 650, generated from this font with `scripts/tools/font-metrics.py`. The offline build uses it to wrap text and place the company wordmark; text that is measured this way is drawn with `font-kerning:none` so the numbers match.
 
+## Geist Mono
+
+`geist-mono-panel.woff2` is a subset of **Geist Mono 1.701 Medium (500)** by the Geist Project Authors ([vercel/geist-font](https://github.com/vercel/geist-font)), licensed under the [SIL Open Font License 1.1](OFL-GeistMono.txt). It was cut from the Latin 500 WOFF2 of the `@fontsource/geist-mono` package to printable ASCII, the middle dot and the em dash, without layout features or hinting (`fontTools.subset`). The panel uses it for the small upper-case labels, the repository names and the PR numbers. Every glyph advances 0.6 em, so the build measures it without metrics.
+
+## Manrope panel subset
+
 `manrope-panel.woff2` is a smaller derivative (printable ASCII, middle dot, em dash and curly apostrophes; weights 500-650 only) made with `scripts/tools/font-subset.py`. The many small profile slices embed it to keep the total payload low; it carries the same OFL license.
