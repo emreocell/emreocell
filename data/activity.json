@@ -1,22 +1,13 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-26T10:15:05.028Z",
+  "updatedAt": "2026-12-27T10:28:31.163Z",
   "range": {
-    "from": "2025-12-27",
-    "to": "2026-12-26"
+    "from": "2025-12-28",
+    "to": "2026-12-27"
   },
-  "totalContributions": 5824,
+  "totalContributions": 5912,
   "weeks": [
-    {
-      "contributionDays": [
-        {
-          "date": "2025-12-27",
-          "contributionCount": 0,
-          "weekday": 6
-        }
-      ]
-    },
     {
       "contributionDays": [
         {
@@ -1835,7 +1826,7 @@
         },
         {
           "date": "2026-11-19",
-          "contributionCount": 361,
+          "contributionCount": 359,
           "weekday": 4
         },
         {
@@ -1845,7 +1836,7 @@
         },
         {
           "date": "2026-11-21",
-          "contributionCount": 64,
+          "contributionCount": 63,
           "weekday": 6
         }
       ]
@@ -1908,12 +1899,12 @@
         },
         {
           "date": "2026-12-02",
-          "contributionCount": 9,
+          "contributionCount": 4,
           "weekday": 3
         },
         {
           "date": "2026-12-03",
-          "contributionCount": 21,
+          "contributionCount": 19,
           "weekday": 4
         },
         {
@@ -1976,7 +1967,7 @@
         },
         {
           "date": "2026-12-14",
-          "contributionCount": 41,
+          "contributionCount": 43,
           "weekday": 1
         },
         {
@@ -1986,7 +1977,7 @@
         },
         {
           "date": "2026-12-16",
-          "contributionCount": 20,
+          "contributionCount": 24,
           "weekday": 3
         },
         {
@@ -1996,12 +1987,12 @@
         },
         {
           "date": "2026-12-18",
-          "contributionCount": 58,
+          "contributionCount": 64,
           "weekday": 5
         },
         {
           "date": "2026-12-19",
-          "contributionCount": 48,
+          "contributionCount": 52,
           "weekday": 6
         }
       ]
@@ -2035,13 +2026,22 @@
         },
         {
           "date": "2026-12-25",
-          "contributionCount": 70,
+          "contributionCount": 81,
           "weekday": 5
         },
         {
           "date": "2026-12-26",
-          "contributionCount": 19,
+          "contributionCount": 72,
           "weekday": 6
+        }
+      ]
+    },
+    {
+      "contributionDays": [
+        {
+          "date": "2026-12-27",
+          "contributionCount": 18,
+          "weekday": 0
         }
       ]
     }
