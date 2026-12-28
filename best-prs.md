@@ -8,63 +8,77 @@ Selected contributions and recent merges across **122 public repositories** outs
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(browser): route browser tab commands and readiness to owning window](https://github.com/stablyai/orca/pull/68484) | [stablyai/orca#68484](https://github.com/stablyai/orca/pull/68484) |
+| [fix(automations): show precheck exit code and stderr in run lists](https://github.com/stablyai/orca/pull/70175) | [stablyai/orca#70175](https://github.com/stablyai/orca/pull/70175) |
+| [fix(claude): keep listed background agents running when Stop ends a reply](https://github.com/stablyai/orca/pull/70168) | [stablyai/orca#70168](https://github.com/stablyai/orca/pull/70168) |
 | [fix(accounts): resume chained Codex chats at quota limit and clear recovered fallback cooldowns](https://github.com/stablyai/orca/pull/70036) | [stablyai/orca#70036](https://github.com/stablyai/orca/pull/70036) |
+| [fix(browser): route browser tab commands and readiness to owning window](https://github.com/stablyai/orca/pull/68484) | [stablyai/orca#68484](https://github.com/stablyai/orca/pull/68484) |
 | [fix(antigravity): continue a chat in a new session once its media passes agy's limit](https://github.com/stablyai/orca/pull/69892) | [stablyai/orca#69892](https://github.com/stablyai/orca/pull/69892) |
+
+<details>
+<summary>Show 3 more PRs</summary>
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(notifications): open the bot group room when a group member's reply notification is clicked](https://github.com/stablyai/orca/pull/68443) | [stablyai/orca#68443](https://github.com/stablyai/orca/pull/68443) |
+| [fix(agents): stamp model-catalog config files by content so a probe's own settings rewrite doesn't expire the catalog](https://github.com/stablyai/orca/pull/44762) | [stablyai/orca#44762](https://github.com/stablyai/orca/pull/44762) |
 | [fix(orcad): keep the watcher readiness timeout reason in the preflight error](https://github.com/stablyai/orca/pull/44637) | [stablyai/orca#44637](https://github.com/stablyai/orca/pull/44637) |
 
-**Recent merges**
-
-| Pull request | Repository | Merged (UTC) |
-| --- | --- | --- |
-| [fix(automations): show precheck exit code and stderr in run lists](https://github.com/stablyai/orca/pull/70175) | [stablyai/orca#70175](https://github.com/stablyai/orca/pull/70175) | 2026-12-24 |
-| [fix(claude): keep listed background agents running when Stop ends a reply](https://github.com/stablyai/orca/pull/70168) | [stablyai/orca#70168](https://github.com/stablyai/orca/pull/70168) | 2026-12-24 |
-| [fix(notifications): open the bot group room when a group member's reply notification is clicked](https://github.com/stablyai/orca/pull/68443) | [stablyai/orca#68443](https://github.com/stablyai/orca/pull/68443) | 2026-12-14 |
-| [fix(agents): stamp model-catalog config files by content so a probe's own settings rewrite doesn't expire the catalog](https://github.com/stablyai/orca/pull/44762) | [stablyai/orca#44762](https://github.com/stablyai/orca/pull/44762) | 2026-11-19 |
+</details>
 
 ## <img src="assets/logos/rscode.webp" width="24" height="24" alt=""> RSCode
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(workbench): draw PNG activity bar icons of extension view containers](https://github.com/rokartur/rscode/pull/490) | [rokartur/rscode#490](https://github.com/rokartur/rscode/pull/490) |
-| [fix(editor): scroll a diff by pressing or dragging its overview ruler](https://github.com/rokartur/rscode/pull/1072) | [rokartur/rscode#1072](https://github.com/rokartur/rscode/pull/1072) |
-| [fix(customEditor): open custom editors in the column vscode.openWith asks for](https://github.com/rokartur/rscode/pull/489) | [rokartur/rscode#489](https://github.com/rokartur/rscode/pull/489) |
+| [fix(editor): honour editor.fontLigatures in the code editor's text](https://github.com/rokartur/rscode/pull/488) | [rokartur/rscode#488](https://github.com/rokartur/rscode/pull/488) |
+| [fix(cli): open --add folders when no window is open](https://github.com/rokartur/rscode/pull/1618) | [rokartur/rscode#1618](https://github.com/rokartur/rscode/pull/1618) |
+| [fix(exthost): time out Bun http requests while the socket is still connecting](https://github.com/rokartur/rscode/pull/1314) | [rokartur/rscode#1314](https://github.com/rokartur/rscode/pull/1314) |
+| [fix(workbench): honour --remove for workspace folders](https://github.com/rokartur/rscode/pull/428) | [rokartur/rscode#428](https://github.com/rokartur/rscode/pull/428) |
+| [fix(workbench): keep an empty window's editors and layout across restarts](https://github.com/rokartur/rscode/pull/491) | [rokartur/rscode#491](https://github.com/rokartur/rscode/pull/491) |
+
+<details>
+<summary>Show 8 more PRs</summary>
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(editor): respect scrollBeyondLastLine in text editors](https://github.com/rokartur/rscode/pull/427) | [rokartur/rscode#427](https://github.com/rokartur/rscode/pull/427) |
+| [fix(exthost): ship a node-pty for extensions that load it from appRoot](https://github.com/rokartur/rscode/pull/1315) | [rokartur/rscode#1315](https://github.com/rokartur/rscode/pull/1315) |
 | [fix(notebook): stop asking code lens providers for the notebook placeholder](https://github.com/rokartur/rscode/pull/1073) | [rokartur/rscode#1073](https://github.com/rokartur/rscode/pull/1073) |
+| [fix(editor): scroll a diff by pressing or dragging its overview ruler](https://github.com/rokartur/rscode/pull/1072) | [rokartur/rscode#1072](https://github.com/rokartur/rscode/pull/1072) |
+| [fix(editor): stop a wrapped editor crashing on ruler marks past the end](https://github.com/rokartur/rscode/pull/1074) | [rokartur/rscode#1074](https://github.com/rokartur/rscode/pull/1074) |
+| [fix(workbench): draw PNG activity bar icons of extension view containers](https://github.com/rokartur/rscode/pull/490) | [rokartur/rscode#490](https://github.com/rokartur/rscode/pull/490) |
+| [fix(customEditor): open custom editors in the column vscode.openWith asks for](https://github.com/rokartur/rscode/pull/489) | [rokartur/rscode#489](https://github.com/rokartur/rscode/pull/489) |
+| [fix(editor): stop the minimap char index overrunning its glyph table](https://github.com/rokartur/rscode/pull/429) | [rokartur/rscode#429](https://github.com/rokartur/rscode/pull/429) |
 
-**Recent merges**
-
-| Pull request | Repository | Merged (UTC) |
-| --- | --- | --- |
-| [fix(editor): honour editor.fontLigatures in the code editor's text](https://github.com/rokartur/rscode/pull/488) | [rokartur/rscode#488](https://github.com/rokartur/rscode/pull/488) | 2026-12-23 |
-| [fix(cli): open --add folders when no window is open](https://github.com/rokartur/rscode/pull/1618) | [rokartur/rscode#1618](https://github.com/rokartur/rscode/pull/1618) | 2026-12-23 |
-| [fix(exthost): time out Bun http requests while the socket is still connecting](https://github.com/rokartur/rscode/pull/1314) | [rokartur/rscode#1314](https://github.com/rokartur/rscode/pull/1314) | 2026-12-21 |
-| [fix(workbench): honour --remove for workspace folders](https://github.com/rokartur/rscode/pull/428) | [rokartur/rscode#428](https://github.com/rokartur/rscode/pull/428) | 2026-12-20 |
+</details>
 
 ## <img src="assets/logos/n8n.webp" width="24" height="24" alt=""> n8n Nod
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(models): keep the HTTP status and reason when Google Vertex AI model discovery fails](https://github.com/n8n-io/nod/pull/1227) | [n8n-io/nod#1227](https://github.com/n8n-io/nod/pull/1227) |
-| [fix(desktop): submit the Welcome choice once when the engine restarts during setup](https://github.com/n8n-io/nod/pull/1223) | [n8n-io/nod#1223](https://github.com/n8n-io/nod/pull/1223) |
-| [fix(channels): keep the HTTP status when a Telegram attachment download is refused](https://github.com/n8n-io/nod/pull/1232) | [n8n-io/nod#1232](https://github.com/n8n-io/nod/pull/1232) |
+| [fix(channels): update Baileys to 7.0.2 for status acks and security fixes](https://github.com/n8n-io/nod/pull/2226) | [n8n-io/nod#2226](https://github.com/n8n-io/nod/pull/2226) |
 | [fix(web): show the HTTP status and reason when connecting to a server fails](https://github.com/n8n-io/nod/pull/1234) | [n8n-io/nod#1234](https://github.com/n8n-io/nod/pull/1234) |
+| [fix(models): keep the HTTP status and reason when Google Vertex AI model discovery fails](https://github.com/n8n-io/nod/pull/1227) | [n8n-io/nod#1227](https://github.com/n8n-io/nod/pull/1227) |
+| [fix(desktop): show the engine's status and reason when the Welcome choice is refused](https://github.com/n8n-io/nod/pull/1233) | [n8n-io/nod#1233](https://github.com/n8n-io/nod/pull/1233) |
+| [fix(channels): keep the HTTP status when a Telegram attachment download is refused](https://github.com/n8n-io/nod/pull/1232) | [n8n-io/nod#1232](https://github.com/n8n-io/nod/pull/1232) |
 
-**Recent merges**
+<details>
+<summary>Show 2 more PRs</summary>
 
-| Pull request | Repository | Merged (UTC) |
-| --- | --- | --- |
-| [fix(channels): update Baileys to 7.0.2 for status acks and security fixes](https://github.com/n8n-io/nod/pull/2226) | [n8n-io/nod#2226](https://github.com/n8n-io/nod/pull/2226) | 2026-12-24 |
-| [fix(desktop): show the engine's status and reason when the Welcome choice is refused](https://github.com/n8n-io/nod/pull/1233) | [n8n-io/nod#1233](https://github.com/n8n-io/nod/pull/1233) | 2026-11-20 |
-| [fix(apps): keep the HTTP status when a connected app's file download is refused](https://github.com/n8n-io/nod/pull/1228) | [n8n-io/nod#1228](https://github.com/n8n-io/nod/pull/1228) | 2026-11-20 |
+| Pull request | Repository |
+| --- | --- |
+| [fix(apps): keep the HTTP status when a connected app's file download is refused](https://github.com/n8n-io/nod/pull/1228) | [n8n-io/nod#1228](https://github.com/n8n-io/nod/pull/1228) |
+| [fix(desktop): submit the Welcome choice once when the engine restarts during setup](https://github.com/n8n-io/nod/pull/1223) | [n8n-io/nod#1223](https://github.com/n8n-io/nod/pull/1223) |
+
+</details>
 
 ## <img src="assets/logos/aws.webp" width="24" height="24" alt=""> AWS
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(document-loader): stop the soffice process tree on timeout or cancel](https://github.com/awslabs/mcp/pull/5123) | [awslabs/mcp#5123](https://github.com/awslabs/mcp/pull/5123) |
-| [fix(java): unwrap conditional resources in addDependency calls](https://github.com/cdklabs/cdk-from-cfn/pull/1370) | [cdklabs/cdk-from-cfn#1370](https://github.com/cdklabs/cdk-from-cfn/pull/1370) |
-| [fix(python): reference parameters via props in !Not conditions](https://github.com/cdklabs/cdk-from-cfn/pull/1369) | [cdklabs/cdk-from-cfn#1369](https://github.com/cdklabs/cdk-from-cfn/pull/1369) |
 | [fix: use PascalCase ids for Python parameters and Java mappings](https://github.com/cdklabs/cdk-from-cfn/pull/1375) | [cdklabs/cdk-from-cfn#1375](https://github.com/cdklabs/cdk-from-cfn/pull/1375) |
+| [fix(python): reference parameters via props in !Not conditions](https://github.com/cdklabs/cdk-from-cfn/pull/1369) | [cdklabs/cdk-from-cfn#1369](https://github.com/cdklabs/cdk-from-cfn/pull/1369) |
+| [fix(java): unwrap conditional resources in addDependency calls](https://github.com/cdklabs/cdk-from-cfn/pull/1370) | [cdklabs/cdk-from-cfn#1370](https://github.com/cdklabs/cdk-from-cfn/pull/1370) |
+| [fix(document-loader): stop the soffice process tree on timeout or cancel](https://github.com/awslabs/mcp/pull/5123) | [awslabs/mcp#5123](https://github.com/awslabs/mcp/pull/5123) |
 
 ## <img src="assets/logos/pr-agent.webp" width="24" height="24" alt=""> PR-Agent
 
@@ -77,15 +91,15 @@ Selected contributions and recent merges across **122 public repositories** outs
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(utils): classify IPv6 private ranges by parsed bytes](https://github.com/libp2p/js-libp2p/pull/3707) | [libp2p/js-libp2p#3707](https://github.com/libp2p/js-libp2p/pull/3707) |
 | [fix(gossipsub): clear heartbeat timer on stop](https://github.com/libp2p/js-libp2p/pull/3708) | [libp2p/js-libp2p#3708](https://github.com/libp2p/js-libp2p/pull/3708) |
+| [fix(utils): classify IPv6 private ranges by parsed bytes](https://github.com/libp2p/js-libp2p/pull/3707) | [libp2p/js-libp2p#3707](https://github.com/libp2p/js-libp2p/pull/3707) |
 
 ## <img src="assets/logos/ministack.webp" width="24" height="24" alt=""> Ministack
 
 | Pull request | Repository |
 | --- | --- |
-| [fix(cognito): refuse SupportedIdentityProviders names the pool does not have](https://github.com/ministackorg/ministack/pull/2745) | [ministackorg/ministack#2745](https://github.com/ministackorg/ministack/pull/2745) |
 | [fix(cognito): refuse an AdminLinkProviderForUser source provider the pool does not have](https://github.com/ministackorg/ministack/pull/2746) | [ministackorg/ministack#2746](https://github.com/ministackorg/ministack/pull/2746) |
+| [fix(cognito): refuse SupportedIdentityProviders names the pool does not have](https://github.com/ministackorg/ministack/pull/2745) | [ministackorg/ministack#2745](https://github.com/ministackorg/ministack/pull/2745) |
 
 ## <img src="assets/logos/repowise.webp" width="24" height="24" alt=""> RepoWise
 
@@ -105,32 +119,161 @@ Selected contributions and recent merges across **122 public repositories** outs
 | --- | --- |
 | [fix(ui): trim the username on self-hosted sign-in](https://github.com/HarnessRouter/harnessrouter/pull/718) | [HarnessRouter/harnessrouter#718](https://github.com/HarnessRouter/harnessrouter/pull/718) |
 
-## More highlights
+## raysan5/raylib
 
 | Pull request | Repository |
 | --- | --- |
 | [\[rtextures\] Fix \`ImageBlurGaussian()\` out-of-bounds read when \`blurSize\` is larger than the image](https://github.com/raysan5/raylib/pull/6501) | [raysan5/raylib#6501](https://github.com/raysan5/raylib/pull/6501) |
 | [\[rtextures\] Fix \`ImageResizeCanvas()\` crash when the image lands outside the canvas](https://github.com/raysan5/raylib/pull/6500) | [raysan5/raylib#6500](https://github.com/raysan5/raylib/pull/6500) |
+| [\[rcore\] Fix \`IsMouseButtonUp()\` always returning true with touch input](https://github.com/raysan5/raylib/pull/6499) | [raysan5/raylib#6499](https://github.com/raysan5/raylib/pull/6499) |
+
+## apache/opennlp
+
+| Pull request | Repository |
+| --- | --- |
 | [GH-1573: Stabilize GISModel softmax for extreme weights](https://github.com/apache/opennlp/pull/1594) | [apache/opennlp#1594](https://github.com/apache/opennlp/pull/1594) |
+
+## vimeo/psalm
+
+| Pull request | Repository |
+| --- | --- |
 | [fix: preserve array types after array\_walk callbacks](https://github.com/vimeo/psalm/pull/14173) | [vimeo/psalm#14173](https://github.com/vimeo/psalm/pull/14173) |
+
+## deepset-ai/haystack
+
+| Pull request | Repository |
+| --- | --- |
 | [fix: serialize pydantic models in JSON mode in pipeline snapshots](https://github.com/deepset-ai/haystack/pull/13789) | [deepset-ai/haystack#13789](https://github.com/deepset-ai/haystack/pull/13789) |
+
+## narwhals-dev/narwhals
+
+| Pull request | Repository |
+| --- | --- |
 | [fix: return correct \`cum\_max\`/\`cum\_min\` for float columns on PyArrow&lt;26](https://github.com/narwhals-dev/narwhals/pull/4173) | [narwhals-dev/narwhals#4173](https://github.com/narwhals-dev/narwhals/pull/4173) |
+
+## maximhq/bifrost
+
+| Pull request | Repository |
+| --- | --- |
 | [\[fix\]: core - send the text of a repeated commentary and final\_answer message once in converted chat streams](https://github.com/maximhq/bifrost/pull/10789) | [maximhq/bifrost#10789](https://github.com/maximhq/bifrost/pull/10789) |
+
+## elsa-workflows/elsa-core
+
+| Pull request | Repository |
+| --- | --- |
 | [fix(agents): pass execution settings to the agent so skills reach the model (#8796)](https://github.com/elsa-workflows/elsa-core/pull/9514) | [elsa-workflows/elsa-core#9514](https://github.com/elsa-workflows/elsa-core/pull/9514) |
+
+## BrighterCommand/Brighter
+
+| Pull request | Repository |
+| --- | --- |
 | [Fix InMemoryMessageConsumer settling a delivery twice after an ack timeout](https://github.com/BrighterCommand/Brighter/pull/4893) | [BrighterCommand/Brighter#4893](https://github.com/BrighterCommand/Brighter/pull/4893) |
+
+## uutils/coreutils
+
+| Pull request | Repository |
+| --- | --- |
 | [sum, comm, join: print bidi characters in file names in error messages](https://github.com/uutils/coreutils/pull/17669) | [uutils/coreutils#17669](https://github.com/uutils/coreutils/pull/17669) |
+| [shuf, tsort, rmdir: print bidi characters in file names in error messages](https://github.com/uutils/coreutils/pull/17668) | [uutils/coreutils#17668](https://github.com/uutils/coreutils/pull/17668) |
+| [cat, expand, unexpand: print bidi characters in file names in error messages](https://github.com/uutils/coreutils/pull/17667) | [uutils/coreutils#17667](https://github.com/uutils/coreutils/pull/17667) |
+
+## petl-developers/petl
+
+| Pull request | Repository |
+| --- | --- |
 | [Select expr() implementation per call instead of caching the first choice](https://github.com/petl-developers/petl/pull/902) | [petl-developers/petl#902](https://github.com/petl-developers/petl/pull/902) |
+
+## LibreTranslate/LibreTranslate
+
+| Pull request | Repository |
+| --- | --- |
 | [Disable ONNX Runtime telemetry by default](https://github.com/LibreTranslate/LibreTranslate/pull/1054) | [LibreTranslate/LibreTranslate#1054](https://github.com/LibreTranslate/LibreTranslate/pull/1054) |
 
-## Recent merges in other projects
+## avenoxai/avenoxbeyin
 
-| Pull request | Repository | Merged (UTC) |
-| --- | --- | --- |
-| [context: --compact-json yalnız ajanın okuduğu alanları yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3233) | [avenoxai/avenoxbeyin#3233](https://github.com/avenoxai/avenoxbeyin/pull/3233) | 2026-12-28 |
-| [Let a nonmodal sheet share touches with the page behind it](https://github.com/erkamyaman/blood-native/pull/223) | [erkamyaman/blood-native#223](https://github.com/erkamyaman/blood-native/pull/223) | 2026-12-27 |
-| [feat(scanner): read SKILL.md frontmatter, mark findings in name and description, check allowed-tools](https://github.com/skillshield-hq/skillshield/pull/365) | [skillshield-hq/skillshield#365](https://github.com/skillshield-hq/skillshield/pull/365) | 2026-12-26 |
-| [fix(browser): draw loaded images and keep inner scroll in rendered screenshots](https://github.com/reticlehq/reticle/pull/2748) | [reticlehq/reticle#2748](https://github.com/reticlehq/reticle/pull/2748) | 2026-12-25 |
-| [Keep a newer Mercury auth failure when an older import finishes](https://github.com/we-promise/sure/pull/6601) | [we-promise/sure#6601](https://github.com/we-promise/sure/pull/6601) | 2026-12-24 |
-| [Remove duplicate reserved words from ICqlParser.res and test it against the grammar](https://github.com/CategoricalData/CQL/pull/220) | [CategoricalData/CQL#220](https://github.com/CategoricalData/CQL/pull/220) | 2026-12-22 |
-| [\[rcore\] Fix \`IsMouseButtonUp()\` always returning true with touch input](https://github.com/raysan5/raylib/pull/6499) | [raysan5/raylib#6499](https://github.com/raysan5/raylib/pull/6499) | 2026-12-21 |
-| [shuf, tsort, rmdir: print bidi characters in file names in error messages](https://github.com/uutils/coreutils/pull/17668) | [uutils/coreutils#17668](https://github.com/uutils/coreutils/pull/17668) | 2026-12-20 |
+| Pull request | Repository |
+| --- | --- |
+| [context: --compact-json yalnız ajanın okuduğu alanları yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3233) | [avenoxai/avenoxbeyin#3233](https://github.com/avenoxai/avenoxbeyin/pull/3233) |
+| [perf(search): context komutu, göstermeyeceği notları açmasın](https://github.com/avenoxai/avenoxbeyin/pull/3235) | [avenoxai/avenoxbeyin#3235](https://github.com/avenoxai/avenoxbeyin/pull/3235) |
+| [perf(sync): receipt'lerin andığı notların klasörü bir kez çözülsün](https://github.com/avenoxai/avenoxbeyin/pull/3205) | [avenoxai/avenoxbeyin#3205](https://github.com/avenoxai/avenoxbeyin/pull/3205) |
+| [perf(sync): yeni bir receipt eskileri yeniden ayrıştırtmasın](https://github.com/avenoxai/avenoxbeyin/pull/3158) | [avenoxai/avenoxbeyin#3158](https://github.com/avenoxai/avenoxbeyin/pull/3158) |
+| [perf(context): oturumun elindeki not ve son kayıt yeniden gönderilmesin](https://github.com/avenoxai/avenoxbeyin/pull/3159) | [avenoxai/avenoxbeyin#3159](https://github.com/avenoxai/avenoxbeyin/pull/3159) |
+
+<details>
+<summary>Show 20 more PRs</summary>
+
+| Pull request | Repository |
+| --- | --- |
+| [perf(hook): kısa ömürlü kanca süreci çöp toplayıcıyı çalıştırmasın](https://github.com/avenoxai/avenoxbeyin/pull/3160) | [avenoxai/avenoxbeyin#3160](https://github.com/avenoxai/avenoxbeyin/pull/3160) |
+| [perf(cli): komutlar Türkçe harfleri altı karakterle değil, olduğu gibi yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3161) | [avenoxai/avenoxbeyin#3161](https://github.com/avenoxai/avenoxbeyin/pull/3161) |
+| [perf(lint): bağlantı ve kod yalnız olabilecekleri metinde aransın](https://github.com/avenoxai/avenoxbeyin/pull/3162) | [avenoxai/avenoxbeyin#3162](https://github.com/avenoxai/avenoxbeyin/pull/3162) |
+| [fix(sync): başlık listesindeki boş satır ve yorum notu hafıza dışında bırakmasın](https://github.com/avenoxai/avenoxbeyin/pull/2865) | [avenoxai/avenoxbeyin#2865](https://github.com/avenoxai/avenoxbeyin/pull/2865) |
+| [fix(web-kopru): özet, alt klasördeki görevi alsın, yerine yenisi yazılanı almasın](https://github.com/avenoxai/avenoxbeyin/pull/2866) | [avenoxai/avenoxbeyin#2866](https://github.com/avenoxai/avenoxbeyin/pull/2866) |
+| [fix(dates): audit, gelen kutusu ve recap gün önce yazılan tarihi okusun](https://github.com/avenoxai/avenoxbeyin/pull/2867) | [avenoxai/avenoxbeyin#2867](https://github.com/avenoxai/avenoxbeyin/pull/2867) |
+| [fix(ruya): çatallanan oturumun kopya mesajları ikinci kanıt sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/2868) | [avenoxai/avenoxbeyin#2868](https://github.com/avenoxai/avenoxbeyin/pull/2868) |
+| [fix(triage): moc komutunun yazdığı harita açık görev sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/2869) | [avenoxai/avenoxbeyin#2869](https://github.com/avenoxai/avenoxbeyin/pull/2869) |
+| [fix(context): 18500 sorusu komutta da 18.500 yazan notu bulsun](https://github.com/avenoxai/avenoxbeyin/pull/2870) | [avenoxai/avenoxbeyin#2870](https://github.com/avenoxai/avenoxbeyin/pull/2870) |
+| [fix(moc): blok yazılan başlık (title: >-) harita ve triage içinde okunsun](https://github.com/avenoxai/avenoxbeyin/pull/2871) | [avenoxai/avenoxbeyin#2871](https://github.com/avenoxai/avenoxbeyin/pull/2871) |
+| [fix(chat-trace): bölünmez boşluklu ve noktalı telefon numarası maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/2872) | [avenoxai/avenoxbeyin#2872](https://github.com/avenoxai/avenoxbeyin/pull/2872) |
+| [fix(learning): kendi satırındaki 'Öğrenilen: yok, rutin iş.' ders sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/2873) | [avenoxai/avenoxbeyin#2873](https://github.com/avenoxai/avenoxbeyin/pull/2873) |
+| [fix(kesin-sinirlar): okunan metin hedef sanılmasın, bitişik sed ifadesi kaçmasın](https://github.com/avenoxai/avenoxbeyin/pull/2874) | [avenoxai/avenoxbeyin#2874](https://github.com/avenoxai/avenoxbeyin/pull/2874) |
+| [fix(triage): Threads.md içinde '## Aktifler' bölümü açık sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/2875) | [avenoxai/avenoxbeyin#2875](https://github.com/avenoxai/avenoxbeyin/pull/2875) |
+| [fix(homepages): ana sayfa yazımı elle yazılmış başlığın yorumlarını silmesin](https://github.com/avenoxai/avenoxbeyin/pull/2712) | [avenoxai/avenoxbeyin#2712](https://github.com/avenoxai/avenoxbeyin/pull/2712) |
+| [fix(releases): güncelleme bildirimini kurulana veya ertelenene kadar günde bir kez hatırlat](https://github.com/avenoxai/avenoxbeyin/pull/1656) | [avenoxai/avenoxbeyin#1656](https://github.com/avenoxai/avenoxbeyin/pull/1656) |
+| [fix(hermes): doctor, gateway güncellemeden önce başlamışsa uyarsın](https://github.com/avenoxai/avenoxbeyin/pull/1657) | [avenoxai/avenoxbeyin#1657](https://github.com/avenoxai/avenoxbeyin/pull/1657) |
+| [fix(chat-trace): record the backfill ledger entry under the note write's lock (#766)](https://github.com/avenoxai/avenoxbeyin/pull/813) | [avenoxai/avenoxbeyin#813](https://github.com/avenoxai/avenoxbeyin/pull/813) |
+| [fix(hook): tell the no-learning reminder to stage candidates with --source (#757)](https://github.com/avenoxai/avenoxbeyin/pull/814) | [avenoxai/avenoxbeyin#814](https://github.com/avenoxai/avenoxbeyin/pull/814) |
+| [fix(retention): süresi dolan Jev önbellek girdilerini temizle (#772 madde 2)](https://github.com/avenoxai/avenoxbeyin/pull/778) | [avenoxai/avenoxbeyin#778](https://github.com/avenoxai/avenoxbeyin/pull/778) |
+
+</details>
+
+## erkamyaman/blood-native
+
+| Pull request | Repository |
+| --- | --- |
+| [Let a nonmodal sheet share touches with the page behind it](https://github.com/erkamyaman/blood-native/pull/223) | [erkamyaman/blood-native#223](https://github.com/erkamyaman/blood-native/pull/223) |
+| [Check which native packages a new app links](https://github.com/erkamyaman/blood-native/pull/224) | [erkamyaman/blood-native#224](https://github.com/erkamyaman/blood-native/pull/224) |
+| [Browser preview: the tab has the app's name and icon](https://github.com/erkamyaman/blood-native/pull/203) | [erkamyaman/blood-native#203](https://github.com/erkamyaman/blood-native/pull/203) |
+
+## skillshield-hq/skillshield
+
+| Pull request | Repository |
+| --- | --- |
+| [feat(scanner): read SKILL.md frontmatter, mark findings in name and description, check allowed-tools](https://github.com/skillshield-hq/skillshield/pull/365) | [skillshield-hq/skillshield#365](https://github.com/skillshield-hq/skillshield/pull/365) |
+| [feat(lock): record a skill's declared name, description and allowed tools, and report changes](https://github.com/skillshield-hq/skillshield/pull/366) | [skillshield-hq/skillshield#366](https://github.com/skillshield-hq/skillshield/pull/366) |
+| [fix(scanner): normalise text before matching (#27)](https://github.com/skillshield-hq/skillshield/pull/295) | [skillshield-hq/skillshield#295](https://github.com/skillshield-hq/skillshield/pull/295) |
+| [feat(rules): add SG-028 to flag filler padding and skip it during scans (#243)](https://github.com/skillshield-hq/skillshield/pull/288) | [skillshield-hq/skillshield#288](https://github.com/skillshield-hq/skillshield/pull/288) |
+| [fix(rules): SG-001 flags fake authority tags and developer-mode framing (#49)](https://github.com/skillshield-hq/skillshield/pull/234) | [skillshield-hq/skillshield#234](https://github.com/skillshield-hq/skillshield/pull/234) |
+
+## reticlehq/reticle
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(browser): draw loaded images and keep inner scroll in rendered screenshots](https://github.com/reticlehq/reticle/pull/2748) | [reticlehq/reticle#2748](https://github.com/reticlehq/reticle/pull/2748) |
+
+## we-promise/sure
+
+| Pull request | Repository |
+| --- | --- |
+| [Keep a newer Mercury auth failure when an older import finishes](https://github.com/we-promise/sure/pull/6601) | [we-promise/sure#6601](https://github.com/we-promise/sure/pull/6601) |
+| [Keep \`provider:family\` destroy from adding a Family include](https://github.com/we-promise/sure/pull/6459) | [we-promise/sure#6459](https://github.com/we-promise/sure/pull/6459) |
+| [Use https in email links when the app is served over SSL](https://github.com/we-promise/sure/pull/6462) | [we-promise/sure#6462](https://github.com/we-promise/sure/pull/6462) |
+| [Roll back a new security when its trade entry does not save](https://github.com/we-promise/sure/pull/6460) | [we-promise/sure#6460](https://github.com/we-promise/sure/pull/6460) |
+
+## CategoricalData/CQL
+
+| Pull request | Repository |
+| --- | --- |
+| [Remove duplicate reserved words from ICqlParser.res and test it against the grammar](https://github.com/CategoricalData/CQL/pull/220) | [CategoricalData/CQL#220](https://github.com/CategoricalData/CQL/pull/220) |
+
+## tiann/hapi
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(cli): show the runner's spawn failure when hapi spawn-peer times out](https://github.com/tiann/hapi/pull/3004) | [tiann/hapi#3004](https://github.com/tiann/hapi/pull/3004) |
+
+## open-constructs/cdk-terrain
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(examples): add missing setup.js to azure-service-bus-queue-trigger example](https://github.com/open-constructs/cdk-terrain/pull/657) | [open-constructs/cdk-terrain#657](https://github.com/open-constructs/cdk-terrain/pull/657) |

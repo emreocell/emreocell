@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-28T07:42:53.236Z",
+  "updatedAt": "2026-12-28T07:49:13.269Z",
   "totals": {
     "pullRequests": 269,
     "repositories": 122
@@ -50,16 +50,160 @@
       "mergedAt": "2026-12-28T00:27:38Z"
     },
     {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3235,
+      "title": "perf(search): context komutu, göstermeyeceği notları açmasın",
+      "mergedAt": "2026-12-28T00:27:37Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3205,
+      "title": "perf(sync): receipt'lerin andığı notların klasörü bir kez çözülsün",
+      "mergedAt": "2026-12-27T23:09:22Z"
+    },
+    {
+      "repository": "elsa-workflows/elsa-core",
+      "number": 9514,
+      "title": "fix(agents): pass execution settings to the agent so skills reach the model (#8796)",
+      "mergedAt": "2026-12-27T20:20:30Z"
+    },
+    {
       "repository": "erkamyaman/blood-native",
       "number": 223,
       "title": "Let a nonmodal sheet share touches with the page behind it",
       "mergedAt": "2026-12-27T19:33:27Z"
     },
     {
+      "repository": "erkamyaman/blood-native",
+      "number": 224,
+      "title": "Check which native packages a new app links",
+      "mergedAt": "2026-12-27T19:33:27Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3158,
+      "title": "perf(sync): yeni bir receipt eskileri yeniden ayrıştırtmasın",
+      "mergedAt": "2026-12-27T04:43:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3159,
+      "title": "perf(context): oturumun elindeki not ve son kayıt yeniden gönderilmesin",
+      "mergedAt": "2026-12-27T04:43:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3160,
+      "title": "perf(hook): kısa ömürlü kanca süreci çöp toplayıcıyı çalıştırmasın",
+      "mergedAt": "2026-12-27T04:43:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3161,
+      "title": "perf(cli): komutlar Türkçe harfleri altı karakterle değil, olduğu gibi yazsın",
+      "mergedAt": "2026-12-27T04:43:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3162,
+      "title": "perf(lint): bağlantı ve kod yalnız olabilecekleri metinde aransın",
+      "mergedAt": "2026-12-27T04:43:39Z"
+    },
+    {
+      "repository": "erkamyaman/blood-native",
+      "number": 203,
+      "title": "Browser preview: the tab has the app's name and icon",
+      "mergedAt": "2026-12-26T23:35:38Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2865,
+      "title": "fix(sync): başlık listesindeki boş satır ve yorum notu hafıza dışında bırakmasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2866,
+      "title": "fix(web-kopru): özet, alt klasördeki görevi alsın, yerine yenisi yazılanı almasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2867,
+      "title": "fix(dates): audit, gelen kutusu ve recap gün önce yazılan tarihi okusun",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2868,
+      "title": "fix(ruya): çatallanan oturumun kopya mesajları ikinci kanıt sayılmasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2869,
+      "title": "fix(triage): moc komutunun yazdığı harita açık görev sayılmasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2870,
+      "title": "fix(context): 18500 sorusu komutta da 18.500 yazan notu bulsun",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2871,
+      "title": "fix(moc): blok yazılan başlık (title: >-) harita ve triage içinde okunsun",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2872,
+      "title": "fix(chat-trace): bölünmez boşluklu ve noktalı telefon numarası maskelensin",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2873,
+      "title": "fix(learning): kendi satırındaki 'Öğrenilen: yok, rutin iş.' ders sayılmasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2874,
+      "title": "fix(kesin-sinirlar): okunan metin hedef sanılmasın, bitişik sed ifadesi kaçmasın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2875,
+      "title": "fix(triage): Threads.md içinde '## Aktifler' bölümü açık sayılsın",
+      "mergedAt": "2026-12-26T21:23:31Z"
+    },
+    {
+      "repository": "LibreTranslate/LibreTranslate",
+      "number": 1054,
+      "title": "Disable ONNX Runtime telemetry by default",
+      "mergedAt": "2026-12-26T19:25:00Z"
+    },
+    {
       "repository": "skillshield-hq/skillshield",
       "number": 365,
       "title": "feat(scanner): read SKILL.md frontmatter, mark findings in name and description, check allowed-tools",
       "mergedAt": "2026-12-26T19:04:04Z"
+    },
+    {
+      "repository": "skillshield-hq/skillshield",
+      "number": 366,
+      "title": "feat(lock): record a skill's declared name, description and allowed tools, and report changes",
+      "mergedAt": "2026-12-26T19:04:04Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 2712,
+      "title": "fix(homepages): ana sayfa yazımı elle yazılmış başlığın yorumlarını silmesin",
+      "mergedAt": "2026-12-25T18:36:27Z"
     },
     {
       "repository": "reticlehq/reticle",
@@ -104,6 +248,18 @@
       "mergedAt": "2026-12-23T21:34:58Z"
     },
     {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 1656,
+      "title": "fix(releases): güncelleme bildirimini kurulana veya ertelenene kadar günde bir kez hatırlat",
+      "mergedAt": "2026-12-22T12:53:42Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 1657,
+      "title": "fix(hermes): doctor, gateway güncellemeden önce başlamışsa uyarsın",
+      "mergedAt": "2026-12-22T12:53:42Z"
+    },
+    {
       "repository": "CategoricalData/CQL",
       "number": 220,
       "title": "Remove duplicate reserved words from ICqlParser.res and test it against the grammar",
@@ -114,6 +270,18 @@
       "number": 1314,
       "title": "fix(exthost): time out Bun http requests while the socket is still connecting",
       "mergedAt": "2026-12-21T20:58:18Z"
+    },
+    {
+      "repository": "raysan5/raylib",
+      "number": 6501,
+      "title": "[rtextures] Fix `ImageBlurGaussian()` out-of-bounds read when `blurSize` is larger than the image",
+      "mergedAt": "2026-12-21T19:36:00Z"
+    },
+    {
+      "repository": "raysan5/raylib",
+      "number": 6500,
+      "title": "[rtextures] Fix `ImageResizeCanvas()` crash when the image lands outside the canvas",
+      "mergedAt": "2026-12-21T19:30:55Z"
     },
     {
       "repository": "raysan5/raylib",
@@ -128,16 +296,226 @@
       "mergedAt": "2026-12-20T18:45:33Z"
     },
     {
+      "repository": "rokartur/rscode",
+      "number": 491,
+      "title": "fix(workbench): keep an empty window's editors and layout across restarts",
+      "mergedAt": "2026-12-20T16:17:07Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 427,
+      "title": "fix(editor): respect scrollBeyondLastLine in text editors",
+      "mergedAt": "2026-12-20T16:14:37Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1315,
+      "title": "fix(exthost): ship a node-pty for extensions that load it from appRoot",
+      "mergedAt": "2026-12-20T11:57:04Z"
+    },
+    {
+      "repository": "uutils/coreutils",
+      "number": 17669,
+      "title": "sum, comm, join: print bidi characters in file names in error messages",
+      "mergedAt": "2026-12-20T11:02:02Z"
+    },
+    {
       "repository": "uutils/coreutils",
       "number": 17668,
       "title": "shuf, tsort, rmdir: print bidi characters in file names in error messages",
       "mergedAt": "2026-12-20T11:01:55Z"
     },
     {
+      "repository": "uutils/coreutils",
+      "number": 17667,
+      "title": "cat, expand, unexpand: print bidi characters in file names in error messages",
+      "mergedAt": "2026-12-20T11:01:53Z"
+    },
+    {
+      "repository": "tiann/hapi",
+      "number": 3004,
+      "title": "fix(cli): show the runner's spawn failure when hapi spawn-peer times out",
+      "mergedAt": "2026-12-20T04:01:57Z"
+    },
+    {
+      "repository": "BrighterCommand/Brighter",
+      "number": 4893,
+      "title": "Fix InMemoryMessageConsumer settling a delivery twice after an ack timeout",
+      "mergedAt": "2026-12-19T21:15:33Z"
+    },
+    {
+      "repository": "maximhq/bifrost",
+      "number": 10789,
+      "title": "[fix]: core - send the text of a repeated commentary and final_answer message once in converted chat streams",
+      "mergedAt": "2026-12-19T07:13:49Z"
+    },
+    {
+      "repository": "we-promise/sure",
+      "number": 6459,
+      "title": "Keep `provider:family` destroy from adding a Family include",
+      "mergedAt": "2026-12-17T21:30:53Z"
+    },
+    {
+      "repository": "we-promise/sure",
+      "number": 6462,
+      "title": "Use https in email links when the app is served over SSL",
+      "mergedAt": "2026-12-17T21:16:32Z"
+    },
+    {
+      "repository": "we-promise/sure",
+      "number": 6460,
+      "title": "Roll back a new security when its trade entry does not save",
+      "mergedAt": "2026-12-17T21:12:54Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1073,
+      "title": "fix(notebook): stop asking code lens providers for the notebook placeholder",
+      "mergedAt": "2026-12-17T18:11:55Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1072,
+      "title": "fix(editor): scroll a diff by pressing or dragging its overview ruler",
+      "mergedAt": "2026-12-17T18:11:47Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1074,
+      "title": "fix(editor): stop a wrapped editor crashing on ruler marks past the end",
+      "mergedAt": "2026-12-17T14:10:34Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 70036,
+      "title": "fix(accounts): resume chained Codex chats at quota limit and clear recovered fallback cooldowns",
+      "mergedAt": "2026-12-16T23:12:17Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 68484,
+      "title": "fix(browser): route browser tab commands and readiness to owning window",
+      "mergedAt": "2026-12-16T20:27:33Z"
+    },
+    {
+      "repository": "open-constructs/cdk-terrain",
+      "number": 657,
+      "title": "fix(examples): add missing setup.js to azure-service-bus-queue-trigger example",
+      "mergedAt": "2026-12-16T19:29:18Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 69892,
+      "title": "fix(antigravity): continue a chat in a new session once its media passes agy's limit",
+      "mergedAt": "2026-12-16T02:03:11Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 490,
+      "title": "fix(workbench): draw PNG activity bar icons of extension view containers",
+      "mergedAt": "2026-12-15T11:11:54Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 489,
+      "title": "fix(customEditor): open custom editors in the column vscode.openWith asks for",
+      "mergedAt": "2026-12-15T11:11:43Z"
+    },
+    {
       "repository": "stablyai/orca",
       "number": 68443,
       "title": "fix(notifications): open the bot group room when a group member's reply notification is clicked",
       "mergedAt": "2026-12-14T13:38:26Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 429,
+      "title": "fix(editor): stop the minimap char index overrunning its glyph table",
+      "mergedAt": "2026-12-14T08:46:23Z"
+    },
+    {
+      "repository": "skillshield-hq/skillshield",
+      "number": 295,
+      "title": "fix(scanner): normalise text before matching (#27)",
+      "mergedAt": "2026-12-13T16:05:23Z"
+    },
+    {
+      "repository": "libp2p/js-libp2p",
+      "number": 3708,
+      "title": "fix(gossipsub): clear heartbeat timer on stop",
+      "mergedAt": "2026-12-10T21:42:46Z"
+    },
+    {
+      "repository": "petl-developers/petl",
+      "number": 902,
+      "title": "Select expr() implementation per call instead of caching the first choice",
+      "mergedAt": "2026-12-10T20:54:58Z"
+    },
+    {
+      "repository": "skillshield-hq/skillshield",
+      "number": 288,
+      "title": "feat(rules): add SG-028 to flag filler padding and skip it during scans (#243)",
+      "mergedAt": "2026-12-09T21:38:05Z"
+    },
+    {
+      "repository": "deepset-ai/haystack",
+      "number": 13789,
+      "title": "fix: serialize pydantic models in JSON mode in pipeline snapshots",
+      "mergedAt": "2026-12-09T16:29:49Z"
+    },
+    {
+      "repository": "skillshield-hq/skillshield",
+      "number": 234,
+      "title": "fix(rules): SG-001 flags fake authority tags and developer-mode framing (#49)",
+      "mergedAt": "2026-12-05T21:03:21Z"
+    },
+    {
+      "repository": "apache/opennlp",
+      "number": 1594,
+      "title": "GH-1573: Stabilize GISModel softmax for extreme weights",
+      "mergedAt": "2026-11-26T16:07:18Z"
+    },
+    {
+      "repository": "narwhals-dev/narwhals",
+      "number": 4173,
+      "title": "fix: return correct `cum_max`/`cum_min` for float columns on PyArrow<26",
+      "mergedAt": "2026-11-24T20:45:38Z"
+    },
+    {
+      "repository": "cdklabs/cdk-from-cfn",
+      "number": 1375,
+      "title": "fix: use PascalCase ids for Python parameters and Java mappings",
+      "mergedAt": "2026-11-23T12:48:51Z"
+    },
+    {
+      "repository": "vimeo/psalm",
+      "number": 14173,
+      "title": "fix: preserve array types after array_walk callbacks",
+      "mergedAt": "2026-11-21T08:26:09Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 813,
+      "title": "fix(chat-trace): record the backfill ledger entry under the note write's lock (#766)",
+      "mergedAt": "2026-11-21T01:47:49Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 814,
+      "title": "fix(hook): tell the no-learning reminder to stage candidates with --source (#757)",
+      "mergedAt": "2026-11-21T00:34:10Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 1234,
+      "title": "fix(web): show the HTTP status and reason when connecting to a server fails",
+      "mergedAt": "2026-11-20T16:18:29Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 1227,
+      "title": "fix(models): keep the HTTP status and reason when Google Vertex AI model discovery fails",
+      "mergedAt": "2026-11-20T13:41:13Z"
     },
     {
       "repository": "n8n-io/nod",
@@ -147,15 +525,105 @@
     },
     {
       "repository": "n8n-io/nod",
+      "number": 1232,
+      "title": "fix(channels): keep the HTTP status when a Telegram attachment download is refused",
+      "mergedAt": "2026-11-20T12:48:13Z"
+    },
+    {
+      "repository": "n8n-io/nod",
       "number": 1228,
       "title": "fix(apps): keep the HTTP status when a connected app's file download is refused",
       "mergedAt": "2026-11-20T12:46:36Z"
+    },
+    {
+      "repository": "libp2p/js-libp2p",
+      "number": 3707,
+      "title": "fix(utils): classify IPv6 private ranges by parsed bytes",
+      "mergedAt": "2026-11-20T02:04:44Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 1223,
+      "title": "fix(desktop): submit the Welcome choice once when the engine restarts during setup",
+      "mergedAt": "2026-11-19T21:29:04Z"
+    },
+    {
+      "repository": "The-PR-Agent/pr-agent",
+      "number": 5022,
+      "title": "fix(webhooks): skip automatic commands when the host settings cannot be loaded",
+      "mergedAt": "2026-11-19T20:07:54Z"
     },
     {
       "repository": "stablyai/orca",
       "number": 44762,
       "title": "fix(agents): stamp model-catalog config files by content so a probe's own settings rewrite doesn't expire the catalog",
       "mergedAt": "2026-11-19T17:00:32Z"
+    },
+    {
+      "repository": "cdklabs/cdk-from-cfn",
+      "number": 1369,
+      "title": "fix(python): reference parameters via props in !Not conditions",
+      "mergedAt": "2026-11-19T14:10:02Z"
+    },
+    {
+      "repository": "cdklabs/cdk-from-cfn",
+      "number": 1370,
+      "title": "fix(java): unwrap conditional resources in addDependency calls",
+      "mergedAt": "2026-11-19T14:10:02Z"
+    },
+    {
+      "repository": "repowise-dev/repowise",
+      "number": 5887,
+      "title": "feat(evidence): read hyperfine --export-json results in evidence add",
+      "mergedAt": "2026-11-19T12:50:33Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 44637,
+      "title": "fix(orcad): keep the watcher readiness timeout reason in the preflight error",
+      "mergedAt": "2026-11-19T12:32:50Z"
+    },
+    {
+      "repository": "ministackorg/ministack",
+      "number": 2746,
+      "title": "fix(cognito): refuse an AdminLinkProviderForUser source provider the pool does not have",
+      "mergedAt": "2026-11-19T10:16:23Z"
+    },
+    {
+      "repository": "ministackorg/ministack",
+      "number": 2745,
+      "title": "fix(cognito): refuse SupportedIdentityProviders names the pool does not have",
+      "mergedAt": "2026-11-19T10:15:43Z"
+    },
+    {
+      "repository": "HarnessRouter/harnessrouter",
+      "number": 718,
+      "title": "fix(ui): trim the username on self-hosted sign-in",
+      "mergedAt": "2026-11-19T08:04:44Z"
+    },
+    {
+      "repository": "TabularisDB/tabularis",
+      "number": 1602,
+      "title": "fix(settings): mark the deprecated built-in driver in the plugins sidebar",
+      "mergedAt": "2026-11-19T07:58:30Z"
+    },
+    {
+      "repository": "The-PR-Agent/pr-agent",
+      "number": 5023,
+      "title": "fix(openai): log prompts and responses at DEBUG and honor the message-logging opt-out",
+      "mergedAt": "2026-11-19T06:50:30Z"
+    },
+    {
+      "repository": "awslabs/mcp",
+      "number": 5123,
+      "title": "fix(document-loader): stop the soffice process tree on timeout or cancel",
+      "mergedAt": "2026-11-18T19:57:08Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 778,
+      "title": "fix(retention): süresi dolan Jev önbellek girdilerini temizle (#772 madde 2)",
+      "mergedAt": "2026-11-17T19:58:53Z"
     }
   ]
 }

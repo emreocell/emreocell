@@ -2,7 +2,7 @@
 // A validated snapshot of the profile owner's merged pull requests in the repositories marked
 // `"dynamic": true` in profile.config.json (the ones with so many that listing them by hand
 // would mean editing the config after every merge), plus the headline totals (all merged pull
-// requests outside the owner's repositories and the number of repositories they are in). The same search supplies recent public merges for best-prs.md. Import fetchMergedPullRequests() / fetchMergedTotals(), or run: node scripts/contributions.mjs [data/contributions.json]
+// requests outside the owner's repositories and the number of repositories they are in). The same search supplies public project histories for best-prs.md. Import fetchMergedPullRequests() / fetchMergedTotals(), or run: node scripts/contributions.mjs [data/contributions.json]
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
@@ -112,8 +112,7 @@ export function validHighlight(pr) {
     && typeof pr.title === 'string' && !!pr.title.trim();
 }
 
-// Keep pinned work visible. Give frequent projects their own slots so a busy
-// repository cannot crowd all the other projects out of the recent list.
+// Select projects first, then keep their full history for inline expansion.
 export function selectRecent({ totals, items }, config) {
   const rows = items.map(item => {
     const repository = item.repository_url.replace(/^https:\/\/api\.github\.com\/repos\//, '');
@@ -124,22 +123,18 @@ export function selectRecent({ totals, items }, config) {
   });
   const key = pr => pr.repository.toLowerCase() + '#' + pr.number;
   if (new Set(rows.map(key)).size !== Math.min(totals.pullRequests, PAGE * MAX_PAGES)) invalid('incomplete merge history');
-  const pinned = new Set(config.best.map(key));
-  const dynamic = new Set(config.openSource.filter(p => p.dynamic).map(p => p.repository.toLowerCase()));
-  const counts = new Map();
+  const selected = new Set(config.best.map(pr => pr.repository.toLowerCase()));
+  for (const project of config.openSource) {
+    for (const entry of [project, ...(project.also ?? [])]) selected.add(entry.repository.toLowerCase());
+  }
   let others = 0;
   return rows.sort((a, b) => Date.parse(b.mergedAt) - Date.parse(a.mergedAt)
     || key(a).localeCompare(key(b))).filter(pr => {
-    if (pinned.has(key(pr))) return false;
     const repo = pr.repository.toLowerCase();
-    const count = counts.get(repo) || 0;
-    if (dynamic.has(repo)) {
-      if (count >= 4) return false;
-    } else {
-      if (count || others >= 8 || /\/awesome(?:[-_.]|$)/.test(repo)) return false;
-      others++;
-    }
-    counts.set(repo, count + 1);
+    if (selected.has(repo)) return true;
+    if (others >= 8 || /\/awesome(?:[-_.]|$)/.test(repo)) return false;
+    selected.add(repo);
+    others++;
     return true;
   });
 }

@@ -46,10 +46,10 @@ repository's pills, and the row shows every repository name. Rows are ordered by
 joined on desktop and arranged separately on mobile. Keep copy concise and inspect both layouts
 after changing it. `opticalScale` balances wide logo shapes without altering their geometry.
 Only entries with `"featured": true` get a row in the panel; the others appear in the plain-text
-list. Add permanent selections to `best` with a repository, number and title. Projects without
-a profile row appear under “More highlights”. The daily public search also supplies up to four
-additional merges per dynamic project and one each from eight other repositories, ordered by
-merge time. Awesome lists are excluded from those eight slots. Pinned selections never rotate out.
+list. Add permanent selections to `best` with a repository, number and title. The daily search
+includes the configured projects and eight other recently active repositories (excluding
+Awesome lists from those eight). Each project shows its five latest merges, with older ones
+inside a GitHub details disclosure. Curated rows provide fallback entries and project order.
 The build reads these rows from `data/contributions.json` and writes `best-prs.md`. `cta.title` is the footer line. `companyLogo` names the wordmark in `assets/brand/` that replaces the company name in the role line
 and appears on the contact button. Layout and mesh drawing live in `scripts/build.mjs`.
 

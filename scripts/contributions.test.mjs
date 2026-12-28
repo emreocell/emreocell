@@ -58,7 +58,7 @@ test('validates the optional totals in a snapshot', () => {
   assert.throws(() => validateContributions({ ...good, totals: null }), /totals/);
 });
 
-test('recent merges use merge time, skip pins and balance projects', () => {
+test('recent merges use merge time, retain pinned rows and full project histories', () => {
   const config = { login: 'me', best: [{ repository: 'A/x', number: 6 }], openSource: [{ repository: 'a/x', dynamic: true }] };
   const row = (number, repo = 'a/x') => ({
     number, repository_url: 'https://api.github.com/repos/' + repo, title: 'Change ' + number,
@@ -66,7 +66,7 @@ test('recent merges use merge time, skip pins and balance projects', () => {
   });
   const items = [1, 2, 3, 4, 5, 6].map(n => row(n)).concat(row(7, 'b/y'), row(8, 'b/y'), row(9, 'c/awesome-lib'));
   const totals = { pullRequests: items.length };
-  assert.deepEqual(selectRecent({ totals, items }, config).map(p => p.number), [8, 5, 4, 3, 2]);
+  assert.deepEqual(selectRecent({ totals, items }, config).map(p => p.number), [8, 7, 6, 5, 4, 3, 2, 1]);
   assert.throws(() => selectRecent({ totals, items: items.slice(1) }, config), /incomplete/);
   assert.throws(() => selectRecent({ totals, items: [row(1, 'me/private')] }, config), /invalid recent/);
   assert.throws(() => selectRecent({ totals, items: [{ ...row(1), title: '' }] }, config), /invalid recent/);
