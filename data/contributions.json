@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-27T10:28:39.689Z",
+  "updatedAt": "2026-12-28T07:42:11.063Z",
   "totals": {
-    "pullRequests": 263,
-    "repositories": 121
+    "pullRequests": 269,
+    "repositories": 122
   },
   "repositories": {
     "stablyai/orca": [
@@ -41,5 +41,121 @@
       1234,
       2226
     ]
-  }
+  },
+  "recent": [
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3233,
+      "title": "context: --compact-json yalnız ajanın okuduğu alanları yazsın",
+      "mergedAt": "2026-12-28T00:27:38Z"
+    },
+    {
+      "repository": "erkamyaman/blood-native",
+      "number": 223,
+      "title": "Let a nonmodal sheet share touches with the page behind it",
+      "mergedAt": "2026-12-27T19:33:27Z"
+    },
+    {
+      "repository": "skillshield-hq/skillshield",
+      "number": 365,
+      "title": "feat(scanner): read SKILL.md frontmatter, mark findings in name and description, check allowed-tools",
+      "mergedAt": "2026-12-26T19:04:04Z"
+    },
+    {
+      "repository": "reticlehq/reticle",
+      "number": 2748,
+      "title": "fix(browser): draw loaded images and keep inner scroll in rendered screenshots",
+      "mergedAt": "2026-12-25T08:02:49Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 70175,
+      "title": "fix(automations): show precheck exit code and stderr in run lists",
+      "mergedAt": "2026-12-24T16:08:17Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 70168,
+      "title": "fix(claude): keep listed background agents running when Stop ends a reply",
+      "mergedAt": "2026-12-24T10:15:21Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 2226,
+      "title": "fix(channels): update Baileys to 7.0.2 for status acks and security fixes",
+      "mergedAt": "2026-12-24T00:40:06Z"
+    },
+    {
+      "repository": "we-promise/sure",
+      "number": 6601,
+      "title": "Keep a newer Mercury auth failure when an older import finishes",
+      "mergedAt": "2026-12-24T00:09:40Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 488,
+      "title": "fix(editor): honour editor.fontLigatures in the code editor's text",
+      "mergedAt": "2026-12-23T23:55:28Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1618,
+      "title": "fix(cli): open --add folders when no window is open",
+      "mergedAt": "2026-12-23T21:34:58Z"
+    },
+    {
+      "repository": "CategoricalData/CQL",
+      "number": 220,
+      "title": "Remove duplicate reserved words from ICqlParser.res and test it against the grammar",
+      "mergedAt": "2026-12-22T03:43:46Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 1314,
+      "title": "fix(exthost): time out Bun http requests while the socket is still connecting",
+      "mergedAt": "2026-12-21T20:58:18Z"
+    },
+    {
+      "repository": "raysan5/raylib",
+      "number": 6499,
+      "title": "[rcore] Fix `IsMouseButtonUp()` always returning true with touch input",
+      "mergedAt": "2026-12-21T19:25:01Z"
+    },
+    {
+      "repository": "rokartur/rscode",
+      "number": 428,
+      "title": "fix(workbench): honour --remove for workspace folders",
+      "mergedAt": "2026-12-20T18:45:33Z"
+    },
+    {
+      "repository": "uutils/coreutils",
+      "number": 17668,
+      "title": "shuf, tsort, rmdir: print bidi characters in file names in error messages",
+      "mergedAt": "2026-12-20T11:01:55Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 68443,
+      "title": "fix(notifications): open the bot group room when a group member's reply notification is clicked",
+      "mergedAt": "2026-12-14T13:38:26Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 1233,
+      "title": "fix(desktop): show the engine's status and reason when the Welcome choice is refused",
+      "mergedAt": "2026-11-20T12:50:15Z"
+    },
+    {
+      "repository": "n8n-io/nod",
+      "number": 1228,
+      "title": "fix(apps): keep the HTTP status when a connected app's file download is refused",
+      "mergedAt": "2026-11-20T12:46:36Z"
+    },
+    {
+      "repository": "stablyai/orca",
+      "number": 44762,
+      "title": "fix(agents): stamp model-catalog config files by content so a probe's own settings rewrite doesn't expire the catalog",
+      "mergedAt": "2026-11-19T17:00:32Z"
+    }
+  ]
 }

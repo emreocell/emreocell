@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchMergedPullRequests, fetchMergedTotals, validateContributions } from './contributions.mjs';
+import { selectRecent, fetchMergedPullRequests, fetchMergedTotals, validateContributions } from './contributions.mjs';
 
 const item = number => ({ number, pull_request: { url: 'x' } });
 const reply = (items, total = items.length, extra = {}) => async () => ({
@@ -56,4 +56,18 @@ test('validates the optional totals in a snapshot', () => {
   assert.equal(validateContributions({ ...good, totals: { pullRequests: 200, repositories: 101 } }).totals.pullRequests, 200);
   assert.throws(() => validateContributions({ ...good, totals: { pullRequests: -1, repositories: 1 } }), /totals/);
   assert.throws(() => validateContributions({ ...good, totals: null }), /totals/);
+});
+
+test('recent merges use merge time, skip pins and balance projects', () => {
+  const config = { login: 'me', best: [{ repository: 'A/x', number: 6 }], openSource: [{ repository: 'a/x', dynamic: true }] };
+  const row = (number, repo = 'a/x') => ({
+    number, repository_url: 'https://api.github.com/repos/' + repo, title: 'Change ' + number,
+    pull_request: { merged_at: '2026-12-0' + number + 'T00:00:00Z' },
+  });
+  const items = [1, 2, 3, 4, 5, 6].map(n => row(n)).concat(row(7, 'b/y'), row(8, 'b/y'), row(9, 'c/awesome-lib'));
+  const totals = { pullRequests: items.length };
+  assert.deepEqual(selectRecent({ totals, items }, config).map(p => p.number), [8, 5, 4, 3, 2]);
+  assert.throws(() => selectRecent({ totals, items: items.slice(1) }, config), /incomplete/);
+  assert.throws(() => selectRecent({ totals, items: [row(1, 'me/private')] }, config), /invalid recent/);
+  assert.throws(() => selectRecent({ totals, items: [{ ...row(1), title: '' }] }, config), /invalid recent/);
 });

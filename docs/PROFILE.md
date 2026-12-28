@@ -46,9 +46,11 @@ repository's pills, and the row shows every repository name. Rows are ordered by
 joined on desktop and arranged separately on mobile. Keep copy concise and inspect both layouts
 after changing it. `opticalScale` balances wide logo shapes without altering their geometry.
 Only entries with `"featured": true` get a row in the panel; the others appear in the plain-text
-list. `best` is the hand-picked list behind "Best merged PRs" (`repository`, `number`, `title` of
-PRs in listed projects); the build renders it as `best-prs.md`, grouped by project, because GitHub
-search cannot select individual PRs. `cta.title` is the footer line. `companyLogo` names the wordmark in `assets/brand/` that replaces the company name in the role line
+list. Add permanent selections to `best` with a repository, number and title. Projects without
+a profile row appear under “More highlights”. The daily public search also supplies up to four
+additional merges per dynamic project and one each from eight other repositories, ordered by
+merge time. Awesome lists are excluded from those eight slots. Pinned selections never rotate out.
+The build reads these rows from `data/contributions.json` and writes `best-prs.md`. `cta.title` is the footer line. `companyLogo` names the wordmark in `assets/brand/` that replaces the company name in the role line
 and appears on the contact button. Layout and mesh drawing live in `scripts/build.mjs`.
 
 Text is measured offline with real Manrope advances from `assets/fonts/manrope-metrics.json`
@@ -81,7 +83,7 @@ shows `+N` (N = total PRs minus four) or `↗` when nothing is left over, and op
 
 For a project with so many merges that editing the config after each one would be tedious, set
 `"dynamic": true` on its `openSource` entry. `scripts/contributions.mjs` then lists its merged PR
-numbers with the workflow's `GITHUB_TOKEN` into `data/contributions.json` (numbers only), and the
+numbers with the workflow's `GITHUB_TOKEN` into `data/contributions.json` (alongside totals and recent public merges), and the
 build uses them, so a new merge only changes the count. The numbers left in the config are the
 fallback when the snapshot is missing. Other projects keep their hand-written `prs` list.
 

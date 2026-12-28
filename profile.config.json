@@ -53,7 +53,19 @@
     {"repository":"ministackorg/ministack","number":2746,"title":"fix(cognito): refuse an AdminLinkProviderForUser source provider the pool does not have"},
     {"repository":"repowise-dev/repowise","number":5887,"title":"feat(evidence): read hyperfine --export-json results in evidence add"},
     {"repository":"TabularisDB/tabularis","number":1602,"title":"fix(settings): mark the deprecated built-in driver in the plugins sidebar"},
-    {"repository":"HarnessRouter/harnessrouter","number":718,"title":"fix(ui): trim the username on self-hosted sign-in"}
+    {"repository":"HarnessRouter/harnessrouter","number":718,"title":"fix(ui): trim the username on self-hosted sign-in"},
+    {"repository":"raysan5/raylib","number":6501,"title":"[rtextures] Fix `ImageBlurGaussian()` out-of-bounds read when `blurSize` is larger than the image"},
+    {"repository":"raysan5/raylib","number":6500,"title":"[rtextures] Fix `ImageResizeCanvas()` crash when the image lands outside the canvas"},
+    {"repository":"apache/opennlp","number":1594,"title":"GH-1573: Stabilize GISModel softmax for extreme weights"},
+    {"repository":"vimeo/psalm","number":14173,"title":"fix: preserve array types after array_walk callbacks"},
+    {"repository":"deepset-ai/haystack","number":13789,"title":"fix: serialize pydantic models in JSON mode in pipeline snapshots"},
+    {"repository":"narwhals-dev/narwhals","number":4173,"title":"fix: return correct `cum_max`/`cum_min` for float columns on PyArrow<26"},
+    {"repository":"maximhq/bifrost","number":10789,"title":"[fix]: core - send the text of a repeated commentary and final_answer message once in converted chat streams"},
+    {"repository":"elsa-workflows/elsa-core","number":9514,"title":"fix(agents): pass execution settings to the agent so skills reach the model (#8796)"},
+    {"repository":"BrighterCommand/Brighter","number":4893,"title":"Fix InMemoryMessageConsumer settling a delivery twice after an ack timeout"},
+    {"repository":"uutils/coreutils","number":17669,"title":"sum, comm, join: print bidi characters in file names in error messages"},
+    {"repository":"petl-developers/petl","number":902,"title":"Select expr() implementation per call instead of caching the first choice"},
+    {"repository":"LibreTranslate/LibreTranslate","number":1054,"title":"Disable ONNX Runtime telemetry by default"}
   ],
 
   "contact": {

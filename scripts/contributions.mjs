@@ -2,8 +2,7 @@
 // A validated snapshot of the profile owner's merged pull requests in the repositories marked
 // `"dynamic": true` in profile.config.json (the ones with so many that listing them by hand
 // would mean editing the config after every merge), plus the headline totals (all merged pull
-// requests outside the owner's repositories and the number of repositories they are in). Only PR
-// numbers and counts are stored. Import fetchMergedPullRequests() / fetchMergedTotals(), or run: node scripts/contributions.mjs [data/contributions.json]
+// requests outside the owner's repositories and the number of repositories they are in). The same search supplies recent public merges for best-prs.md. Import fetchMergedPullRequests() / fetchMergedTotals(), or run: node scripts/contributions.mjs [data/contributions.json]
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
@@ -89,19 +88,60 @@ export async function fetchMergedPullRequests({
  * many distinct repositories. GitHub search lists at most MAX_PAGES * PAGE results, so beyond that
  * the repository count is a lower bound (it is shown as "N+" anyway).
  */
-export async function fetchMergedTotals({
+async function fetchOverview({
   login,
   token = process.env.GITHUB_TOKEN,
   request = fetch,
 }) {
   checkArguments({ login, token }, false);
-  const { total, items } = await searchIssues({ login, query: `author:${login} is:pr is:merged -user:${login}`, token, request });
+  const { total, items } = await searchIssues({ login, query: `author:${login} is:pr is:merged is:public -user:${login} sort:updated-desc`, token, request });
   const repositories = new Set();
   for (const item of items) {
     if (typeof item?.repository_url !== 'string' || !item.pull_request) invalid('an item is not a pull request');
     repositories.add(item.repository_url);
   }
-  return { pullRequests: total, repositories: repositories.size };
+  return { totals: { pullRequests: total, repositories: repositories.size }, items };
+}
+
+export async function fetchMergedTotals(options) {
+  return (await fetchOverview(options)).totals;
+}
+
+export function validHighlight(pr) {
+  return validRepository(pr?.repository) && validNumber(pr.number)
+    && typeof pr.title === 'string' && !!pr.title.trim();
+}
+
+// Keep pinned work visible. Give frequent projects their own slots so a busy
+// repository cannot crowd all the other projects out of the recent list.
+export function selectRecent({ totals, items }, config) {
+  const rows = items.map(item => {
+    const repository = item.repository_url.replace(/^https:\/\/api\.github\.com\/repos\//, '');
+    const pr = { repository, number: item.number, title: item.title, mergedAt: item.pull_request.merged_at };
+    if (!validHighlight(pr) || !Number.isFinite(Date.parse(pr.mergedAt))
+      || repository.split('/')[0].toLowerCase() === config.login.toLowerCase()) invalid('invalid recent merge');
+    return pr;
+  });
+  const key = pr => pr.repository.toLowerCase() + '#' + pr.number;
+  if (new Set(rows.map(key)).size !== Math.min(totals.pullRequests, PAGE * MAX_PAGES)) invalid('incomplete merge history');
+  const pinned = new Set(config.best.map(key));
+  const dynamic = new Set(config.openSource.filter(p => p.dynamic).map(p => p.repository.toLowerCase()));
+  const counts = new Map();
+  let others = 0;
+  return rows.sort((a, b) => Date.parse(b.mergedAt) - Date.parse(a.mergedAt)
+    || key(a).localeCompare(key(b))).filter(pr => {
+    if (pinned.has(key(pr))) return false;
+    const repo = pr.repository.toLowerCase();
+    const count = counts.get(repo) || 0;
+    if (dynamic.has(repo)) {
+      if (count >= 4) return false;
+    } else {
+      if (count || others >= 8 || /\/awesome(?:[-_.]|$)/.test(repo)) return false;
+      others++;
+    }
+    counts.set(repo, count + 1);
+    return true;
+  });
 }
 
 /** Validate a saved snapshot before rendering. Returns it unchanged, or throws. */
@@ -119,6 +159,8 @@ export function validateContributions(snapshot) {
     const { pullRequests, repositories } = snapshot.totals ?? {};
     if (!Number.isSafeInteger(pullRequests) || pullRequests < 0 || !Number.isSafeInteger(repositories) || repositories < 0) invalid('invalid totals');
   }
+  if (snapshot.recent !== undefined && (!Array.isArray(snapshot.recent)
+    || !snapshot.recent.every(pr => validHighlight(pr) && Number.isFinite(Date.parse(pr.mergedAt))))) invalid('invalid recent merges');
   return snapshot;
 }
 
@@ -132,8 +174,9 @@ async function main() {
   for (const entry of config.openSource.filter(project => project.dynamic)) {
     repositories[entry.repository] = await fetchMergedPullRequests({ login, repository: entry.repository });
   }
-  const totals = await fetchMergedTotals({ login });
-  const snapshot = validateContributions({ schemaVersion: 1, login, updatedAt: new Date().toISOString(), totals, repositories });
+  const overview = await fetchOverview({ login });
+  const recent = selectRecent(overview, { ...config, login });
+  const snapshot = validateContributions({ schemaVersion: 1, login, updatedAt: new Date().toISOString(), totals: overview.totals, repositories, recent });
   const target = resolve(output);
   const temporary = `${target}.${randomUUID()}.tmp`;
   await mkdir(dirname(target), { recursive: true });
