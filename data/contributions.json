@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-28T07:49:56.613Z",
+  "updatedAt": "2026-12-28T11:49:05.462Z",
   "totals": {
-    "pullRequests": 269,
-    "repositories": 122
+    "pullRequests": 270,
+    "repositories": 123
   },
   "repositories": {
     "stablyai/orca": [
@@ -43,6 +43,12 @@
     ]
   },
   "recent": [
+    {
+      "repository": "nocodb/nocodb",
+      "number": 15331,
+      "title": "fix(sdk): ignore select filters with no option picked when re-checking a row",
+      "mergedAt": "2026-12-28T09:56:55Z"
+    },
     {
       "repository": "avenoxai/avenoxbeyin",
       "number": 3233,
@@ -396,12 +402,6 @@
       "number": 68484,
       "title": "fix(browser): route browser tab commands and readiness to owning window",
       "mergedAt": "2026-12-16T20:27:33Z"
-    },
-    {
-      "repository": "open-constructs/cdk-terrain",
-      "number": 657,
-      "title": "fix(examples): add missing setup.js to azure-service-bus-queue-trigger example",
-      "mergedAt": "2026-12-16T19:29:18Z"
     },
     {
       "repository": "stablyai/orca",
