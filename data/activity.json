@@ -1,20 +1,15 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-28T11:48:56.251Z",
+  "updatedAt": "2026-12-29T11:16:50.878Z",
   "range": {
-    "from": "2025-12-29",
-    "to": "2026-12-28"
+    "from": "2025-12-30",
+    "to": "2026-12-29"
   },
-  "totalContributions": 6051,
+  "totalContributions": 6425,
   "weeks": [
     {
       "contributionDays": [
-        {
-          "date": "2025-12-29",
-          "contributionCount": 0,
-          "weekday": 1
-        },
         {
           "date": "2025-12-30",
           "contributionCount": 0,
@@ -2026,7 +2021,7 @@
         },
         {
           "date": "2026-12-26",
-          "contributionCount": 72,
+          "contributionCount": 80,
           "weekday": 6
         }
       ]
@@ -2040,8 +2035,13 @@
         },
         {
           "date": "2026-12-28",
-          "contributionCount": 104,
+          "contributionCount": 384,
           "weekday": 1
+        },
+        {
+          "date": "2026-12-29",
+          "contributionCount": 86,
+          "weekday": 2
         }
       ]
     }

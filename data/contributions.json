@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-28T11:49:05.462Z",
+  "updatedAt": "2026-12-29T11:17:01.771Z",
   "totals": {
-    "pullRequests": 270,
+    "pullRequests": 411,
     "repositories": 123
   },
   "repositories": {
@@ -43,6 +43,852 @@
     ]
   },
   "recent": [
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3706,
+      "title": "fix(sync): özel notun çakışma kopyası adıyla yazılmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3707,
+      "title": "fix(ruya): özelliklerdeki mahrem, sır ve aile etiketi de notu yerelde tutsun",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3708,
+      "title": "fix(ruya): #gizli ile tutulan not her yerde özel not sayılsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3709,
+      "title": "fix(web-kopru): özel notun dizindeki özeti hangi biçimde yazılırsa yazılsın çıkmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3710,
+      "title": "fix(reports): yakalanan .md dosyasının kopyası raporlarda da görünmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3711,
+      "title": "fix(secrets): görev başlığındaki anahtar recap ve triage'da da maskelensin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3712,
+      "title": "fix(secrets): etiket hücresinde başka sözcük olan tablo satırı da maskelensin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3713,
+      "title": "fix(secrets): değişken adının öteki yazımları da metin kalsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3714,
+      "title": "fix(doctor): özel kural ve skill dosyasının bağlantıları yazılmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3715,
+      "title": "fix(history): taşınıp özel yapılan not geçmişini de götürsün",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3716,
+      "title": "fix(checkpoint): dosyada duran eski parola için temiz konu suçlanmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3717,
+      "title": "fix(ruya): ayrık harfle yazılan ad ve kişisel sözcük de yerelde kalsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3718,
+      "title": "fix(hivemind): \"API key: …\" ve yeni biçimli anahtar taşıyan taslak reddedilsin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3719,
+      "title": "fix(ust-bilgi): facts altında boşluklu ad yazan not hafızadan düşmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3720,
+      "title": "fix(companion): \"**Sonraki:**\" etiketli adım arşive gitmesin, dar açılışta görünsün",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3721,
+      "title": "fix(compact): konunun kendi \"**Açık:**\" satırı eski güncellemeyle arşive gitmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3722,
+      "title": "fix(companion): \"Sonraki adımlar:\" etiketinin altında boş satırla başlayan liste dar açılışta kaybolmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3723,
+      "title": "fix(arama): izin ile izni, omuz ile omzum aynı kelime sayılsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3724,
+      "title": "fix(arama): \"Kira notuna bak\" ve \"notunda ne yazıyor\" da notu adıyla getirsin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3725,
+      "title": "fix(görev): şablon klasöründeki görev kalıbı açık görev sayılmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3726,
+      "title": "fix(not): Yakala'nın dosya kopyası düzenlenince yazım başarısız görünmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3727,
+      "title": "fix(köprü): başlığı metninde yazan görev proje bağlamında kaybolmasın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3728,
+      "title": "fix(panel): metninde kapatılan görev açık görünmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3729,
+      "title": "fix(kabuk): çok satırlı komutun sonunda yazılan boşluklu not adı görülsün",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3730,
+      "title": "fix(companion): \"## Tamamlananlar\" ve \"## Biten konular\" kapanan bölüm sayılsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3731,
+      "title": "fix(arama): \"kira\" araması adı \"Kiram\" olan notu da bulsun",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3732,
+      "title": "fix(baslik): BOM ile kaydedilen notun başlığı dosya adına ya da ham satıra düşmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3734,
+      "title": "fix(not): klasör fsync'i olmayan sürücüde not yazımı hata vermesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3735,
+      "title": "fix(arama): Selman günlükte geçince \"Selman'ın telefonu\" Selma'nın notunu getirmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3736,
+      "title": "fix(pi): `pi -p` cevabı makbuz uyarısından sonra tek satıra düşmesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3737,
+      "title": "fix(companion): gün adı veya emojiyle başlayan günlük başlığında en yeni kayıt açılsın",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3738,
+      "title": "fix(not): macOS'ta oluşan dosya adı yazıldığı gibi verilince de not bulunsun",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3740,
+      "title": "fix(triage): görünmez satır ayırıcısının ardındaki kod işareti konuları gizlemesin",
+      "mergedAt": "2026-12-29T08:56:39Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3733,
+      "title": "fix(devices): \"Dropbox (Kişisel)\" ve G:\\My Drive içindeki kasa da eşitlenen klasör sayılsın",
+      "mergedAt": "2026-12-29T08:56:38Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3739,
+      "title": "fix(companion): kapsam etiketi proje klasörünün yazımıyla da eşleşsin",
+      "mergedAt": "2026-12-29T08:56:38Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3741,
+      "title": "fix(arama): \"hakkımızda\" hak sözcüğü sayılmasın",
+      "mergedAt": "2026-12-29T08:56:38Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3536,
+      "title": "perf(hook): istem hiçbir notla eşleşmediyse iş kaydı aranmasın",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3537,
+      "title": "fix(cli): cevaplar kasanın başka notlarına ait uyarıların ilk beşini versin",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3569,
+      "title": "fix(silme-kapisi): `cd \"$DEPO\" && git checkout a.py` de sorsun",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3572,
+      "title": "fix(kurulum): aynı yolda sıfırdan başlayan kasaya kimlik notları yazılsın",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3573,
+      "title": "fix(ruya): istek gönderilmeden duran çalışma deneme hakkını harcamasın",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3574,
+      "title": "fix(kulak-goz): başarısız --yeniden eldeki cevapları silmesin",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3576,
+      "title": "fix(ruya): Claude Code'un sildiği eski döküm haftalık raporu geçersiz kılmasın",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3577,
+      "title": "fix(hook-reconcile): kanca onarımından sonra rollback çalışsın",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3585,
+      "title": "fix(hivemind): bildirim gösterilemediyse alındı satırı bunu söylesin",
+      "mergedAt": "2026-12-29T00:55:34Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3570,
+      "title": "fix(web-kopru): not bloğu bulunamayan gelen dosyası da söylensin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3571,
+      "title": "fix(kapak-uretimi): yanıtı gelmeyen ücretli istek kendiliğinden yinelenmesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3575,
+      "title": "fix(kulak-goz): yeniden çalıştırma denetlenen bulguların işaretini silmesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3578,
+      "title": "fix(ruya): raporu çıkmayan haftanın notları ve sohbeti sonraki rapora girsin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3579,
+      "title": "fix(kullanim-paneli): proje listesi seçilen ölçüye göre sıralansın, kalanını söylesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3580,
+      "title": "fix(doctor): okunamayan kanca dosyasına eski yol denmesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3581,
+      "title": "fix(kulak-goz): kare, o an ekranda duran kareyi versin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3582,
+      "title": "fix(hivemind): nöbetçi günlüğünü her sistemde yazsın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3583,
+      "title": "fix(web): CLAUDE_CONFIG_DIR kullanılınca envanter MCP sunucularını da göstersin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3584,
+      "title": "fix(silme-kapisi): `/tmp`'deki sayılı ve tarihli geçici adlar boşuna sormasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3586,
+      "title": "fix(kapi): kasa taşınınca doctor ve durum `kapi kur` komutunu söylesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3587,
+      "title": "fix(uzun-cikti): \"Operation not permitted\" ve \"could not\" kısaltılan bölümde kaybolmasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3588,
+      "title": "fix(gecistirme-denetcisi): \"hatasını\", \"hatayla\", \"düşmüş\" ve \"koptu\" da arıza sayılsın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3589,
+      "title": "fix(kapi): state klasörü taşınınca Kapı başka kasanın sayılmasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3590,
+      "title": "fix(kapak-uretimi): toplam tutar yeniden üretilen görselin ilk ücretini de saysın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3591,
+      "title": "fix(kulak-goz): yakın anların kareleri birbirinin üstüne yazılmasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3592,
+      "title": "fix(kanit-denetcisi): geri çevrilen tur raporda ikinci kez sayılmasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3593,
+      "title": "fix(silme-kapisi): telefondan gelen kıvrık kesme işareti alıntıyı bozmasın",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3594,
+      "title": "fix(kullanim-paneli): uzun dönemde günlük grafik son günleri kesmesin",
+      "mergedAt": "2026-12-29T00:55:33Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3295,
+      "title": "fix(kapak-uretimi): süren koşu varken aynı klasörde ikinci koşu başlamasın",
+      "mergedAt": "2026-12-28T20:16:04Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3428,
+      "title": "fix(kanit-denetcisi): son yanıt dökümde yoksa olaydan okunsun",
+      "mergedAt": "2026-12-28T20:16:04Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3293,
+      "title": "fix(kapak-uretimi): --yeniden yarım kalınca kalanlar, bitenlere yeniden ödemeden üretilsin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3296,
+      "title": "fix(silme-kapisi): `git -C depo checkout a.py` ve `git checkout '*.py'` de sorsun",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3298,
+      "title": "fix(ruya): yoğun haftanın sohbeti otomatik incelemeden düşmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3299,
+      "title": "fix(kulak-goz): süresi yazılmamış WebM ve MKV kaydının süresi paketlerden ölçülsün",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3300,
+      "title": "fix(ruya): karar verilmiş konunun tekrarı haftalık raporu düşürmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3301,
+      "title": "fix(ruya): pazar öğleden sonra yazılan not sonraki haftalık rapora girsin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3302,
+      "title": "fix(ruya): açık oturumun yazdığı döküm haftalık taramayı düşürmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3303,
+      "title": "fix(hivemind): aynı anda indiren iki komuttan biri 'cannot lock ref' ile düşmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3304,
+      "title": "fix(hivemind): ilk kurulumda yanlış yazılan adres düzeltilebilsin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3306,
+      "title": "fix(kullanim-paneli): kullanıcı adında nokta ya da Türkçe harf olunca da proje adı kısalsın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3307,
+      "title": "fix(uzun-cikti): Türkçe sistem hataları ve \"timed out\" kısaltılan bölümde kaybolmasın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3309,
+      "title": "fix(kapak-uretimi): ffmpeg betiğin stdin'ini okumasın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3352,
+      "title": "fix(ruya): metindeki #gizli ve #özel paragraf araştırmaya da girmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3415,
+      "title": "fix(gecistirme-denetcisi): \"hataları\", \"hatanın\" ve \"çöküyor\" da arıza sayılsın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3417,
+      "title": "fix(ruya): yarıda kalan çalışma Rüya Merkezi'nde sürüyor görünmesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3418,
+      "title": "fix(openbot): köprü talimatı macOS ve Linux'ta olan python3 komutunu yazsın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3422,
+      "title": "fix(ruya): başka bir Rüya işi sürerken başlayan haftalık görev beklesin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3423,
+      "title": "fix(kapak-uretimi): yarıda kesilen API yanıtı da yeniden istensin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3424,
+      "title": "fix(ruya): CLAUDE_CONFIG_DIR kullananlar haftalık incelemeyi kurabilsin",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3425,
+      "title": "fix(kapak-uretimi): elle düzeltilen görselin galeride eski önizlemesi kalmasın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3426,
+      "title": "fix(openbot): kaldırma, bloğun altına eklenen kuralı üstteki satıra yapıştırmasın",
+      "mergedAt": "2026-12-28T20:16:03Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3297,
+      "title": "fix(web-kopru): yarıda kesilen not kalın ya da Türkçe harfli alanla başlayınca da bildirilsin",
+      "mergedAt": "2026-12-28T19:34:49Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3312,
+      "title": "fix(notes): note-create, hiçbir notu emekli etmeyen supersedes değerini cevabında söylesin",
+      "mergedAt": "2026-12-28T19:34:49Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3294,
+      "title": "fix(web-kopru): gelen klasöründe okunmayan dosya adıyla söylensin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3305,
+      "title": "fix(launcher): repair ve install, eski Python'u gösteren beyin komutunu yenilesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3308,
+      "title": "fix(web-kopru): kontrol, kapalı kimlik klasörünü eksik saymasın ve eksiğin nedenini yazsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3310,
+      "title": "docs: 3.38-3.41 arasında değişen on bir davranış belgelere ve iki beceriye işlensin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3311,
+      "title": "fix(bridge): bağlı projenin oturumu kasadaki proje kurallarının yerini bilsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3313,
+      "title": "fix(search): context --list notun tarihini de göstersin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3317,
+      "title": "perf(doctor): kayıtları üç rapor için bir kez oku",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3318,
+      "title": "perf(secrets): metinde aradığı kelime geçmeyen kural çalışmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3319,
+      "title": "perf(cli): çekirdek ikinci kez ve her seferinde derlenerek yüklenmesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3339,
+      "title": "fix(sync): yakalanan Markdown dosyasının kopyası indekse girmesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3340,
+      "title": "fix(secrets): görevdeki sır \"devam et\" ve proje bağlamında da maskelensin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3341,
+      "title": "fix(web-kopru): reddedilen makbuzun özetini gösteren sayfa da çıkmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3342,
+      "title": "fix(history): hassas klasöre taşınan not geçmişini de götürsün",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3343,
+      "title": "fix(secrets): GitHub App ve Gemini anahtarlarının 2026 biçimi maskelensin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3344,
+      "title": "fix(compact): \"Açık:\" etiketinin altına ya da \"Açık görev:\" diye yazılan iş arşivde kaybolmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3345,
+      "title": "fix(companion): simgeli bölüm başlığını (`## 🔒 Kapalı Konular`) açılış, checkpoint ve arşiv de tanısın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3346,
+      "title": "fix(recap): checkpoint adımı, \"Sonraki adımlar:\" ve kutulu adım günün özetinde görünsün",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3347,
+      "title": "fix(companion): `**Durum**:` ve `**Sonraki adımlar:**` yazılan konu alanları canlı dosyada kalsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3348,
+      "title": "fix(secrets): yalnız ortam değişkenini gösteren değer metin kalsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3349,
+      "title": "fix(mutation): kuyruktaki güncelleme notta zaten duran sırrı metinden silmesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3350,
+      "title": "fix(workspace): aranmayan klasör açacak kimlik (finans, musteriler) kurulumdan önce reddedilsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3351,
+      "title": "fix(tasks): \"yapıldı\", \"tamam\" ve başında simge olan görev durumu da okunsun",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3353,
+      "title": "fix(secrets): dışarıdan yazma denetimi yalnız süzgecin maskeleyeceğini reddetsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3354,
+      "title": "fix(doctor): hassas klasörün altındaki yolu yazmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3355,
+      "title": "fix(devices): git hatasında uzak adresteki giriş bilgisi yazılmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3356,
+      "title": "fix(search): günlükte \"kiramı yatırdım\" geçince \"kiram ne kadar\" Kira notunu yine getirsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3357,
+      "title": "fix(ara): uzun not, sorudaki sözcüğün notta duran biçiminin çevresinden kesilsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3395,
+      "title": "fix: doctor, Kapı ve kural iletilerinin söylediği adım yazıldığı gibi çalışsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3397,
+      "title": "fix(web-kopru): çıkmayan notun dizin satırı da çıkmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3399,
+      "title": "fix(secrets): Cloudflare, Vercel ve 13 sağlayıcının anahtarı maskelensin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3416,
+      "title": "fix(kurulum): kurulum sürerken not değişince çıkış yolunu söyle",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3419,
+      "title": "fix(kapi): disk numarası değişince bağlı proje kopmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3420,
+      "title": "fix(kurulum): kasa adı başka yazımla verilince de aynı kasa sayılsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3421,
+      "title": "fix(opencode): --context-dedupe açıkken sonraki soru notunu geri alsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3427,
+      "title": "fix(restore): Windows'ta boruya yazarken yedek listesi çökmesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3429,
+      "title": "fix(ara): notun dosya adında ve projesinde geçen sözcük eksik sayılmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3430,
+      "title": "fix(gorev): son tarihi due alanında yazan görev açılışta da hatırlatılsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3431,
+      "title": "fix(ara): dosya numarası sözcükle başlayan ya da biten dosya ve klasör adında da bulunsun",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3432,
+      "title": "fix(companion): \"nerede bırakmıştık\" ve \"where we left off\" da açılış hafızasını getirsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3433,
+      "title": "fix(triage): arşivlemenin eklediği başlık, madde olarak yazılmış açık konuları gizlemesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3434,
+      "title": "fix(checkpoint): Threads'ten kopyalanan başlık ve adım işaretiyle birlikte de konusunu bulsun",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3435,
+      "title": "fix(checkpoint): önizleme kaydın duracağı hatayı söylesin, companion yoksa neden yazılsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3436,
+      "title": "fix(görev): gövdede \"Durum: Tamamlandı\" yazan görev açık sayılmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3437,
+      "title": "fix(checkpoint): receipt'te yanlış yazılan alan sessizce kaybolmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3438,
+      "title": "fix(gorev): kind: Task yazan görev de görev sayılsın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3439,
+      "title": "fix(hygiene,audit): MOC haritası, AGENTS.md ve gelen kutusunun dizin notu sıradan not sayılmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3440,
+      "title": "fix(session-undo): oturum kendi geri almasından sonra yeniden geri alabilsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3441,
+      "title": "fix(lint): notun kendi başlığına verdiği bağlantı onu yetim listesinden çıkarmasın",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3442,
+      "title": "fix(search): \"zam\" yazınca \"zammı\", \"reddi\" yazınca \"ret\" geçen not da gelsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3443,
+      "title": "fix(receipt-forget): elle gizli yapılan receipt de unutturulabilsin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3444,
+      "title": "fix(receipt): özette açık kalan kod bloğu günün öbür kayıtlarını gizlemesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
+    {
+      "repository": "avenoxai/avenoxbeyin",
+      "number": 3445,
+      "title": "fix(gizlilik): durum alanına yazılan gizli/private notu gizlemiyorsa eşitleme söylesin",
+      "mergedAt": "2026-12-28T19:34:48Z"
+    },
     {
       "repository": "nocodb/nocodb",
       "number": 15331,

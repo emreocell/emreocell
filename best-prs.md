@@ -2,7 +2,7 @@
 # Best merged pull requests
 
 Selected contributions and recent merges across **123 public repositories** outside my own. Recent merges refresh daily.<br>
-[All 270 merged pull requests on GitHub ↗](https://github.com/search?q=author%3Aemreocell%20is%3Apr%20is%3Amerged%20-user%3Aemreocell&type=pullrequests) · [Back to the profile](https://github.com/emreocell)
+[All 411 merged pull requests on GitHub ↗](https://github.com/search?q=author%3Aemreocell%20is%3Apr%20is%3Amerged%20-user%3Aemreocell&type=pullrequests) · [Back to the profile](https://github.com/emreocell)
 
 ## <img src="assets/logos/orca.webp" width="24" height="24" alt=""> Orca
 
@@ -189,27 +189,162 @@ Selected contributions and recent merges across **123 public repositories** outs
 | --- | --- |
 | [Disable ONNX Runtime telemetry by default](https://github.com/LibreTranslate/LibreTranslate/pull/1054) | [LibreTranslate/LibreTranslate#1054](https://github.com/LibreTranslate/LibreTranslate/pull/1054) |
 
-## nocodb/nocodb
-
-| Pull request | Repository |
-| --- | --- |
-| [fix(sdk): ignore select filters with no option picked when re-checking a row](https://github.com/nocodb/nocodb/pull/15331) | [nocodb/nocodb#15331](https://github.com/nocodb/nocodb/pull/15331) |
-
 ## avenoxai/avenoxbeyin
 
 | Pull request | Repository |
 | --- | --- |
+| [fix(sync): özel notun çakışma kopyası adıyla yazılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3706) | [avenoxai/avenoxbeyin#3706](https://github.com/avenoxai/avenoxbeyin/pull/3706) |
+| [fix(ruya): özelliklerdeki mahrem, sır ve aile etiketi de notu yerelde tutsun](https://github.com/avenoxai/avenoxbeyin/pull/3707) | [avenoxai/avenoxbeyin#3707](https://github.com/avenoxai/avenoxbeyin/pull/3707) |
+| [fix(ruya): #gizli ile tutulan not her yerde özel not sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3708) | [avenoxai/avenoxbeyin#3708](https://github.com/avenoxai/avenoxbeyin/pull/3708) |
+| [fix(web-kopru): özel notun dizindeki özeti hangi biçimde yazılırsa yazılsın çıkmasın](https://github.com/avenoxai/avenoxbeyin/pull/3709) | [avenoxai/avenoxbeyin#3709](https://github.com/avenoxai/avenoxbeyin/pull/3709) |
+| [fix(reports): yakalanan .md dosyasının kopyası raporlarda da görünmesin](https://github.com/avenoxai/avenoxbeyin/pull/3710) | [avenoxai/avenoxbeyin#3710](https://github.com/avenoxai/avenoxbeyin/pull/3710) |
+
+<details>
+<summary>Show 161 more PRs</summary>
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(secrets): görev başlığındaki anahtar recap ve triage'da da maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/3711) | [avenoxai/avenoxbeyin#3711](https://github.com/avenoxai/avenoxbeyin/pull/3711) |
+| [fix(secrets): etiket hücresinde başka sözcük olan tablo satırı da maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/3712) | [avenoxai/avenoxbeyin#3712](https://github.com/avenoxai/avenoxbeyin/pull/3712) |
+| [fix(secrets): değişken adının öteki yazımları da metin kalsın](https://github.com/avenoxai/avenoxbeyin/pull/3713) | [avenoxai/avenoxbeyin#3713](https://github.com/avenoxai/avenoxbeyin/pull/3713) |
+| [fix(doctor): özel kural ve skill dosyasının bağlantıları yazılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3714) | [avenoxai/avenoxbeyin#3714](https://github.com/avenoxai/avenoxbeyin/pull/3714) |
+| [fix(history): taşınıp özel yapılan not geçmişini de götürsün](https://github.com/avenoxai/avenoxbeyin/pull/3715) | [avenoxai/avenoxbeyin#3715](https://github.com/avenoxai/avenoxbeyin/pull/3715) |
+| [fix(checkpoint): dosyada duran eski parola için temiz konu suçlanmasın](https://github.com/avenoxai/avenoxbeyin/pull/3716) | [avenoxai/avenoxbeyin#3716](https://github.com/avenoxai/avenoxbeyin/pull/3716) |
+| [fix(ruya): ayrık harfle yazılan ad ve kişisel sözcük de yerelde kalsın](https://github.com/avenoxai/avenoxbeyin/pull/3717) | [avenoxai/avenoxbeyin#3717](https://github.com/avenoxai/avenoxbeyin/pull/3717) |
+| [fix(hivemind): "API key: …" ve yeni biçimli anahtar taşıyan taslak reddedilsin](https://github.com/avenoxai/avenoxbeyin/pull/3718) | [avenoxai/avenoxbeyin#3718](https://github.com/avenoxai/avenoxbeyin/pull/3718) |
+| [fix(ust-bilgi): facts altında boşluklu ad yazan not hafızadan düşmesin](https://github.com/avenoxai/avenoxbeyin/pull/3719) | [avenoxai/avenoxbeyin#3719](https://github.com/avenoxai/avenoxbeyin/pull/3719) |
+| [fix(companion): "\*\*Sonraki:\*\*" etiketli adım arşive gitmesin, dar açılışta görünsün](https://github.com/avenoxai/avenoxbeyin/pull/3720) | [avenoxai/avenoxbeyin#3720](https://github.com/avenoxai/avenoxbeyin/pull/3720) |
+| [fix(compact): konunun kendi "\*\*Açık:\*\*" satırı eski güncellemeyle arşive gitmesin](https://github.com/avenoxai/avenoxbeyin/pull/3721) | [avenoxai/avenoxbeyin#3721](https://github.com/avenoxai/avenoxbeyin/pull/3721) |
+| [fix(companion): "Sonraki adımlar:" etiketinin altında boş satırla başlayan liste dar açılışta kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3722) | [avenoxai/avenoxbeyin#3722](https://github.com/avenoxai/avenoxbeyin/pull/3722) |
+| [fix(arama): izin ile izni, omuz ile omzum aynı kelime sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3723) | [avenoxai/avenoxbeyin#3723](https://github.com/avenoxai/avenoxbeyin/pull/3723) |
+| [fix(arama): "Kira notuna bak" ve "notunda ne yazıyor" da notu adıyla getirsin](https://github.com/avenoxai/avenoxbeyin/pull/3724) | [avenoxai/avenoxbeyin#3724](https://github.com/avenoxai/avenoxbeyin/pull/3724) |
+| [fix(görev): şablon klasöründeki görev kalıbı açık görev sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3725) | [avenoxai/avenoxbeyin#3725](https://github.com/avenoxai/avenoxbeyin/pull/3725) |
+| [fix(not): Yakala'nın dosya kopyası düzenlenince yazım başarısız görünmesin](https://github.com/avenoxai/avenoxbeyin/pull/3726) | [avenoxai/avenoxbeyin#3726](https://github.com/avenoxai/avenoxbeyin/pull/3726) |
+| [fix(köprü): başlığı metninde yazan görev proje bağlamında kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3727) | [avenoxai/avenoxbeyin#3727](https://github.com/avenoxai/avenoxbeyin/pull/3727) |
+| [fix(panel): metninde kapatılan görev açık görünmesin](https://github.com/avenoxai/avenoxbeyin/pull/3728) | [avenoxai/avenoxbeyin#3728](https://github.com/avenoxai/avenoxbeyin/pull/3728) |
+| [fix(kabuk): çok satırlı komutun sonunda yazılan boşluklu not adı görülsün](https://github.com/avenoxai/avenoxbeyin/pull/3729) | [avenoxai/avenoxbeyin#3729](https://github.com/avenoxai/avenoxbeyin/pull/3729) |
+| [fix(companion): "## Tamamlananlar" ve "## Biten konular" kapanan bölüm sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3730) | [avenoxai/avenoxbeyin#3730](https://github.com/avenoxai/avenoxbeyin/pull/3730) |
+| [fix(arama): "kira" araması adı "Kiram" olan notu da bulsun](https://github.com/avenoxai/avenoxbeyin/pull/3731) | [avenoxai/avenoxbeyin#3731](https://github.com/avenoxai/avenoxbeyin/pull/3731) |
+| [fix(baslik): BOM ile kaydedilen notun başlığı dosya adına ya da ham satıra düşmesin](https://github.com/avenoxai/avenoxbeyin/pull/3732) | [avenoxai/avenoxbeyin#3732](https://github.com/avenoxai/avenoxbeyin/pull/3732) |
+| [fix(not): klasör fsync'i olmayan sürücüde not yazımı hata vermesin](https://github.com/avenoxai/avenoxbeyin/pull/3734) | [avenoxai/avenoxbeyin#3734](https://github.com/avenoxai/avenoxbeyin/pull/3734) |
+| [fix(arama): Selman günlükte geçince "Selman'ın telefonu" Selma'nın notunu getirmesin](https://github.com/avenoxai/avenoxbeyin/pull/3735) | [avenoxai/avenoxbeyin#3735](https://github.com/avenoxai/avenoxbeyin/pull/3735) |
+| [fix(pi): \`pi -p\` cevabı makbuz uyarısından sonra tek satıra düşmesin](https://github.com/avenoxai/avenoxbeyin/pull/3736) | [avenoxai/avenoxbeyin#3736](https://github.com/avenoxai/avenoxbeyin/pull/3736) |
+| [fix(companion): gün adı veya emojiyle başlayan günlük başlığında en yeni kayıt açılsın](https://github.com/avenoxai/avenoxbeyin/pull/3737) | [avenoxai/avenoxbeyin#3737](https://github.com/avenoxai/avenoxbeyin/pull/3737) |
+| [fix(not): macOS'ta oluşan dosya adı yazıldığı gibi verilince de not bulunsun](https://github.com/avenoxai/avenoxbeyin/pull/3738) | [avenoxai/avenoxbeyin#3738](https://github.com/avenoxai/avenoxbeyin/pull/3738) |
+| [fix(triage): görünmez satır ayırıcısının ardındaki kod işareti konuları gizlemesin](https://github.com/avenoxai/avenoxbeyin/pull/3740) | [avenoxai/avenoxbeyin#3740](https://github.com/avenoxai/avenoxbeyin/pull/3740) |
+| [fix(devices): "Dropbox (Kişisel)" ve G:\\My Drive içindeki kasa da eşitlenen klasör sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3733) | [avenoxai/avenoxbeyin#3733](https://github.com/avenoxai/avenoxbeyin/pull/3733) |
+| [fix(companion): kapsam etiketi proje klasörünün yazımıyla da eşleşsin](https://github.com/avenoxai/avenoxbeyin/pull/3739) | [avenoxai/avenoxbeyin#3739](https://github.com/avenoxai/avenoxbeyin/pull/3739) |
+| [fix(arama): "hakkımızda" hak sözcüğü sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3741) | [avenoxai/avenoxbeyin#3741](https://github.com/avenoxai/avenoxbeyin/pull/3741) |
+| [perf(hook): istem hiçbir notla eşleşmediyse iş kaydı aranmasın](https://github.com/avenoxai/avenoxbeyin/pull/3536) | [avenoxai/avenoxbeyin#3536](https://github.com/avenoxai/avenoxbeyin/pull/3536) |
+| [fix(cli): cevaplar kasanın başka notlarına ait uyarıların ilk beşini versin](https://github.com/avenoxai/avenoxbeyin/pull/3537) | [avenoxai/avenoxbeyin#3537](https://github.com/avenoxai/avenoxbeyin/pull/3537) |
+| [fix(silme-kapisi): \`cd "$DEPO" &amp;&amp; git checkout a.py\` de sorsun](https://github.com/avenoxai/avenoxbeyin/pull/3569) | [avenoxai/avenoxbeyin#3569](https://github.com/avenoxai/avenoxbeyin/pull/3569) |
+| [fix(kurulum): aynı yolda sıfırdan başlayan kasaya kimlik notları yazılsın](https://github.com/avenoxai/avenoxbeyin/pull/3572) | [avenoxai/avenoxbeyin#3572](https://github.com/avenoxai/avenoxbeyin/pull/3572) |
+| [fix(ruya): istek gönderilmeden duran çalışma deneme hakkını harcamasın](https://github.com/avenoxai/avenoxbeyin/pull/3573) | [avenoxai/avenoxbeyin#3573](https://github.com/avenoxai/avenoxbeyin/pull/3573) |
+| [fix(kulak-goz): başarısız --yeniden eldeki cevapları silmesin](https://github.com/avenoxai/avenoxbeyin/pull/3574) | [avenoxai/avenoxbeyin#3574](https://github.com/avenoxai/avenoxbeyin/pull/3574) |
+| [fix(ruya): Claude Code'un sildiği eski döküm haftalık raporu geçersiz kılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3576) | [avenoxai/avenoxbeyin#3576](https://github.com/avenoxai/avenoxbeyin/pull/3576) |
+| [fix(hook-reconcile): kanca onarımından sonra rollback çalışsın](https://github.com/avenoxai/avenoxbeyin/pull/3577) | [avenoxai/avenoxbeyin#3577](https://github.com/avenoxai/avenoxbeyin/pull/3577) |
+| [fix(hivemind): bildirim gösterilemediyse alındı satırı bunu söylesin](https://github.com/avenoxai/avenoxbeyin/pull/3585) | [avenoxai/avenoxbeyin#3585](https://github.com/avenoxai/avenoxbeyin/pull/3585) |
+| [fix(web-kopru): not bloğu bulunamayan gelen dosyası da söylensin](https://github.com/avenoxai/avenoxbeyin/pull/3570) | [avenoxai/avenoxbeyin#3570](https://github.com/avenoxai/avenoxbeyin/pull/3570) |
+| [fix(kapak-uretimi): yanıtı gelmeyen ücretli istek kendiliğinden yinelenmesin](https://github.com/avenoxai/avenoxbeyin/pull/3571) | [avenoxai/avenoxbeyin#3571](https://github.com/avenoxai/avenoxbeyin/pull/3571) |
+| [fix(kulak-goz): yeniden çalıştırma denetlenen bulguların işaretini silmesin](https://github.com/avenoxai/avenoxbeyin/pull/3575) | [avenoxai/avenoxbeyin#3575](https://github.com/avenoxai/avenoxbeyin/pull/3575) |
+| [fix(ruya): raporu çıkmayan haftanın notları ve sohbeti sonraki rapora girsin](https://github.com/avenoxai/avenoxbeyin/pull/3578) | [avenoxai/avenoxbeyin#3578](https://github.com/avenoxai/avenoxbeyin/pull/3578) |
+| [fix(kullanim-paneli): proje listesi seçilen ölçüye göre sıralansın, kalanını söylesin](https://github.com/avenoxai/avenoxbeyin/pull/3579) | [avenoxai/avenoxbeyin#3579](https://github.com/avenoxai/avenoxbeyin/pull/3579) |
+| [fix(doctor): okunamayan kanca dosyasına eski yol denmesin](https://github.com/avenoxai/avenoxbeyin/pull/3580) | [avenoxai/avenoxbeyin#3580](https://github.com/avenoxai/avenoxbeyin/pull/3580) |
+| [fix(kulak-goz): kare, o an ekranda duran kareyi versin](https://github.com/avenoxai/avenoxbeyin/pull/3581) | [avenoxai/avenoxbeyin#3581](https://github.com/avenoxai/avenoxbeyin/pull/3581) |
+| [fix(hivemind): nöbetçi günlüğünü her sistemde yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3582) | [avenoxai/avenoxbeyin#3582](https://github.com/avenoxai/avenoxbeyin/pull/3582) |
+| [fix(web): CLAUDE\_CONFIG\_DIR kullanılınca envanter MCP sunucularını da göstersin](https://github.com/avenoxai/avenoxbeyin/pull/3583) | [avenoxai/avenoxbeyin#3583](https://github.com/avenoxai/avenoxbeyin/pull/3583) |
+| [fix(silme-kapisi): \`/tmp\`'deki sayılı ve tarihli geçici adlar boşuna sormasın](https://github.com/avenoxai/avenoxbeyin/pull/3584) | [avenoxai/avenoxbeyin#3584](https://github.com/avenoxai/avenoxbeyin/pull/3584) |
+| [fix(kapi): kasa taşınınca doctor ve durum \`kapi kur\` komutunu söylesin](https://github.com/avenoxai/avenoxbeyin/pull/3586) | [avenoxai/avenoxbeyin#3586](https://github.com/avenoxai/avenoxbeyin/pull/3586) |
+| [fix(uzun-cikti): "Operation not permitted" ve "could not" kısaltılan bölümde kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3587) | [avenoxai/avenoxbeyin#3587](https://github.com/avenoxai/avenoxbeyin/pull/3587) |
+| [fix(gecistirme-denetcisi): "hatasını", "hatayla", "düşmüş" ve "koptu" da arıza sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3588) | [avenoxai/avenoxbeyin#3588](https://github.com/avenoxai/avenoxbeyin/pull/3588) |
+| [fix(kapi): state klasörü taşınınca Kapı başka kasanın sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3589) | [avenoxai/avenoxbeyin#3589](https://github.com/avenoxai/avenoxbeyin/pull/3589) |
+| [fix(kapak-uretimi): toplam tutar yeniden üretilen görselin ilk ücretini de saysın](https://github.com/avenoxai/avenoxbeyin/pull/3590) | [avenoxai/avenoxbeyin#3590](https://github.com/avenoxai/avenoxbeyin/pull/3590) |
+| [fix(kulak-goz): yakın anların kareleri birbirinin üstüne yazılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3591) | [avenoxai/avenoxbeyin#3591](https://github.com/avenoxai/avenoxbeyin/pull/3591) |
+| [fix(kanit-denetcisi): geri çevrilen tur raporda ikinci kez sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3592) | [avenoxai/avenoxbeyin#3592](https://github.com/avenoxai/avenoxbeyin/pull/3592) |
+| [fix(silme-kapisi): telefondan gelen kıvrık kesme işareti alıntıyı bozmasın](https://github.com/avenoxai/avenoxbeyin/pull/3593) | [avenoxai/avenoxbeyin#3593](https://github.com/avenoxai/avenoxbeyin/pull/3593) |
+| [fix(kullanim-paneli): uzun dönemde günlük grafik son günleri kesmesin](https://github.com/avenoxai/avenoxbeyin/pull/3594) | [avenoxai/avenoxbeyin#3594](https://github.com/avenoxai/avenoxbeyin/pull/3594) |
+| [fix(kapak-uretimi): süren koşu varken aynı klasörde ikinci koşu başlamasın](https://github.com/avenoxai/avenoxbeyin/pull/3295) | [avenoxai/avenoxbeyin#3295](https://github.com/avenoxai/avenoxbeyin/pull/3295) |
+| [fix(kanit-denetcisi): son yanıt dökümde yoksa olaydan okunsun](https://github.com/avenoxai/avenoxbeyin/pull/3428) | [avenoxai/avenoxbeyin#3428](https://github.com/avenoxai/avenoxbeyin/pull/3428) |
+| [fix(kapak-uretimi): --yeniden yarım kalınca kalanlar, bitenlere yeniden ödemeden üretilsin](https://github.com/avenoxai/avenoxbeyin/pull/3293) | [avenoxai/avenoxbeyin#3293](https://github.com/avenoxai/avenoxbeyin/pull/3293) |
+| [fix(silme-kapisi): \`git -C depo checkout a.py\` ve \`git checkout '\*.py'\` de sorsun](https://github.com/avenoxai/avenoxbeyin/pull/3296) | [avenoxai/avenoxbeyin#3296](https://github.com/avenoxai/avenoxbeyin/pull/3296) |
+| [fix(ruya): yoğun haftanın sohbeti otomatik incelemeden düşmesin](https://github.com/avenoxai/avenoxbeyin/pull/3298) | [avenoxai/avenoxbeyin#3298](https://github.com/avenoxai/avenoxbeyin/pull/3298) |
+| [fix(kulak-goz): süresi yazılmamış WebM ve MKV kaydının süresi paketlerden ölçülsün](https://github.com/avenoxai/avenoxbeyin/pull/3299) | [avenoxai/avenoxbeyin#3299](https://github.com/avenoxai/avenoxbeyin/pull/3299) |
+| [fix(ruya): karar verilmiş konunun tekrarı haftalık raporu düşürmesin](https://github.com/avenoxai/avenoxbeyin/pull/3300) | [avenoxai/avenoxbeyin#3300](https://github.com/avenoxai/avenoxbeyin/pull/3300) |
+| [fix(ruya): pazar öğleden sonra yazılan not sonraki haftalık rapora girsin](https://github.com/avenoxai/avenoxbeyin/pull/3301) | [avenoxai/avenoxbeyin#3301](https://github.com/avenoxai/avenoxbeyin/pull/3301) |
+| [fix(ruya): açık oturumun yazdığı döküm haftalık taramayı düşürmesin](https://github.com/avenoxai/avenoxbeyin/pull/3302) | [avenoxai/avenoxbeyin#3302](https://github.com/avenoxai/avenoxbeyin/pull/3302) |
+| [fix(hivemind): aynı anda indiren iki komuttan biri 'cannot lock ref' ile düşmesin](https://github.com/avenoxai/avenoxbeyin/pull/3303) | [avenoxai/avenoxbeyin#3303](https://github.com/avenoxai/avenoxbeyin/pull/3303) |
+| [fix(hivemind): ilk kurulumda yanlış yazılan adres düzeltilebilsin](https://github.com/avenoxai/avenoxbeyin/pull/3304) | [avenoxai/avenoxbeyin#3304](https://github.com/avenoxai/avenoxbeyin/pull/3304) |
+| [fix(kullanim-paneli): kullanıcı adında nokta ya da Türkçe harf olunca da proje adı kısalsın](https://github.com/avenoxai/avenoxbeyin/pull/3306) | [avenoxai/avenoxbeyin#3306](https://github.com/avenoxai/avenoxbeyin/pull/3306) |
+| [fix(uzun-cikti): Türkçe sistem hataları ve "timed out" kısaltılan bölümde kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3307) | [avenoxai/avenoxbeyin#3307](https://github.com/avenoxai/avenoxbeyin/pull/3307) |
+| [fix(kapak-uretimi): ffmpeg betiğin stdin'ini okumasın](https://github.com/avenoxai/avenoxbeyin/pull/3309) | [avenoxai/avenoxbeyin#3309](https://github.com/avenoxai/avenoxbeyin/pull/3309) |
+| [fix(ruya): metindeki #gizli ve #özel paragraf araştırmaya da girmesin](https://github.com/avenoxai/avenoxbeyin/pull/3352) | [avenoxai/avenoxbeyin#3352](https://github.com/avenoxai/avenoxbeyin/pull/3352) |
+| [fix(gecistirme-denetcisi): "hataları", "hatanın" ve "çöküyor" da arıza sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3415) | [avenoxai/avenoxbeyin#3415](https://github.com/avenoxai/avenoxbeyin/pull/3415) |
+| [fix(ruya): yarıda kalan çalışma Rüya Merkezi'nde sürüyor görünmesin](https://github.com/avenoxai/avenoxbeyin/pull/3417) | [avenoxai/avenoxbeyin#3417](https://github.com/avenoxai/avenoxbeyin/pull/3417) |
+| [fix(openbot): köprü talimatı macOS ve Linux'ta olan python3 komutunu yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3418) | [avenoxai/avenoxbeyin#3418](https://github.com/avenoxai/avenoxbeyin/pull/3418) |
+| [fix(ruya): başka bir Rüya işi sürerken başlayan haftalık görev beklesin](https://github.com/avenoxai/avenoxbeyin/pull/3422) | [avenoxai/avenoxbeyin#3422](https://github.com/avenoxai/avenoxbeyin/pull/3422) |
+| [fix(kapak-uretimi): yarıda kesilen API yanıtı da yeniden istensin](https://github.com/avenoxai/avenoxbeyin/pull/3423) | [avenoxai/avenoxbeyin#3423](https://github.com/avenoxai/avenoxbeyin/pull/3423) |
+| [fix(ruya): CLAUDE\_CONFIG\_DIR kullananlar haftalık incelemeyi kurabilsin](https://github.com/avenoxai/avenoxbeyin/pull/3424) | [avenoxai/avenoxbeyin#3424](https://github.com/avenoxai/avenoxbeyin/pull/3424) |
+| [fix(kapak-uretimi): elle düzeltilen görselin galeride eski önizlemesi kalmasın](https://github.com/avenoxai/avenoxbeyin/pull/3425) | [avenoxai/avenoxbeyin#3425](https://github.com/avenoxai/avenoxbeyin/pull/3425) |
+| [fix(openbot): kaldırma, bloğun altına eklenen kuralı üstteki satıra yapıştırmasın](https://github.com/avenoxai/avenoxbeyin/pull/3426) | [avenoxai/avenoxbeyin#3426](https://github.com/avenoxai/avenoxbeyin/pull/3426) |
+| [fix(web-kopru): yarıda kesilen not kalın ya da Türkçe harfli alanla başlayınca da bildirilsin](https://github.com/avenoxai/avenoxbeyin/pull/3297) | [avenoxai/avenoxbeyin#3297](https://github.com/avenoxai/avenoxbeyin/pull/3297) |
+| [fix(notes): note-create, hiçbir notu emekli etmeyen supersedes değerini cevabında söylesin](https://github.com/avenoxai/avenoxbeyin/pull/3312) | [avenoxai/avenoxbeyin#3312](https://github.com/avenoxai/avenoxbeyin/pull/3312) |
+| [fix(web-kopru): gelen klasöründe okunmayan dosya adıyla söylensin](https://github.com/avenoxai/avenoxbeyin/pull/3294) | [avenoxai/avenoxbeyin#3294](https://github.com/avenoxai/avenoxbeyin/pull/3294) |
+| [fix(launcher): repair ve install, eski Python'u gösteren beyin komutunu yenilesin](https://github.com/avenoxai/avenoxbeyin/pull/3305) | [avenoxai/avenoxbeyin#3305](https://github.com/avenoxai/avenoxbeyin/pull/3305) |
+| [fix(web-kopru): kontrol, kapalı kimlik klasörünü eksik saymasın ve eksiğin nedenini yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3308) | [avenoxai/avenoxbeyin#3308](https://github.com/avenoxai/avenoxbeyin/pull/3308) |
+| [docs: 3.38-3.41 arasında değişen on bir davranış belgelere ve iki beceriye işlensin](https://github.com/avenoxai/avenoxbeyin/pull/3310) | [avenoxai/avenoxbeyin#3310](https://github.com/avenoxai/avenoxbeyin/pull/3310) |
+| [fix(bridge): bağlı projenin oturumu kasadaki proje kurallarının yerini bilsin](https://github.com/avenoxai/avenoxbeyin/pull/3311) | [avenoxai/avenoxbeyin#3311](https://github.com/avenoxai/avenoxbeyin/pull/3311) |
+| [fix(search): context --list notun tarihini de göstersin](https://github.com/avenoxai/avenoxbeyin/pull/3313) | [avenoxai/avenoxbeyin#3313](https://github.com/avenoxai/avenoxbeyin/pull/3313) |
+| [perf(doctor): kayıtları üç rapor için bir kez oku](https://github.com/avenoxai/avenoxbeyin/pull/3317) | [avenoxai/avenoxbeyin#3317](https://github.com/avenoxai/avenoxbeyin/pull/3317) |
+| [perf(secrets): metinde aradığı kelime geçmeyen kural çalışmasın](https://github.com/avenoxai/avenoxbeyin/pull/3318) | [avenoxai/avenoxbeyin#3318](https://github.com/avenoxai/avenoxbeyin/pull/3318) |
+| [perf(cli): çekirdek ikinci kez ve her seferinde derlenerek yüklenmesin](https://github.com/avenoxai/avenoxbeyin/pull/3319) | [avenoxai/avenoxbeyin#3319](https://github.com/avenoxai/avenoxbeyin/pull/3319) |
+| [fix(sync): yakalanan Markdown dosyasının kopyası indekse girmesin](https://github.com/avenoxai/avenoxbeyin/pull/3339) | [avenoxai/avenoxbeyin#3339](https://github.com/avenoxai/avenoxbeyin/pull/3339) |
+| [fix(secrets): görevdeki sır "devam et" ve proje bağlamında da maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/3340) | [avenoxai/avenoxbeyin#3340](https://github.com/avenoxai/avenoxbeyin/pull/3340) |
+| [fix(web-kopru): reddedilen makbuzun özetini gösteren sayfa da çıkmasın](https://github.com/avenoxai/avenoxbeyin/pull/3341) | [avenoxai/avenoxbeyin#3341](https://github.com/avenoxai/avenoxbeyin/pull/3341) |
+| [fix(history): hassas klasöre taşınan not geçmişini de götürsün](https://github.com/avenoxai/avenoxbeyin/pull/3342) | [avenoxai/avenoxbeyin#3342](https://github.com/avenoxai/avenoxbeyin/pull/3342) |
+| [fix(secrets): GitHub App ve Gemini anahtarlarının 2026 biçimi maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/3343) | [avenoxai/avenoxbeyin#3343](https://github.com/avenoxai/avenoxbeyin/pull/3343) |
+| [fix(compact): "Açık:" etiketinin altına ya da "Açık görev:" diye yazılan iş arşivde kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3344) | [avenoxai/avenoxbeyin#3344](https://github.com/avenoxai/avenoxbeyin/pull/3344) |
+| [fix(companion): simgeli bölüm başlığını (\`## 🔒 Kapalı Konular\`) açılış, checkpoint ve arşiv de tanısın](https://github.com/avenoxai/avenoxbeyin/pull/3345) | [avenoxai/avenoxbeyin#3345](https://github.com/avenoxai/avenoxbeyin/pull/3345) |
+| [fix(recap): checkpoint adımı, "Sonraki adımlar:" ve kutulu adım günün özetinde görünsün](https://github.com/avenoxai/avenoxbeyin/pull/3346) | [avenoxai/avenoxbeyin#3346](https://github.com/avenoxai/avenoxbeyin/pull/3346) |
+| [fix(companion): \`\*\*Durum\*\*:\` ve \`\*\*Sonraki adımlar:\*\*\` yazılan konu alanları canlı dosyada kalsın](https://github.com/avenoxai/avenoxbeyin/pull/3347) | [avenoxai/avenoxbeyin#3347](https://github.com/avenoxai/avenoxbeyin/pull/3347) |
+| [fix(secrets): yalnız ortam değişkenini gösteren değer metin kalsın](https://github.com/avenoxai/avenoxbeyin/pull/3348) | [avenoxai/avenoxbeyin#3348](https://github.com/avenoxai/avenoxbeyin/pull/3348) |
+| [fix(mutation): kuyruktaki güncelleme notta zaten duran sırrı metinden silmesin](https://github.com/avenoxai/avenoxbeyin/pull/3349) | [avenoxai/avenoxbeyin#3349](https://github.com/avenoxai/avenoxbeyin/pull/3349) |
+| [fix(workspace): aranmayan klasör açacak kimlik (finans, musteriler) kurulumdan önce reddedilsin](https://github.com/avenoxai/avenoxbeyin/pull/3350) | [avenoxai/avenoxbeyin#3350](https://github.com/avenoxai/avenoxbeyin/pull/3350) |
+| [fix(tasks): "yapıldı", "tamam" ve başında simge olan görev durumu da okunsun](https://github.com/avenoxai/avenoxbeyin/pull/3351) | [avenoxai/avenoxbeyin#3351](https://github.com/avenoxai/avenoxbeyin/pull/3351) |
+| [fix(secrets): dışarıdan yazma denetimi yalnız süzgecin maskeleyeceğini reddetsin](https://github.com/avenoxai/avenoxbeyin/pull/3353) | [avenoxai/avenoxbeyin#3353](https://github.com/avenoxai/avenoxbeyin/pull/3353) |
+| [fix(doctor): hassas klasörün altındaki yolu yazmasın](https://github.com/avenoxai/avenoxbeyin/pull/3354) | [avenoxai/avenoxbeyin#3354](https://github.com/avenoxai/avenoxbeyin/pull/3354) |
+| [fix(devices): git hatasında uzak adresteki giriş bilgisi yazılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3355) | [avenoxai/avenoxbeyin#3355](https://github.com/avenoxai/avenoxbeyin/pull/3355) |
+| [fix(search): günlükte "kiramı yatırdım" geçince "kiram ne kadar" Kira notunu yine getirsin](https://github.com/avenoxai/avenoxbeyin/pull/3356) | [avenoxai/avenoxbeyin#3356](https://github.com/avenoxai/avenoxbeyin/pull/3356) |
+| [fix(ara): uzun not, sorudaki sözcüğün notta duran biçiminin çevresinden kesilsin](https://github.com/avenoxai/avenoxbeyin/pull/3357) | [avenoxai/avenoxbeyin#3357](https://github.com/avenoxai/avenoxbeyin/pull/3357) |
+| [fix: doctor, Kapı ve kural iletilerinin söylediği adım yazıldığı gibi çalışsın](https://github.com/avenoxai/avenoxbeyin/pull/3395) | [avenoxai/avenoxbeyin#3395](https://github.com/avenoxai/avenoxbeyin/pull/3395) |
+| [fix(web-kopru): çıkmayan notun dizin satırı da çıkmasın](https://github.com/avenoxai/avenoxbeyin/pull/3397) | [avenoxai/avenoxbeyin#3397](https://github.com/avenoxai/avenoxbeyin/pull/3397) |
+| [fix(secrets): Cloudflare, Vercel ve 13 sağlayıcının anahtarı maskelensin](https://github.com/avenoxai/avenoxbeyin/pull/3399) | [avenoxai/avenoxbeyin#3399](https://github.com/avenoxai/avenoxbeyin/pull/3399) |
+| [fix(kurulum): kurulum sürerken not değişince çıkış yolunu söyle](https://github.com/avenoxai/avenoxbeyin/pull/3416) | [avenoxai/avenoxbeyin#3416](https://github.com/avenoxai/avenoxbeyin/pull/3416) |
+| [fix(kapi): disk numarası değişince bağlı proje kopmasın](https://github.com/avenoxai/avenoxbeyin/pull/3419) | [avenoxai/avenoxbeyin#3419](https://github.com/avenoxai/avenoxbeyin/pull/3419) |
+| [fix(kurulum): kasa adı başka yazımla verilince de aynı kasa sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3420) | [avenoxai/avenoxbeyin#3420](https://github.com/avenoxai/avenoxbeyin/pull/3420) |
+| [fix(opencode): --context-dedupe açıkken sonraki soru notunu geri alsın](https://github.com/avenoxai/avenoxbeyin/pull/3421) | [avenoxai/avenoxbeyin#3421](https://github.com/avenoxai/avenoxbeyin/pull/3421) |
+| [fix(restore): Windows'ta boruya yazarken yedek listesi çökmesin](https://github.com/avenoxai/avenoxbeyin/pull/3427) | [avenoxai/avenoxbeyin#3427](https://github.com/avenoxai/avenoxbeyin/pull/3427) |
+| [fix(ara): notun dosya adında ve projesinde geçen sözcük eksik sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3429) | [avenoxai/avenoxbeyin#3429](https://github.com/avenoxai/avenoxbeyin/pull/3429) |
+| [fix(gorev): son tarihi due alanında yazan görev açılışta da hatırlatılsın](https://github.com/avenoxai/avenoxbeyin/pull/3430) | [avenoxai/avenoxbeyin#3430](https://github.com/avenoxai/avenoxbeyin/pull/3430) |
+| [fix(ara): dosya numarası sözcükle başlayan ya da biten dosya ve klasör adında da bulunsun](https://github.com/avenoxai/avenoxbeyin/pull/3431) | [avenoxai/avenoxbeyin#3431](https://github.com/avenoxai/avenoxbeyin/pull/3431) |
+| [fix(companion): "nerede bırakmıştık" ve "where we left off" da açılış hafızasını getirsin](https://github.com/avenoxai/avenoxbeyin/pull/3432) | [avenoxai/avenoxbeyin#3432](https://github.com/avenoxai/avenoxbeyin/pull/3432) |
+| [fix(triage): arşivlemenin eklediği başlık, madde olarak yazılmış açık konuları gizlemesin](https://github.com/avenoxai/avenoxbeyin/pull/3433) | [avenoxai/avenoxbeyin#3433](https://github.com/avenoxai/avenoxbeyin/pull/3433) |
+| [fix(checkpoint): Threads'ten kopyalanan başlık ve adım işaretiyle birlikte de konusunu bulsun](https://github.com/avenoxai/avenoxbeyin/pull/3434) | [avenoxai/avenoxbeyin#3434](https://github.com/avenoxai/avenoxbeyin/pull/3434) |
+| [fix(checkpoint): önizleme kaydın duracağı hatayı söylesin, companion yoksa neden yazılsın](https://github.com/avenoxai/avenoxbeyin/pull/3435) | [avenoxai/avenoxbeyin#3435](https://github.com/avenoxai/avenoxbeyin/pull/3435) |
+| [fix(görev): gövdede "Durum: Tamamlandı" yazan görev açık sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3436) | [avenoxai/avenoxbeyin#3436](https://github.com/avenoxai/avenoxbeyin/pull/3436) |
+| [fix(checkpoint): receipt'te yanlış yazılan alan sessizce kaybolmasın](https://github.com/avenoxai/avenoxbeyin/pull/3437) | [avenoxai/avenoxbeyin#3437](https://github.com/avenoxai/avenoxbeyin/pull/3437) |
+| [fix(gorev): kind: Task yazan görev de görev sayılsın](https://github.com/avenoxai/avenoxbeyin/pull/3438) | [avenoxai/avenoxbeyin#3438](https://github.com/avenoxai/avenoxbeyin/pull/3438) |
+| [fix(hygiene,audit): MOC haritası, AGENTS.md ve gelen kutusunun dizin notu sıradan not sayılmasın](https://github.com/avenoxai/avenoxbeyin/pull/3439) | [avenoxai/avenoxbeyin#3439](https://github.com/avenoxai/avenoxbeyin/pull/3439) |
+| [fix(session-undo): oturum kendi geri almasından sonra yeniden geri alabilsin](https://github.com/avenoxai/avenoxbeyin/pull/3440) | [avenoxai/avenoxbeyin#3440](https://github.com/avenoxai/avenoxbeyin/pull/3440) |
+| [fix(lint): notun kendi başlığına verdiği bağlantı onu yetim listesinden çıkarmasın](https://github.com/avenoxai/avenoxbeyin/pull/3441) | [avenoxai/avenoxbeyin#3441](https://github.com/avenoxai/avenoxbeyin/pull/3441) |
+| [fix(search): "zam" yazınca "zammı", "reddi" yazınca "ret" geçen not da gelsin](https://github.com/avenoxai/avenoxbeyin/pull/3442) | [avenoxai/avenoxbeyin#3442](https://github.com/avenoxai/avenoxbeyin/pull/3442) |
+| [fix(receipt-forget): elle gizli yapılan receipt de unutturulabilsin](https://github.com/avenoxai/avenoxbeyin/pull/3443) | [avenoxai/avenoxbeyin#3443](https://github.com/avenoxai/avenoxbeyin/pull/3443) |
+| [fix(receipt): özette açık kalan kod bloğu günün öbür kayıtlarını gizlemesin](https://github.com/avenoxai/avenoxbeyin/pull/3444) | [avenoxai/avenoxbeyin#3444](https://github.com/avenoxai/avenoxbeyin/pull/3444) |
+| [fix(gizlilik): durum alanına yazılan gizli/private notu gizlemiyorsa eşitleme söylesin](https://github.com/avenoxai/avenoxbeyin/pull/3445) | [avenoxai/avenoxbeyin#3445](https://github.com/avenoxai/avenoxbeyin/pull/3445) |
 | [context: --compact-json yalnız ajanın okuduğu alanları yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3233) | [avenoxai/avenoxbeyin#3233](https://github.com/avenoxai/avenoxbeyin/pull/3233) |
 | [perf(search): context komutu, göstermeyeceği notları açmasın](https://github.com/avenoxai/avenoxbeyin/pull/3235) | [avenoxai/avenoxbeyin#3235](https://github.com/avenoxai/avenoxbeyin/pull/3235) |
 | [perf(sync): receipt'lerin andığı notların klasörü bir kez çözülsün](https://github.com/avenoxai/avenoxbeyin/pull/3205) | [avenoxai/avenoxbeyin#3205](https://github.com/avenoxai/avenoxbeyin/pull/3205) |
 | [perf(sync): yeni bir receipt eskileri yeniden ayrıştırtmasın](https://github.com/avenoxai/avenoxbeyin/pull/3158) | [avenoxai/avenoxbeyin#3158](https://github.com/avenoxai/avenoxbeyin/pull/3158) |
 | [perf(context): oturumun elindeki not ve son kayıt yeniden gönderilmesin](https://github.com/avenoxai/avenoxbeyin/pull/3159) | [avenoxai/avenoxbeyin#3159](https://github.com/avenoxai/avenoxbeyin/pull/3159) |
-
-<details>
-<summary>Show 20 more PRs</summary>
-
-| Pull request | Repository |
-| --- | --- |
 | [perf(hook): kısa ömürlü kanca süreci çöp toplayıcıyı çalıştırmasın](https://github.com/avenoxai/avenoxbeyin/pull/3160) | [avenoxai/avenoxbeyin#3160](https://github.com/avenoxai/avenoxbeyin/pull/3160) |
 | [perf(cli): komutlar Türkçe harfleri altı karakterle değil, olduğu gibi yazsın](https://github.com/avenoxai/avenoxbeyin/pull/3161) | [avenoxai/avenoxbeyin#3161](https://github.com/avenoxai/avenoxbeyin/pull/3161) |
 | [perf(lint): bağlantı ve kod yalnız olabilecekleri metinde aransın](https://github.com/avenoxai/avenoxbeyin/pull/3162) | [avenoxai/avenoxbeyin#3162](https://github.com/avenoxai/avenoxbeyin/pull/3162) |
@@ -232,6 +367,12 @@ Selected contributions and recent merges across **123 public repositories** outs
 | [fix(retention): süresi dolan Jev önbellek girdilerini temizle (#772 madde 2)](https://github.com/avenoxai/avenoxbeyin/pull/778) | [avenoxai/avenoxbeyin#778](https://github.com/avenoxai/avenoxbeyin/pull/778) |
 
 </details>
+
+## nocodb/nocodb
+
+| Pull request | Repository |
+| --- | --- |
+| [fix(sdk): ignore select filters with no option picked when re-checking a row](https://github.com/nocodb/nocodb/pull/15331) | [nocodb/nocodb#15331](https://github.com/nocodb/nocodb/pull/15331) |
 
 ## erkamyaman/blood-native
 
