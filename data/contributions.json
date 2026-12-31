@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "login": "emreocell",
-  "updatedAt": "2026-12-30T10:54:56.011Z",
+  "updatedAt": "2026-12-31T11:14:41.974Z",
   "totals": {
-    "pullRequests": 411,
-    "repositories": 123
+    "pullRequests": 413,
+    "repositories": 124
   },
   "repositories": {
     "stablyai/orca": [
@@ -43,6 +43,12 @@
     ]
   },
   "recent": [
+    {
+      "repository": "NikolaLohinski/gonja",
+      "number": 130,
+      "title": "fix: evaluate chained comparisons with Jinja semantics",
+      "mergedAt": "2026-12-30T15:29:56Z"
+    },
     {
       "repository": "avenoxai/avenoxbeyin",
       "number": 3706,
@@ -1184,12 +1190,6 @@
       "mergedAt": "2026-12-20T11:01:53Z"
     },
     {
-      "repository": "tiann/hapi",
-      "number": 3004,
-      "title": "fix(cli): show the runner's spawn failure when hapi spawn-peer times out",
-      "mergedAt": "2026-12-20T04:01:57Z"
-    },
-    {
       "repository": "BrighterCommand/Brighter",
       "number": 4893,
       "title": "Fix InMemoryMessageConsumer settling a delivery twice after an ack timeout",
@@ -1308,6 +1308,12 @@
       "number": 13789,
       "title": "fix: serialize pydantic models in JSON mode in pipeline snapshots",
       "mergedAt": "2026-12-09T16:29:49Z"
+    },
+    {
+      "repository": "NikolaLohinski/gonja",
+      "number": 127,
+      "title": "fix: return an error on integer floor division and modulo by zero",
+      "mergedAt": "2026-12-08T23:15:25Z"
     },
     {
       "repository": "skillshield-hq/skillshield",
